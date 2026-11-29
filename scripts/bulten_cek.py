@@ -79,6 +79,20 @@ def main(giris, cikis):
                         secenekler=o, benzerlik=round(bs, 2)))
         print(f"  {u['ev']} - {u['dep']}  =>  {best['hn']} - {best['an']} ({bs:.2f}), {len(o)} oran", flush=True)
         time.sleep(0.4)
+    # UEFA Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi maçları: fikstür listemizde yok, doğrudan bültenden alınır
+    cm = (al(B + "competitions") or {}).get("data", [])
+    uefa = {c["i"]: c["n"] for c in cm if re.match(r"^UEFA (Şampiyonlar Ligi|Avrupa Ligi|Avrupa Konferans Ligi)", c.get("n", ""))}
+    var = {x["id"] for x in out}
+    simdi = time.time()
+    for e in ev:
+        if e.get("ci") not in uefa or e["i"] in var or not (simdi < e["d"] < simdi + 3 * 86400): continue
+        d = (al(B + f"event/{e['i']}") or {}).get("data")
+        if not d: continue
+        o = oranlar(d)
+        out.append(dict(id=e["i"], fd_ev=e["hn"], fd_dep=e["an"], idd_ev=e["hn"], idd_dep=e["an"], mbc=e.get("mbc", 1),
+                        secenekler=o, benzerlik=0, uefa=uefa[e["ci"]], t=e["d"]))
+        print(f"  UEFA: {e['hn']} - {e['an']} ({uefa[e['ci']]}), {len(o)} oran", flush=True)
+        time.sleep(0.4)
     json.dump(out, open(cikis, "w", encoding="utf-8"), ensure_ascii=False)
     print(f"bulunan: {len(out)} | bulunamayan: {yok}")
 
