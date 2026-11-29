@@ -68,6 +68,7 @@ h2.kucuk{font:600 17px/1.3 var(--yazi);margin:0 0 12px}
 .odd input::placeholder{color:color-mix(in srgb,var(--soluk) 45%,transparent)}
 .odd input:focus{outline:2px solid var(--saha);outline-offset:0;border-color:var(--saha)}
 .tol{padding:4px 4px 6px}
+.tolou{flex:1 1 14em;max-width:22em;align-self:end}
 .tol output{font:700 18px var(--yazi);margin-left:6px;color:var(--murekkep)}
 input[type=range]{width:100%;accent-color:var(--saha);height:32px}
 .filters{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--cizgi)}
@@ -277,13 +278,14 @@ footer b{color:var(--murekkep)}
     <div class="odd"><label for="o1">1 · Ev sahibi</label><input id="o1" inputmode="decimal" placeholder="2,10"></div>
     <div class="odd"><label for="ox">X · Beraberlik</label><input id="ox" inputmode="decimal" placeholder="3,40"></div>
     <div class="odd"><label for="o2">2 · Deplasman</label><input id="o2" inputmode="decimal" placeholder="3,50"></div>
-    <div class="tol"><label for="tol">Yakınlık: her oran ± <output id="tolv">0.05</output></label><input id="tol" type="range" min="0" max="0.30" step="0.01" value="0.05"></div>
+    <div class="tol"><label for="tol">1-X-2 yakınlığı: her oran ± <output id="tolv">0.05</output></label><input id="tol" type="range" min="0" max="0.30" step="0.01" value="0.05"></div>
    </form>
    <div class="filters">
     <div class="flt"><label for="lig">Lig</label><select id="lig"></select></div>
     <div class="flt"><label for="yil">Dönem</label><select id="yil"><option value="0">Tüm sezonlar (2012'den beri)</option><option value="2016">2016 ve sonrası</option><option value="2019">2019 ve sonrası</option><option value="2022">2022 ve sonrası</option><option value="2024">2024 ve sonrası</option></select></div>
     <div class="flt ou"><label for="ouu">2.5 üst oranı</label><input id="ouu" inputmode="decimal" placeholder="isteğe bağlı"></div>
     <div class="flt ou"><label for="oua">2.5 alt oranı</label><input id="oua" inputmode="decimal" placeholder="isteğe bağlı"></div>
+    <div class="tol tolou"><label for="tolou">2.5 alt/üst yakınlığı: ± <output id="toluv">0.10</output></label><input id="tolou" type="range" min="0" max="0.30" step="0.01" value="0.10"></div>
     <label class="chk"><input type="checkbox" id="htonly"> Sadece İY skoru olan maçlar</label>
    </div>
   </div>
@@ -372,15 +374,15 @@ let D=[],shown=50,hits=[],OU=null;
 const ls=$("lig");
 ls.innerHTML='<option value="">Tüm ligler</option><option value="@main">Sadece İY/MS olan 22 lig</option><optgroup label="İY/MS olan ligler">'+MAIN.map(k=>`<option value="${k}">${esc(LIG[k])}</option>`).join("")+'</optgroup><optgroup label="Sadece maç sonucu olan ligler">'+Object.keys(LIG).filter(k=>!MAIN.includes(k)).map(k=>`<option value="${k}">${esc(LIG[k])}</option>`).join("")+'</optgroup>';
 
-const ids=["o1","ox","o2","ouu","oua","tol","lig","yil","htonly"],kayit=["tol","lig","yil","htonly"];
+const ids=["o1","ox","o2","ouu","oua","tol","tolou","lig","yil","htonly"],kayit=["tol","tolou","lig","yil","htonly"];
 try{const s=JSON.parse(localStorage.getItem("oranMotoru")||"{}");for(const k of kayit){if(s[k]===undefined)continue;const el=$(k);if(el.type==="checkbox")el.checked=s[k];else el.value=s[k]}}catch(e){}
 const save=()=>{try{const s={};for(const k of kayit){const el=$(k);s[k]=el.type==="checkbox"?el.checked:el.value}localStorage.setItem("oranMotoru",JSON.stringify(s))}catch(e){}};
 const num=id=>{const v=parseFloat(String($(id).value).replace(",","."));return isFinite(v)&&v>1?v:null};
 
 function run(){
- $("tolv").textContent=(+$("tol").value).toFixed(2);
+ $("tolv").textContent=(+$("tol").value).toFixed(2);$("toluv").textContent=(+$("tolou").value).toFixed(2);
  const a=num("o1"),x=num("ox"),b=num("o2"),t=+$("tol").value+1e-9,lg=$("lig").value,yr=+$("yil").value,ho=$("htonly").checked;
- const ouU=num("ouu"),ouA=num("oua");OU=ouU||ouA?{u:ouU,a:ouA,t}:null;
+ const ouU=num("ouu"),ouA=num("oua");OU=ouU||ouA?{u:ouU,a:ouA,t:+$("tolou").value+1e-9}:null;
  renderFair(a,x,b);
  const bos=a===null||x===null||b===null;
  $("sonuc").hidden=bos;$("ipucu").hidden=!bos;
@@ -391,7 +393,7 @@ function run(){
   if(lg==="@main"){if(!MAIN.includes(r[1]))continue}else if(lg&&r[1]!==lg)continue;
   if(yr&&+r[0].slice(0,4)<yr)continue;
   if(ho&&r[6]===null)continue;
-  if(OU&&((OU.u&&(r[13]==null||Math.abs(r[13]-OU.u)>t))||(OU.a&&(r[14]==null||Math.abs(r[14]-OU.a)>t))))continue;
+  if(OU&&((OU.u&&(r[13]==null||Math.abs(r[13]-OU.u)>OU.t))||(OU.a&&(r[14]==null||Math.abs(r[14]-OU.a)>OU.t))))continue;
   hits.push(r);
  }
  hits.sort((p,q)=>(Math.abs(p[8]-a)+Math.abs(p[9]-x)+Math.abs(p[10]-b))-(Math.abs(q[8]-a)+Math.abs(q[9]-x)+Math.abs(q[10]-b))||(p[0]<q[0]?1:-1));
