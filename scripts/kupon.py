@@ -440,45 +440,6 @@ for t in TANIM:
     kuponlar.append(k)
 
 
-# ---- "Golazo taktiği" deneme kuponları: büronun kendi oranına göre en çok gol beklediği maçlar (iki yarıda 1.5 üst
-# oranı en düşük olanlar), maç saatine göre 3'erli gruplar; her grup için "iki yarıda 1.5 üst" ve "İY KG + 2Y KG"
-# sistem 2-3 kuponu. Daha önce yayınlanmış golazo kuponlarındaki maçlar tekrar kullanılmaz; günde en çok 5 kupon (yayinla.py).
-def golazo_kuponlari():
-    import os
-    iso = dt.datetime.strptime(GUN, "%d/%m/%Y").strftime("%Y-%m-%d")
-    yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "arsiv", iso + ".json")
-    kullanilan = set()
-    try:
-        for k in json.load(open(yol, encoding="utf-8"))["kuponlar"]:
-            if str(k.get("kod", "")).startswith("golazo"):
-                kullanilan |= {s["mac"] for s in k["secimler"]}
-    except (OSError, ValueError, KeyError):
-        pass
-    M = {}
-    for c in adaylar:
-        m = c["mac"]
-        if m["t"] < ESIK or m["mac"] in kullanilan: continue
-        if c["tur"] == "2_730" and c["sec"] == "Evet": M.setdefault(m["mac"], {})["iki"] = c
-        if c["tur"] == "2_866" and c["sec"] == "Evet / Evet": M.setdefault(m["mac"], {})["kg"] = c
-    L = sorted([v for v in M.values() if "iki" in v], key=lambda v: v["iki"]["oran"])[:9]
-    L.sort(key=lambda v: v["iki"]["mac"]["t"])
-    out = []
-    for gi in range(0, len(L) - 2, 3):
-        G = L[gi:gi + 3]
-        for pazar, ad, not_ in (("iki", "Golazo taktiği · İki yarıda 1.5 üst · Sistem 2-3",
-                                 "Deneme: bir X hesabının yöntemi. Bültenin en çok gol beklediği maçlar (iki yarıda 1.5 üst oranı en düşük olanlar), 3'lü sistem 2-3."),
-                                ("kg", "Golazo taktiği · İY KG + 2Y KG · Sistem 2-3",
-                                 "Deneme: bir X hesabının yöntemi. Aynı maçlarda iki yarıda da karşılıklı gol, 3'lü sistem 2-3.")):
-            S = [v[pazar] for v in G if pazar in v]
-            if len(S) < 3: continue
-            k = dict(kod=f"golazo_{pazar}_{G[0]['iki']['mac']['idd_id']}", ad=ad, tur="sistem", not_=not_,
-                     secimler=[satir2(c) for c in S], ilk_mac=min(c["mac"]["t"] for c in S))
-            k.update(sistem_ozet2(S, 2))
-            out.append(k)
-    return out
-
-
-kuponlar += golazo_kuponlari()
 
 sonuc_json = dict(tarih=GUN, hazirlandi=dt.datetime.now(ZoneInfo("Europe/Istanbul")).strftime("%d.%m.%Y %H:%M"),
                   mac_sayisi=incelenen, uygun_mac=incelenen - yetersiz, eslesen=len(IDD), min_n=MIN_N, kuponlar=kuponlar)
