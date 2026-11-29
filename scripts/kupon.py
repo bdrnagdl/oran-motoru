@@ -157,9 +157,8 @@ def bolumler(txt):
     return {k: pd.read_csv(io.StringIO("\n".join(v)), dtype=str) for k, v in out.items()}
 bl = bolumler(open(FIX, encoding="utf-8").read())
 fm = bl["/fixtures.csv"]; fm = fm[fm.Date == GUN]
-fxx = bl["/new_league_fixtures.csv"]; fxx = fxx[fxx.Date == GUN]
+# ek liglerin (2.5 alt/üst oranı olmayan) maçları kullanılmaz; sadece büyük ligler
 fx = [dict(lig=r["Div"], saat=r["Time"], ev=r["HomeTeam"], dep=r["AwayTeam"], row=r, ht=True) for _, r in fm.iterrows()]
-fx += [dict(lig=ULKE.get(r["Country"], r["Country"]), saat=r["Time"], ev=r["Home"], dep=r["Away"], row=r, ht=False) for _, r in fxx.iterrows()]
 
 
 def fnum(v):
