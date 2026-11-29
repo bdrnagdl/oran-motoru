@@ -37,6 +37,7 @@ hasHT = db.hthg.notna().to_numpy()
 h1, h2 = db.hthg.fillna(0).to_numpy(), db.htag.fillna(0).to_numpy()
 s1, s2 = g1 - h1, g2 - h2                      # ikinci yarı golleri
 top, ht, st = g1 + g2, h1 + h2, s1 + s2
+U25 = db.ust25.to_numpy(float) if "ust25" in db else np.full(len(db), np.nan)   # 2.5 üst ihtimali (büro payı çıkarılmış)
 
 
 def sonuc(a, b):
@@ -198,9 +199,19 @@ for f in fx:
     msk = (O["1"] == round(o[0], 2)) & (O["X"] == round(o[1], 2)) & (O["2"] == round(o[2], 2))
     n = int(msk.sum())
     if n < MIN_N: yetersiz += 1; continue
-    for t in (0.03, 0.05, 0.08, 0.12, 0.20):
-        yak = (np.abs(O["1"] / oy[0] - 1) <= t) & (np.abs(O["X"] / oy[1] - 1) <= t) & (np.abs(O["2"] / oy[2] - 1) <= t)
-        if yak.sum() >= 150: break
+    # benzer maçlar: 1-X-2 oranı yakın VE (bültende varsa) 2.5 alt/üst oranından çıkan gol beklentisi yakın
+    idd0 = IDX.get((f["ev"], f["dep"])) or {}
+    ou = {x[2]: float(x[3]) for x in idd0.get("secenekler", []) if x[0] == "2_101" and str(x[1]) in ("2.5", "2,5")}
+    pu = (1 / ou["Üst"]) / (1 / ou["Üst"] + 1 / ou["Alt"]) if "Üst" in ou and "Alt" in ou else None
+    yak = None
+    if pu is not None:
+        for t, g in ((0.05, 0.03), (0.08, 0.04), (0.12, 0.05), (0.20, 0.06), (0.30, 0.08)):
+            y = (np.abs(O["1"] / oy[0] - 1) <= t) & (np.abs(O["X"] / oy[1] - 1) <= t) & (np.abs(O["2"] / oy[2] - 1) <= t) & (np.abs(U25 - pu) <= g)
+            if y.sum() >= 150: yak = y; break
+    if yak is None:
+        for t in (0.03, 0.05, 0.08, 0.12, 0.20):
+            yak = (np.abs(O["1"] / oy[0] - 1) <= t) & (np.abs(O["X"] / oy[1] - 1) <= t) & (np.abs(O["2"] / oy[2] - 1) <= t)
+            if yak.sum() >= 150: break
     uygun.append(dict(ev=f["ev"], dep=f["dep"], utc=bas.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M")))
     idd = IDX.get((f["ev"], f["dep"]))
     if IDD is None or not idd: continue
