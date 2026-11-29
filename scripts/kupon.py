@@ -343,6 +343,8 @@ TANIM = [
     dict(kod="ust55", ad="5.5 üst · Sistem 3-4-5", tur="sistem", sistem_min=3, adet=5, min_oran=0,
          uy=lambda c: c["tur"] == "2_101" and fl(c["sov"]) == 5.5 and c["sec"] == "Üst",
          not_="Maçta 6 ve üzeri gol: sürpriz kupon. 5 maçın 3'lü, 4'lü ve 5'li kombinasyonları (16 kolon); 3 maç tutsa bir kolon kazanır."),
+    dict(kod="deger2", ad="Günün değerli ikilisi", tur="normal", adet=2, ozel=lambda: deger_ikili(),
+         not_="Gerçekçi ihtimali en yüksek ve bülten oranı bu ihtimale göre adil ya da cömert iki seçim; toplam oran en az 1,80. İki maçın da tutması gerekir."),
 ]
 
 
@@ -355,6 +357,26 @@ def sec_kupon(t):
             if c["mac"]["mac"] in kul or not kosul(c): continue
             out.append(c); kul.add(c["mac"]["mac"])
     return out
+
+
+def deger_ikili():
+    """Günün değerli ikilisi: iki farklı maçtan, gerçekçi ihtimali yüksek (en az %60) ve bülten oranı gerçekçi
+    ihtimaline göre adil ya da cömert (ihtimal x oran >= 0,97) iki seçim; toplam oran en az 1,80. Bu şartları sağlayan
+    çiftler arasından birlikte tutma ihtimali en yüksek olan seçilir. Yeterli değerli seçim yoksa şart adım adım gevşetilir."""
+    A = [c for c in adaylar if c["mac"]["t"] >= ESIK and c["base"] >= 0.60 and 1.15 <= c["oran"] <= 2.2 and c["mbc"] <= 2]
+    for esik in (0.97, 0.93, 0.0):
+        L = [c for c in A if c["base"] * c["oran"] >= esik]
+        mac = {}
+        for c in sorted(L, key=lambda c: c["base"], reverse=True):
+            if len(mac.setdefault(c["mac"]["mac"], [])) < 4: mac[c["mac"]["mac"]].append(c)
+        L = [c for v in mac.values() for c in v]
+        en, puan = None, -1
+        for a, b in itertools.combinations(L, 2):
+            if a["mac"]["mac"] == b["mac"]["mac"] or a["oran"] * b["oran"] < 1.80: continue
+            pu = a["base"] * b["base"] + 1e-3 * (a["base"] * a["oran"] + b["base"] * b["oran"])
+            if pu > puan: en, puan = [a, b], pu
+        if en: return sorted(en, key=lambda c: c["mac"]["t"])
+    return []
 
 
 def sistem_ozet2(s, kmin):
@@ -372,10 +394,12 @@ def sistem_ozet2(s, kmin):
 
 kuponlar = []
 for t in TANIM:
-    S = sec_kupon(t)
+    S = t["ozel"]() if "ozel" in t else sec_kupon(t)
     k = dict(kod=t["kod"], ad=t["ad"], tur=t["tur"], not_=t["not_"], secimler=[satir2(c) for c in S],
              ilk_mac=min((c["mac"]["t"] for c in S), default=None))
     k.update(sistem_ozet2(S, t["sistem_min"]) if t["tur"] == "sistem" else kupon_ozet(S))
+    if t["kod"] == "deger2" and S and min(c["base"] * c["oran"] for c in S) < 0.97:
+        k["eksik"] = "Bugün iki seçimi de oranı adil ya da cömert olan bir çift bulunamadı; en yakın çift verildi."
     if len(S) < t["adet"]:
         k["eksik"] = f"Bugün bu bahiste {len(S)} uygun maç vardı."
     kuponlar.append(k)
