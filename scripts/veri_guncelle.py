@@ -38,6 +38,22 @@ def oku(txt):
     return pd.read_csv(io.StringIO(txt), dtype=str, on_bad_lines="skip")
 
 
+OU_CIFT = [("B365C>2.5", "B365C<2.5"), ("PC>2.5", "PC<2.5"), ("AvgC>2.5", "AvgC<2.5"), ("MaxC>2.5", "MaxC<2.5"),
+           ("P>2.5", "P<2.5"), ("B365>2.5", "B365<2.5"), ("Avg>2.5", "Avg<2.5"), ("BbAv>2.5", "BbAv<2.5")]
+
+
+def ust25(d):
+    """2.5 üst/alt oranlarından büro payı çıkarılmış 2.5 üst ihtimali (kapanış varsa kapanış, yoksa maç öncesi)."""
+    out = pd.Series(np.nan, index=d.index)
+    for u, a in OU_CIFT:
+        if u not in d or a not in d: continue
+        ou, oa = pd.to_numeric(d[u], errors="coerce"), pd.to_numeric(d[a], errors="coerce")
+        p = (1 / ou) / (1 / ou + 1 / oa)
+        ok = out.isna() & (ou > 1) & (oa > 1)
+        out[ok] = p[ok]
+    return out.round(3)
+
+
 def sezonlar():
     bugun = dt.date.today()
     son = bugun.year if bugun.month >= 7 else bugun.year - 1
@@ -61,7 +77,7 @@ def main():
             p = pd.DataFrame(dict(src="M", league=lg, season=s, date=tarih(d["Date"]), home=d["HomeTeam"], away=d["AwayTeam"],
                                   fthg=d.get("FTHG"), ftag=d.get("FTAG"), hthg=d.get("HTHG"), htag=d.get("HTAG"),
                                   b365ch=d.get("B365CH"), b365cd=d.get("B365CD"), b365ca=d.get("B365CA"),
-                                  psch=d.get("PSCH"), pscd=d.get("PSCD"), psca=d.get("PSCA")))
+                                  psch=d.get("PSCH"), pscd=d.get("PSCD"), psca=d.get("PSCA"), ust25=ust25(d)))
             parcalar.append(p)
         print("sezon", s, "tamam", flush=True)
     for lg in EKSTRA:
@@ -73,10 +89,10 @@ def main():
         p = pd.DataFrame(dict(src="X", league=lg + "|" + d["League"].astype(str), season=d["Season"], date=tarih(d["Date"]),
                               home=d["Home"], away=d["Away"], fthg=d.get("HG"), ftag=d.get("AG"), hthg=None, htag=None,
                               b365ch=d.get("B365CH"), b365cd=d.get("B365CD"), b365ca=d.get("B365CA"),
-                              psch=d.get("PSCH"), pscd=d.get("PSCD"), psca=d.get("PSCA")))
+                              psch=d.get("PSCH"), pscd=d.get("PSCD"), psca=d.get("PSCA"), ust25=ust25(d)))
         parcalar.append(p)
     df = pd.concat(parcalar, ignore_index=True)
-    for c in ["fthg", "ftag", "hthg", "htag", "b365ch", "b365cd", "b365ca", "psch", "pscd", "psca"]:
+    for c in ["fthg", "ftag", "hthg", "htag", "b365ch", "b365cd", "b365ca", "psch", "pscd", "psca", "ust25"]:
         df[c] = pd.to_numeric(df[c], errors="coerce")
     df = pinnacle_cevir(df)
     for c in ["home", "away"]:
@@ -94,7 +110,8 @@ def main():
         return None if pd.isna(x) else int(x)
     d2 = df.sort_values("date", ascending=False)
     satir = [json.dumps([r.date, r.league if r.src == "M" else r.league.split("|")[0], r.home, r.away, n(r.fthg), n(r.ftag),
-                         n(r.hthg), n(r.htag), round(r.b365ch, 2), round(r.b365cd, 2), round(r.b365ca, 2)] + ([1] if r.kaynak == "P" else []),
+                         n(r.hthg), n(r.htag), round(r.b365ch, 2), round(r.b365cd, 2), round(r.b365ca, 2),
+                         1 if r.kaynak == "P" else 0, None if pd.isna(r.ust25) else round(float(r.ust25), 3)],
                         ensure_ascii=False, separators=(",", ":")) for r in d2.itertuples()]
     with open("site/maclar.json", "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(satir) + "\n]\n")
@@ -109,6 +126,7 @@ def main():
     with open("veri/fikstur.txt", "w", encoding="utf-8") as f:
         f.write("\n".join(fx))
     yaklasan_yaz(fx)
+    print(f"2.5 üst/alt oranı olan maç: {int(df.ust25.notna().sum())}", flush=True)
     print(f"maç sayısı: {len(df)} | büyük lig: {(df.src == 'M').sum()} | Pinnacle'dan çevrilen: {(df.kaynak == 'P').sum()} "
           f"| ilk tarih: {df.date.min()} | son tarih: {df.date.max()}")
 
