@@ -327,27 +327,46 @@ def fl(v):
 
 ESIK = (SIMDI.timestamp() + 30 * 60) if SIMDI else 0          # 30 dakikadan az kalan maç kupona girmez
 TANIM = [
-    dict(kod="iki_yari_15", ad="İki yarıda da 1.5 üst · Sistem 2-3", tur="sistem", sistem_min=2, adet=3, min_oran=2.0,
-         uy=lambda c: c["tur"] == "2_730" and c["sec"] == "Evet",
-         not_="Hem ilk yarıda hem ikinci yarıda 2 ve üzeri gol. 3 maçın 2'li ve 3'lü kombinasyonları (4 kolon); 2 maç tutsa bir kolon kazanır. Maç başına oran en az 2,00."),
-    dict(kod="ust25", ad="2.5 üst", tur="normal", adet=3, min_oran=1.30,
-         uy=lambda c: c["tur"] == "2_101" and fl(c["sov"]) == 2.5 and c["sec"] == "Üst",
-         not_="Maçta 3 ve üzeri gol. 3 maçın hepsinin tutması gerekir. Maç başına oran en az 1,30."),
-    dict(kod="kg_kg", ad="İY KG var + 2Y KG var · Sistem 2-3", tur="sistem", sistem_min=2, adet=3, min_oran=0,
-         uy=lambda c: c["tur"] == "2_866" and c["sec"] == "Evet / Evet",
-         not_="İki takım hem ilk yarıda hem ikinci yarıda gol atar. 3 maçın 2'li ve 3'lü kombinasyonları (4 kolon); 2 maç tutsa bir kolon kazanır."),
-    dict(kod="iyms", ad="İY/MS · Sistem 2-3", tur="sistem", sistem_min=2, adet=3, min_oran=2.0,
-         uy=lambda c: c["tur"] == "2_90",
-         not_="İlk yarı / maç sonu. 3 maçın 2'li ve 3'lü kombinasyonları (4 kolon); 2 maç tutsa bir kolon kazanır. Maç başına oran en az 2,00."),
-    dict(kod="ms", ad="Maç sonucu", tur="normal", adet=3, min_oran=3.0,
-         uy=lambda c: c["tur"] == "1_1",
-         not_="Maç sonucu 1, X ya da 2. 3 maçın hepsinin tutması gerekir. Maç başına oran en az 3,00."),
-    dict(kod="ust55", ad="5.5 üst · Sistem 3-4-5", tur="sistem", sistem_min=3, adet=5, min_oran=0,
-         uy=lambda c: c["tur"] == "2_101" and fl(c["sov"]) == 5.5 and c["sec"] == "Üst",
-         not_="Maçta 6 ve üzeri gol: sürpriz kupon. 5 maçın 3'lü, 4'lü ve 5'li kombinasyonları (16 kolon); 3 maç tutsa bir kolon kazanır."),
-    dict(kod="deger2", ad="Günün değerli ikilisi", tur="normal", adet=2, ozel=lambda: deger_ikili(),
-         not_="Gerçekçi ihtimali en yüksek ve bülten oranı bu ihtimale göre adil ya da cömert iki seçim; toplam oran en az 1,80. İki maçın da tutması gerekir."),
+    dict(kod="banko", ad="Banko kupon · 3 maç", tur="normal", adet=3, hedef=1.70,
+         not_="Günün en bankosu: toplam oranı en az 1,70 olan 3'lü kuponlar arasında, geçmişteki benzer oranlara göre üçünün birden tutma ihtimali en yüksek olanı. 3 maçın hepsinin tutması gerekir."),
+    dict(kod="orta", ad="Orta kupon · 3 maç", tur="normal", adet=3, hedef=3.0,
+         not_="Toplam oranı en az 3,00 olan 3'lü kuponlar arasında, birlikte tutma ihtimali en yüksek olanı. 3 maçın hepsinin tutması gerekir."),
+    dict(kod="surpriz", ad="Sürpriz kupon · 3 maç", tur="normal", adet=3, hedef=15.0,
+         not_="Toplam oranı en az 15,00 olan 3'lü kuponlar arasında, birlikte tutma ihtimali en yüksek olanı. Az tutar, tutunca çok öder. 3 maçın hepsinin tutması gerekir."),
 ]
+
+
+def en_iyi_kupon(hedef, adet=3, yasak=frozenset()):
+    """Farklı maçlardan 'adet' seçim: toplam oran >= hedef olan bütün kombinasyonlar arasında, gerçekçi ihtimallerin
+    çarpımı (birlikte tutma ihtimali) en yüksek olanı. Her maç en çok bir seçimle girer. Grup sırt çantası (DP):
+    log-oranlar 0,01'lik dilimlere aşağı yuvarlanır (toplam oran hedefin altına hiç düşmez), hedefte doyurulur."""
+    A = [c for c in adaylar if c["mac"]["t"] >= ESIK and c["mac"]["mac"] not in yasak and 1.15 <= c["oran"] <= 30
+         and c["mbc"] <= adet and c["base"] > 0.02]
+    grup = {}
+    for c in A: grup.setdefault(c["mac"]["mac"], []).append(c)
+    ADIM, H = 0.01, int(np.ceil(np.log(hedef) / 0.01))
+    for m, L in grup.items():   # her maçta sadece "daha yüksek oranlı ve daha olası" seçeneği olmayanlar kalır
+        L.sort(key=lambda c: (-c["oran"], -c["base"]))
+        on, en = [], -1
+        for c in L:
+            if c["base"] > en: on.append(c); en = c["base"]
+        grup[m] = on
+    NEG = -1e18
+    dp = np.full((adet + 1, H + 1), NEG); dp[0, 0] = 0.0
+    yol = np.empty((adet + 1, H + 1), dtype=object); yol[0, 0] = ()
+    for L in grup.values():
+        yeni_dp, yeni_yol = dp.copy(), yol.copy()
+        for c in L:
+            b = min(int(np.floor(np.log(c["oran"]) / ADIM + 1e-9)), H); lp = float(np.log(c["base"]))
+            for k in range(adet, 0, -1):
+                kaynak = dp[k - 1]
+                for j in np.nonzero(kaynak > NEG / 2)[0]:
+                    jj = min(j + b, H); v = kaynak[j] + lp
+                    if v > yeni_dp[k, jj]: yeni_dp[k, jj] = v; yeni_yol[k, jj] = yol[k - 1, j] + (c,)
+        dp, yol = yeni_dp, yeni_yol
+    if dp[adet, H] > NEG / 2: return sorted(yol[adet, H], key=lambda c: c["mac"]["t"])
+    j = int(np.nonzero(dp[adet] > NEG / 2)[0].max()) if (dp[adet] > NEG / 2).any() else None   # hedefe ulaşılamazsa en yüksek oranlı
+    return sorted(yol[adet, j], key=lambda c: c["mac"]["t"]) if j is not None else []
 
 
 def sec_kupon(t):
@@ -394,18 +413,31 @@ def sistem_ozet2(s, kmin):
     return dict(kolon=len(kombo), tablo=tablo, sistem_min=kmin)
 
 
-kuponlar = []
+def bugun_yayinlanan():
+    import os
+    iso = dt.datetime.strptime(GUN, "%d/%m/%Y").strftime("%Y-%m-%d")
+    yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "arsiv", iso + ".json")
+    try: return json.load(open(yol, encoding="utf-8"))["kuponlar"]
+    except (OSError, ValueError, KeyError): return []
+
+
+# Üç kupon farklı maçlardan oluşur: önce banko, sonra orta, sonra sürpriz. Daha önce yayınlanmış olanın maçları
+# (yayınlanan kupon değişmediği için) arşivden alınır ve diğerlerine verilmez.
+_YAYIN = {k.get("kod"): k for k in bugun_yayinlanan()}
+kuponlar, _kul = [], set()
 for t in TANIM:
-    S = t["ozel"]() if "ozel" in t else sec_kupon(t)
+    if t["kod"] in _YAYIN:
+        _kul |= {s["mac"] for s in _YAYIN[t["kod"]]["secimler"]}; kuponlar.append(_YAYIN[t["kod"]]); continue
+    S = en_iyi_kupon(t["hedef"], t["adet"], frozenset(_kul))
+    _kul |= {c["mac"]["mac"] for c in S}
     k = dict(kod=t["kod"], ad=t["ad"], tur=t["tur"], not_=t["not_"], secimler=[satir2(c) for c in S],
              ilk_mac=min((c["mac"]["t"] for c in S), default=None))
-    k.update(sistem_ozet2(S, t["sistem_min"]) if t["tur"] == "sistem" else kupon_ozet(S))
-    if t["kod"] == "deger2" and S and min(c["base"] * c["oran"] for c in S) < 0.97:
-        k["eksik"] = "Bugün iki seçimi de oranı adil ya da cömert olan bir çift bulunamadı; en yakın çift verildi."
+    k.update(kupon_ozet(S))
     if len(S) < t["adet"]:
-        k["eksik"] = f"Bugün bu bahiste {len(S)} uygun maç vardı."
+        k["eksik"] = f"Bugün bu kupon için {len(S)} uygun maç vardı."
+    elif k["toplam_oran"] < t["hedef"]:
+        k["eksik"] = f"Bugün toplam oranı {t['hedef']:.2f} olan bir kupon kurulamadı; en yüksek oranlı olanı verildi."
     kuponlar.append(k)
-
 
 
 # ---- "Golazo taktiği" deneme kuponları: büronun kendi oranına göre en çok gol beklediği maçlar (iki yarıda 1.5 üst
