@@ -369,7 +369,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const res=(a,b)=>a>b?"1":a<b?"2":"X";
 const pct=(a,n)=>n?(100*a/n):0;
 const fmt=v=>v.toFixed(v>=10?0:1).replace(".",",")+"%";
-let D=[],shown=50,hits=[],OU=null;
+let D=[],shown=50,hits=[],OU=null,H0=0,H0yok=0;
 
 const ls=$("lig");
 ls.innerHTML='<option value="">Tüm ligler</option><option value="@main">Sadece İY/MS olan 22 lig</option><optgroup label="İY/MS olan ligler">'+MAIN.map(k=>`<option value="${k}">${esc(LIG[k])}</option>`).join("")+'</optgroup><optgroup label="Sadece maç sonucu olan ligler">'+Object.keys(LIG).filter(k=>!MAIN.includes(k)).map(k=>`<option value="${k}">${esc(LIG[k])}</option>`).join("")+'</optgroup>';
@@ -387,13 +387,14 @@ function run(){
  const bos=a===null||x===null||b===null;
  $("sonuc").hidden=bos;$("ipucu").hidden=!bos;
  if(bos||!D.length)return;
- hits=[];
+ hits=[];H0=0;H0yok=0;
  for(const r of D){
   if(Math.abs(r[8]-a)>t||Math.abs(r[9]-x)>t||Math.abs(r[10]-b)>t)continue;
   if(lg==="@main"){if(!MAIN.includes(r[1]))continue}else if(lg&&r[1]!==lg)continue;
   if(yr&&+r[0].slice(0,4)<yr)continue;
   if(ho&&r[6]===null)continue;
-  if(OU&&((OU.u&&(r[13]==null||Math.abs(r[13]-OU.u)>OU.t))||(OU.a&&(r[14]==null||Math.abs(r[14]-OU.a)>OU.t))))continue;
+  H0++;if(OU&&r[13]==null){H0yok++;continue}
+  if(OU&&((OU.u&&Math.abs(r[13]-OU.u)>OU.t)||(OU.a&&Math.abs(r[14]-OU.a)>OU.t)))continue;
   hits.push(r);
  }
  hits.sort((p,q)=>(Math.abs(p[8]-a)+Math.abs(p[9]-x)+Math.abs(p[10]-b))-(Math.abs(q[8]-a)+Math.abs(q[9]-x)+Math.abs(q[10]-b))||(p[0]<q[0]?1:-1));
@@ -409,7 +410,7 @@ function renderFair(a,x,b){
 function draw(){
  const n=hits.length;
  $("cnt").textContent=n.toLocaleString("tr-TR")+" maç";
- $("cntt").innerHTML=(n?(n<30?'<span class="warn">Az örnek var; yakınlığı artırmayı dene.</span>':"bu oranlara yakın oynandı"):"Bu ayarlarla eşleşen maç yok. Yakınlık ayarını büyüt.")+(OU?` · 2.5 alt/üst oranı da eşleşti: ${OU.u?`üst ${o2(OU.u).replace(".",",")} ±${o2(OU.t).replace(".",",")}`:""}${OU.u&&OU.a?", ":""}${OU.a?`alt ${o2(OU.a).replace(".",",")} ±${o2(OU.t).replace(".",",")}`:""}`:"");
+ $("cntt").innerHTML=(n?(n<30?'<span class="warn">Az örnek var; yakınlığı artırmayı dene.</span>':"bu oranlara yakın oynandı"):"Bu ayarlarla eşleşen maç yok. Yakınlık ayarını büyüt.")+(OU?` · 2.5 alt/üst oranı da eşleşti: ${OU.u?`üst ${o2(OU.u).replace(".",",")} ±${o2(OU.t).replace(".",",")}`:""}${OU.u&&OU.a?", ":""}${OU.a?`alt ${o2(OU.a).replace(".",",")} ±${o2(OU.t).replace(".",",")}`:""}`:"")+(OU&&n<30&&H0>n?`<br><span class="warn">Alt/üst oranı eşleşmeden ${H0.toLocaleString("tr-TR")} maç var${H0yok?`; bunların ${H0yok.toLocaleString("tr-TR")} tanesinde alt/üst oranı kayıtlı değil (çoğu Brezilya, Arjantin gibi ek liglerden)`:""}.</span> <button type="button" class="incele" id="oukapa">Alt/üst eşleşmesini kapat</button> ya da 2.5 alt/üst yakınlığını büyüt.`:"");
  const ft={"1":0,X:0,"2":0},hf={};let hn=0;
  for(const r of hits){ft[res(r[4],r[5])]++;if(r[6]!==null){hn++;const k=res(r[6],r[7])+"/"+res(r[4],r[5]);hf[k]=(hf[k]||0)+1}}
  const ftMax=Math.max(ft["1"],ft.X,ft["2"]);
@@ -426,6 +427,7 @@ function draw(){
  $("skorlar").innerHTML=skL.length?`<table class="skt"><thead><tr><th>İlk yarı</th><th>Maç sonu</th><th class="n">Maç</th><th class="n">%</th></tr></thead><tbody>${skL.map(([k,c])=>{const [i,m]=k.split("|");return `<tr><td>${i}</td><td><b>${m}</b></td><td class="n">${c.toLocaleString("tr-TR")}</td><td class="n">${fmt(pct(c,hn))}</td></tr>`}).join("")}</tbody></table><p class="note" style="margin:6px 0 0">Bu oranlara yakın, ilk yarı skoru bilinen ${hn.toLocaleString("tr-TR")} maçta en çok görülen ilk yarı ve maç sonu skorları.</p>`:'<p class="note">İlk yarı skoru olan maç yok.</p>';
  $("bnote").textContent=hn?`İY/MS, ilk yarı skoru bilinen ${hn.toLocaleString("tr-TR")} maçtan hesaplandı. Satır ilk yarı, sütun maç sonu sonucu.`:"İY/MS için ilk yarı skoru olan maç yok.";
  list();oneriler();
+ const ok=$("oukapa");if(ok)ok.onclick=()=>{$("ouu").value="";$("oua").value="";run()};
 }
 
 // ---- üç öneri: banko, orta riskli, yüksek riskli. Seçilen maçın bültenindeki bahisler, yukarıdaki benzer maçlarda
@@ -529,7 +531,7 @@ function mliste(){
  if(!L.length){$("mlist").innerHTML=`<div class="empty">${es?"Bu ayarlarla geçmişte aynı oranla oynanmış maç yok. Tiki kaldırırsan bütün maçlar görünür.":"Aramana uyan maç yok."}</div>`;return}
  let h="",son="";
  L.slice(0,mshown).forEach(m=>{if(m.gun!==son){son=m.gun;h+=`<tr class="gunsatir"><th colspan="6" scope="colgroup">${esc(m.gun)}</th></tr>`}
-  h+=`<tr class="mrow" data-k="${m.k}"><td class="saat">${saat(m.t)}</td><td><b>${esc(m.ev)} – ${esc(m.dep)}</b><small>${esc(m.lig)}${eslesme(m)?` · geçmişte aynı oranla ${eslesme(m)} maç`:""}</small></td>${m.o.map((v,i)=>`<td class="n" data-l="${["1","X","2"][i]}"><span class="od" data-l="${["1","X","2"][i]}">${o2(v).replace(".",",")}</span></td>`).join("")}<td class="n"><button type="button" class="incele" data-k="${m.k}" aria-label="${esc(m.ev+" – "+m.dep)} maçını incele">İncele</button></td></tr>`});
+  h+=`<tr class="mrow" data-k="${m.k}"><td class="saat">${saat(m.t)}</td><td><b>${esc(m.ev)} – ${esc(m.dep)}</b><small>${esc(m.lig)}${eslesme(m)?` · geçmişte aynı 1-X-2 oranıyla ${eslesme(m)} maç`:""}</small></td>${m.o.map((v,i)=>`<td class="n" data-l="${["1","X","2"][i]}"><span class="od" data-l="${["1","X","2"][i]}">${o2(v).replace(".",",")}</span></td>`).join("")}<td class="n"><button type="button" class="incele" data-k="${m.k}" aria-label="${esc(m.ev+" – "+m.dep)} maçını incele">İncele</button></td></tr>`});
  $("mlist").innerHTML=`<div class="scroll"><table class="tablo mtab"><thead><tr><th>Saat</th><th>Maç</th><th class="o">1</th><th class="o">X</th><th class="o">2</th><th><span class="gorunmez">İşlem</span></th></tr></thead><tbody>${h}</tbody></table></div>`+(L.length>mshown?`<button class="ikincil" id="mmore" type="button">${Math.min(40,L.length-mshown)} maç daha göster (kalan ${L.length-mshown})</button>`:"");
  const mb=$("mmore");if(mb)mb.addEventListener("click",()=>{mshown+=40;mliste()});
 }
