@@ -31,20 +31,18 @@ if not os.path.exists(kaynak):
 K = json.load(open(kaynak, encoding="utf-8"))
 SIRA = [k["kod"] for k in K["kuponlar"]]
 iso = dt.datetime.strptime(K["tarih"], "%d/%m/%Y").strftime("%Y-%m-%d")
+if iso < "2026-11-30":   # yeni sistem 30.11.2026'da başladı; öncesi temizlendi
+    print("yeni kupon sistemi 30.11.2026'da başlıyor"); sys.exit(0)
 hedef = os.path.join(ARS, iso + ".json")
 os.makedirs(ARS, exist_ok=True)
 A = json.load(open(hedef, encoding="utf-8")) if os.path.exists(hedef) else dict(tarih=K["tarih"], kuponlar=[])
 var = {k.get("kod") for k in A["kuponlar"]}
 simdi = time.time()
 yeni = 0
-golazo = sum(1 for k in A["kuponlar"] if str(k.get("kod", "")).startswith("golazo"))
 for k in K["kuponlar"]:
     if k["kod"] in var or not k["secimler"] or not k.get("ilk_mac"):
         continue
     kalan = k["ilk_mac"] - simdi
-    if k["kod"].startswith("golazo"):
-        if golazo >= 5 or kalan > 60 * 60: continue          # golazo taktiği: günde en çok 5 kupon
-        golazo += 1
     if kalan <= 60 * 60:
         k["yayinlandi"] = dt.datetime.now(ZoneInfo("Europe/Istanbul")).strftime("%d.%m.%Y %H:%M")
         A["kuponlar"].append(k); yeni += 1
