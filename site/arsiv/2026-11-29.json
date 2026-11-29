@@ -1824,8 +1824,8 @@
       3.6,
       1.91
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 0-0 · MS 1-2"
     }
    ],
    "ilk_mac": 1795953600,
@@ -1860,7 +1860,8 @@
    "eksik": "Bugün bu bahiste 3 uygun maç vardı.",
    "yayinlandi": "29.11.2026 14:11",
    "tutan": 0,
-   "durum": "bekliyor"
+   "durum": "yatti",
+   "donus": 0
   },
   {
    "kod": "deger2",
@@ -1958,8 +1959,8 @@
       3.6,
       1.91
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "tuttu",
+     "skor": "İY 0-0 · MS 1-2"
     },
     {
      "mac": "Cadiz – Cordoba",
@@ -2795,8 +2796,8 @@
       3.6,
       1.91
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 0-0 · MS 1-2"
     },
     {
      "mac": "Fulham – Bournemouth",
@@ -3114,8 +3115,8 @@
       3.6,
       1.91
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 0-0 · MS 1-2"
     },
     {
      "mac": "Fulham – Bournemouth",
