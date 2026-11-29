@@ -5,114 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oran Motoru</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* KONU  maç oranlarından geçmiş sonuçları okuyan bir istatistik aracı; okuyan kişi çoğunlukla telefondan bülten tarıyor
-   FİKİR stadyum skorbordu: üstte yeşil saha bandı ve skorbord panelleri, altında bülten gibi okunan düz tablolar
-   RENK  saha yeşili zemin, tebeşir beyazı, koyu çim mürekkebi, skorbord ampulü sarısı tek vurgu; kırmızı yalnızca "yattı"
-   YAZI  rakam ve başlıklar Barlow Condensed, metin Barlow; rakamlar eşit genişlikte
-   DÜZEN sabit üst menü, sola yaslı içerik, tablolar tam genişlik; telefonda satırlar alt alta */
+/* KONU  maç oranlarından geçmiş sonuçları okuyan istatistik sitesi; ziyaretçi çoğunlukla telefondan bakıyor
+   FİKİR sade, kurumsal bir rapor: beyaz zemin, tek koyu yeşil marka rengi, ince çizgiler, bol boşluk
+   RENK  beyaz / açık gri yüzey, lacivert-siyah metin, koyu çam yeşili marka; altın yalnızca "en yüksek" vurgusu;
+         yeşil "tuttu", kırmızı "yattı"
+   YAZI  IBM Plex Sans tek aile; rakamlar eşit genişlikte
+   DÜZEN üstte dört sekme; her sekme ayrı sayfa gibi açılır, içerik 1120px'te ortalı ve sola yaslı */
 :root{color-scheme:light dark;
- --zemin:light-dark(#ffffff,#0b1510);--panel:light-dark(#f4f7f3,#101c15);--murekkep:light-dark(#13241b,#e7efe9);--soluk:light-dark(#5e6e64,#93a399);
- --cizgi:light-dark(#dce5de,#233128);--hucre:light-dark(#edf3ee,#15231b);
- --saha:light-dark(#0e5a34,#0b4a2a);--saha2:light-dark(#11663b,#0d5430);--cim:#08361f;--tebesir:#f7faf5;
- --ampul:#f2b705;--yatti:#b23a26;--tuttu:#1e8a4c}
+ --yazi:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --zemin:light-dark(#ffffff,#0e1419);--panel:light-dark(#f5f7f8,#151c22);--murekkep:light-dark(#0f1b24,#e6ebef);
+ --soluk:light-dark(#5b6772,#9aa6b0);--cizgi:light-dark(#e2e6ea,#26313a);--hucre:light-dark(#eef2f4,#1b242c);
+ --saha:light-dark(#0b4a3b,#2f8f73);--saha2:light-dark(#0b4a3b,#2f8f73);--cim:#0b3a2f;--tebesir:#ffffff;
+ --ampul:#c8960a;--yatti:#b42318;--tuttu:#1c7c4a;--mavi:light-dark(#1f5fa8,#5b9be0);--turuncu:light-dark(#b4541a,#e08a50)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:76px}
 html,body{margin:0}
-body{background:var(--zemin);color:var(--murekkep);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body{background:var(--zemin);color:var(--murekkep);font:16px/1.55 var(--yazi);overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-button{font:inherit}
-:focus-visible{outline:3px solid var(--ampul);outline-offset:2px}
-.wrap{max-width:1200px;margin:0 auto}
-.band{padding:clamp(28px,4vw,52px) max(4vw,16px)}
+button,input,select{font-family:var(--yazi)}
+:focus-visible{outline:2px solid var(--saha);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:28px max(4vw,16px)}
 .gorunmez{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* yasal uyarı ve menü */
-.yasal{background:var(--cim);color:#dfe9e2;font-size:13.5px;line-height:1.45;padding:7px max(4vw,16px);text-align:center}
-.yasal b{color:#fff}
-.menu{position:sticky;top:0;z-index:20;background:var(--cim);border-bottom:3px solid var(--ampul)}
-.menu .wrap{display:flex;align-items:center;gap:18px;padding:0 max(4vw,16px);height:56px;max-width:none}
-.marka{flex:none;font:700 24px/1 "Barlow Condensed",sans-serif;color:#fff;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
-.marka i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--ampul);color:var(--cim);font:700 17px "Barlow Condensed",sans-serif;font-style:normal}
-.menu nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+/* yasal uyarı ve üst menü */
+.yasal{background:var(--panel);color:var(--soluk);font-size:13px;line-height:1.45;padding:6px max(4vw,16px);text-align:center;border-bottom:1px solid var(--cizgi)}
+.yasal b{color:var(--murekkep);font-weight:600}
+.menu{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--zemin) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--cizgi)}
+.menu .wrap{display:flex;align-items:center;gap:24px;padding:0 max(4vw,16px);height:64px;max-width:1120px;box-sizing:content-box}
+.marka{flex:none;font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.marka i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--saha);color:#fff;font:700 13px var(--yazi);font-style:normal;letter-spacing:.02em}
+.menu nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;height:100%}
 .menu nav::-webkit-scrollbar{display:none}
-.menu nav a{flex:none;color:#cfe0d5;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:6px;white-space:nowrap}
-.menu nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
-@media(max-width:760px){.menu .wrap{gap:10px;padding-right:0}.marka span{display:none}}
+.menu nav a{flex:none;display:flex;align-items:center;color:var(--soluk);text-decoration:none;font-weight:500;font-size:15px;padding:0 14px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.menu nav a:hover{color:var(--murekkep)}
+.menu nav a[aria-current="page"]{color:var(--murekkep);font-weight:600;border-bottom-color:var(--saha)}
+@media(max-width:760px){.menu .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.marka{height:34px}.menu nav{margin-left:-14px;width:calc(100% + 14px);height:44px;flex-basis:100%}}
 
-/* saha bandı: başlık ve skorbord kutuları */
-.pitch{background:repeating-linear-gradient(90deg,var(--saha) 0 84px,var(--saha2) 84px 168px);color:var(--tebesir);position:relative}
-.pitch::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 18px,transparent 18px 30px)}
-h1{font:700 clamp(34px,5.2vw,58px)/1 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 10px;max-width:18ch}
-.sub{margin:0 0 24px;opacity:.92;max-width:58ch;font-size:17px}
-.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,9em)) minmax(0,1fr);gap:14px;align-items:end}
-.odd label,.tol label,.flt label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
-.odd input{width:100%;height:68px;border:0;border-radius:8px;background:#07120c;color:var(--ampul);font:700 38px "Barlow Condensed",sans-serif;text-align:center;box-shadow:inset 0 0 0 2px rgba(242,183,5,.35),inset 0 -14px 0 rgba(255,255,255,.04);letter-spacing:.02em}
-.odd input::placeholder{color:rgba(242,183,5,.32)}
-.odd input:focus{outline:3px solid var(--ampul);outline-offset:2px}
-.tol{padding:6px 4px}
-.tol output{font:700 26px "Barlow Condensed",sans-serif;margin-left:6px}
-input[type=range]{width:100%;accent-color:var(--ampul);height:32px}
-.filters{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.flt select{height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.22);color:#fff;font:16px Barlow,sans-serif;padding:0 10px;max-width:100%}
-.flt select option{color:#111}
-.chk{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;align-self:end}
-.chk input{width:20px;height:20px;accent-color:var(--ampul)}
-
-/* bölüm başlıkları */
+/* sayfa başlıkları */
+.sayfa[hidden]{display:none}
+.sbas{padding-top:36px;padding-bottom:4px}
+h1{font:700 clamp(28px,3.6vw,38px)/1.15 var(--yazi);letter-spacing:-.02em;margin:0 0 8px}
+.sub,.lead{color:var(--soluk);margin:0 0 16px;max-width:68ch;font-size:16px}
+.nasil{margin:0 0 8px;max-width:72ch;font-size:15px;color:var(--soluk)}
+.nasil summary{cursor:pointer;color:var(--saha);font-weight:600;width:max-content;max-width:100%}
+.nasil p{margin:8px 0 0}
 .blok{border-top:1px solid var(--cizgi)}
-.blok h2{font:700 clamp(30px,3.6vw,40px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
-.lead{color:var(--soluk);margin:0 0 16px;max-width:72ch}
-h2.kucuk{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px}
-.note{color:var(--soluk);font-size:15px}
+.blok h2,.bolum h2{font:700 24px/1.2 var(--yazi);letter-spacing:-.01em;margin:0 0 6px}
+h2.kucuk{font:600 17px/1.3 var(--yazi);margin:0 0 12px}
+.note{color:var(--soluk);font-size:14.5px}
 .warn{color:var(--yatti);font-weight:600}
-.empty{padding:28px;text-align:center;color:var(--soluk);background:var(--panel);border-radius:10px}
-.gunbaslik{font:700 22px "Barlow Condensed",sans-serif;margin:28px 0 10px}
+.empty{padding:28px;text-align:center;color:var(--soluk);background:var(--panel);border:1px dashed var(--cizgi);border-radius:10px}
+.gunbaslik{font:600 18px var(--yazi);margin:28px 0 10px}
+
+/* oran analizi formu */
+.formkart{background:var(--panel);border:1px solid var(--cizgi);border-radius:12px;padding:20px}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,9.5em)) minmax(0,1fr);gap:14px;align-items:end}
+.odd label,.tol label,.flt label{display:block;font-size:13.5px;font-weight:600;color:var(--soluk);margin-bottom:6px}
+.odd input{width:100%;height:56px;border:1px solid var(--cizgi);border-radius:8px;background:var(--zemin);color:var(--murekkep);font:600 26px var(--yazi);text-align:center}
+.odd input::placeholder{color:color-mix(in srgb,var(--soluk) 45%,transparent)}
+.odd input:focus{outline:2px solid var(--saha);outline-offset:0;border-color:var(--saha)}
+.tol{padding:4px 4px 6px}
+.tol output{font:700 18px var(--yazi);margin-left:6px;color:var(--murekkep)}
+input[type=range]{width:100%;accent-color:var(--saha);height:32px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--cizgi)}
+.flt select{height:42px;border-radius:8px;border:1px solid var(--cizgi);background:var(--zemin);color:var(--murekkep);font-size:15px;padding:0 10px;max-width:100%}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;min-height:42px;align-self:end}
+.chk input{width:18px;height:18px;accent-color:var(--saha)}
 
 /* form öğeleri */
 .kform{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:4px 0 14px}
-.fl .lb{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
-.kform select,.kform input,.mfilt input,.mfilt select{height:44px;border-radius:8px;border:1px solid var(--cizgi);background:var(--zemin);color:var(--murekkep);font:16px Barlow,sans-serif;padding:0 12px}
+.fl .lb{display:block;font-size:13.5px;font-weight:600;color:var(--soluk);margin-bottom:6px}
+.kform select,.kform input,.mfilt input,.mfilt select{height:42px;border-radius:8px;border:1px solid var(--cizgi);background:var(--zemin);color:var(--murekkep);font-size:15px;padding:0 12px}
 .kform input{width:7em}
-.mfilt{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.mfilt{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 .mfilt input{flex:1 1 16em}
 .seg{display:inline-flex;border:1px solid var(--cizgi);border-radius:8px;overflow:hidden}
-.segb{height:44px;padding:0 18px;border:0;background:var(--zemin);color:var(--murekkep);font-weight:600;cursor:pointer}
+.segb{height:42px;padding:0 18px;border:0;background:var(--zemin);color:var(--murekkep);font-weight:600;font-size:15px;cursor:pointer}
 .segb+.segb{border-left:1px solid var(--cizgi)}
 .segb.on{background:var(--saha);color:#fff}
-.kbtn{height:44px;padding:0 24px;border:0;border-radius:8px;background:var(--ampul);color:var(--cim);font-weight:700;font-size:17px;cursor:pointer}
-.kbtn:hover{filter:brightness(1.06)}
-.ikincil{margin-top:14px;height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--cizgi);background:var(--zemin);color:var(--murekkep);font-weight:600;cursor:pointer}
+.kbtn{height:42px;padding:0 22px;border:0;border-radius:8px;background:var(--saha);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.kbtn:hover{filter:brightness(1.12)}
+.ikincil{margin-top:14px;height:42px;padding:0 18px;border-radius:8px;border:1px solid var(--cizgi);background:var(--zemin);color:var(--murekkep);font-weight:600;cursor:pointer}
 .ikincil:hover{border-color:var(--saha)}
 
-/* tablolar: bülten gibi okunan düz satırlar */
+/* tablolar */
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
 .tablo{font-size:15px}
-.tablo th{text-align:left;font-weight:600;font-size:13.5px;color:var(--soluk);padding:8px 10px;border-bottom:2px solid var(--murekkep);white-space:nowrap}
-.tablo td{padding:10px;border-bottom:1px solid var(--cizgi);vertical-align:middle}
+.tablo th{text-align:left;font-weight:600;font-size:13px;color:var(--soluk);padding:8px 10px;border-bottom:1px solid var(--cizgi);white-space:nowrap;background:var(--panel)}
+.tablo td{padding:11px 10px;border-bottom:1px solid var(--cizgi);vertical-align:middle}
 .tablo td small{display:block;color:var(--soluk);font-size:13px;margin-top:1px}
 .tablo .n{text-align:right;white-space:nowrap}
 .mtab .o,.mtab td[data-l]{text-align:center}
-.tablo .saat{font:700 18px "Barlow Condensed",sans-serif;white-space:nowrap;width:1%}
+.tablo .saat{font-weight:600;white-space:nowrap;width:1%}
 .tablo tbody tr:hover td{background:var(--panel)}
-.gunsatir th{background:var(--hucre);color:var(--murekkep);font:700 18px "Barlow Condensed",sans-serif;padding:8px 10px;border-bottom:1px solid var(--cizgi)}
+.gunsatir th{background:var(--zemin);color:var(--murekkep);font:600 15px var(--yazi);padding:18px 10px 8px;border-bottom:1px solid var(--murekkep)}
 .mtab .mrow{cursor:pointer}
-.od{display:inline-block;min-width:3.4em;text-align:center;padding:4px 6px;border-radius:5px;background:var(--hucre);font:700 18px "Barlow Condensed",sans-serif}
-.incele{height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--saha);background:transparent;color:var(--saha);font-weight:600;cursor:pointer}
-@media(prefers-color-scheme:dark){.incele{color:#7fd3a4;border-color:#7fd3a4}}
-.incele:hover{background:var(--saha);color:#fff}
-.tag{display:inline-block;padding:2px 8px;border-radius:5px;background:var(--hucre);font:600 15px "Barlow Condensed",sans-serif}
-.cub{display:inline-block;vertical-align:middle;width:70px;height:8px;border-radius:4px;background:var(--hucre);margin-right:8px;overflow:hidden}
+.od{display:inline-block;min-width:3.4em;text-align:center;padding:4px 6px;border-radius:6px;background:var(--hucre);font-weight:600}
+.incele{height:34px;padding:0 14px;border-radius:7px;border:1px solid var(--cizgi);background:var(--zemin);color:var(--saha);font-weight:600;font-size:14px;cursor:pointer}
+.incele:hover{border-color:var(--saha);background:var(--saha);color:#fff}
+.tag{display:inline-block;padding:2px 8px;border-radius:5px;background:var(--hucre);font-weight:600;font-size:14px}
+.cub{display:inline-block;vertical-align:middle;width:64px;height:6px;border-radius:3px;background:var(--hucre);margin-right:8px;overflow:hidden}
 .cub span{display:block;height:100%;background:var(--saha)}
-.yuzde{font:700 22px "Barlow Condensed",sans-serif}
-.oranb{font:700 20px "Barlow Condensed",sans-serif}
+.yuzde{font:700 18px var(--yazi)}
+.oranb{font:700 17px var(--yazi)}
 .ic{display:inline!important}
 td.d{white-space:nowrap}
 @media(max-width:700px){
  .tablo:not(.sabit) thead{display:none}
- .tablo:not(.sabit) tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--cizgi)}
+ .tablo:not(.sabit) tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--cizgi)}
  .tablo:not(.sabit) td{border:0;padding:0}
  .sabit{font-size:13.5px}.sabit td,.sabit th{padding:7px 5px}
  .tablo tbody tr:hover td{background:none}
@@ -121,11 +125,11 @@ td.d{white-space:nowrap}
  .mtab .mrow td:nth-child(2){grid-column:2/-1}
  .mtab .mrow td:nth-child(3){grid-column:2;grid-row:2}.mtab .mrow td:nth-child(4){grid-column:3;grid-row:2}.mtab .mrow td:nth-child(5){grid-column:4;grid-row:2}
  .mtab .mrow td.n{text-align:left}
- .mtab .mrow td[data-l] .od::before{content:attr(data-l);font:600 12px Barlow,sans-serif;color:var(--soluk);margin-right:6px}
+ .mtab .mrow td[data-l] .od::before{content:attr(data-l);font:600 12px var(--yazi);color:var(--soluk);margin-right:6px}
  .mtab .mrow td:last-child{display:none}
  .mtab .od{width:100%}
  .gunsatir{display:block!important;padding:0!important}
- .gunsatir th{display:block;margin-top:10px}
+ .gunsatir th{display:block;margin-top:10px;background:none}
  .eit tr{grid-template-columns:3.6em 1fr auto}
  .eit td:nth-child(2){grid-column:2/-1}
  .eit td:nth-child(3){grid-column:2/-1}
@@ -134,180 +138,214 @@ td.d{white-space:nowrap}
  .eit .gizle{display:none}
 }
 
-/* oran arama sonuçları */
-.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:16px}
-.big{font:700 clamp(44px,6vw,68px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.skt{width:100%;border-collapse:collapse;font-size:15px}.skt th{text-align:left;font-weight:600;color:var(--soluk);font-size:13px;padding:4px 6px;border-bottom:1px solid var(--cizgi)}.skt td{padding:5px 6px;border-bottom:1px solid var(--cizgi)}.skt .n{text-align:right;font-variant-numeric:tabular-nums}.skt tbody tr:first-child td{font-weight:700}
-.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px}
-.board{display:grid;grid-template-columns:3.2em repeat(3,minmax(0,1fr));gap:6px}
-.board .lab{display:flex;align-items:center;justify-content:center;font:700 18px "Barlow Condensed",sans-serif;color:var(--soluk)}
-.cellx{position:relative;background:var(--hucre);border-radius:8px;padding:12px 10px 10px;min-height:96px;overflow:hidden}
-.cellx .fill{position:absolute;left:0;bottom:0;right:0;background:color-mix(in srgb,var(--saha) 28%,transparent)}
-.cellx.top{background:#07120c;color:var(--ampul)}
-.cellx.top .fill{background:rgba(242,183,5,.16)}
-.cellx.top i,.cellx.top span{color:rgba(242,183,5,.75)}
+/* analiz sonuçları */
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:18px}
+.big{font:700 clamp(34px,4.4vw,46px)/1 var(--yazi);letter-spacing:-.02em;white-space:nowrap}
+.skt{width:100%;border-collapse:collapse;font-size:14.5px}.skt th{text-align:left;font-weight:600;color:var(--soluk);font-size:12.5px;padding:4px 6px;border-bottom:1px solid var(--cizgi)}.skt td{padding:6px;border-bottom:1px solid var(--cizgi)}.skt .n{text-align:right}.skt tbody tr:first-child td{font-weight:700}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.board{display:grid;grid-template-columns:3em repeat(3,minmax(0,1fr));gap:6px}
+.board .lab{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:var(--soluk)}
+.cellx{position:relative;background:var(--panel);border:1px solid var(--cizgi);border-radius:8px;padding:12px 10px 10px;min-height:92px;overflow:hidden}
+.cellx .fill{position:absolute;left:0;bottom:0;right:0;background:color-mix(in srgb,var(--saha) 14%,transparent)}
+.cellx.top{background:var(--saha);border-color:var(--saha);color:#fff}
+.cellx.top .fill{background:rgba(255,255,255,.1)}
+.cellx.top i,.cellx.top span{color:rgba(255,255,255,.82)}
 .cellx b,.cellx span,.cellx i{position:relative;display:block}
-.cellx i{font:600 15px "Barlow Condensed",sans-serif;font-style:normal;color:var(--soluk)}
-.cellx b{font:700 clamp(26px,3.4vw,38px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
-.cellx span{font-size:14px;color:var(--soluk);white-space:nowrap}
+.cellx i{font-weight:600;font-size:13px;font-style:normal;color:var(--soluk)}
+.cellx b{font:700 clamp(22px,2.8vw,30px)/1.1 var(--yazi);white-space:nowrap;letter-spacing:-.01em}
+.cellx span{font-size:13px;color:var(--soluk);white-space:nowrap}
 .bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:7.4em minmax(0,1fr) 4.2em;align-items:center;gap:10px}
-.bar .t{height:28px;background:var(--hucre);border-radius:5px;overflow:hidden}
+.bar{display:grid;grid-template-columns:7.4em minmax(0,1fr) 4em;align-items:center;gap:10px}
+.bar .t{height:10px;background:var(--hucre);border-radius:5px;overflow:hidden}
 .bar .t div{height:100%;background:var(--saha)}
 .bar.top .t div{background:var(--ampul)}
-.bar .v{text-align:right;font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap}
-.bar .k{font-weight:600}
-.side{background:var(--panel);border-radius:10px;padding:16px}
-.side+.side{margin-top:14px}
+.bar .v{text-align:right;font-weight:700;white-space:nowrap}
+.bar .k{font-weight:500;font-size:15px}
+.side{background:var(--zemin);border:1px solid var(--cizgi);border-radius:10px;padding:16px}
+.side+.side{margin-top:12px}
 .fair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
-.fair b{display:block;font:700 22px "Barlow Condensed",sans-serif}
+.fair b{display:block;font:700 20px var(--yazi)}
 .fair span{font-size:13px;color:var(--soluk)}
-.secili{background:var(--panel);border-left:4px solid var(--ampul);border-radius:6px;padding:12px 16px;margin-bottom:18px}
-.secili b{font:700 24px "Barlow Condensed",sans-serif;display:block}
+.secili{background:var(--panel);border:1px solid var(--cizgi);border-left:3px solid var(--saha);border-radius:8px;padding:12px 16px;margin-bottom:18px}
+.secili b{font:700 20px var(--yazi);display:block}
 .thmac{font-weight:500;color:var(--soluk);text-transform:none}
-.secili p{margin:4px 0 0;font-size:14.5px;color:var(--soluk)}
+.secili p{margin:4px 0 0;font-size:14px;color:var(--soluk)}
 .sonuclar th{white-space:nowrap}
-@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.inputs{grid-template-columns:repeat(3,minmax(0,1fr))}.tol{grid-column:1/-1}}
-@media(max-width:600px){.cellx{min-height:80px;padding:8px}}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}.inputs{grid-template-columns:repeat(3,minmax(0,1fr))}.tol{grid-column:1/-1}}
+@media(max-width:600px){.cellx{min-height:78px;padding:8px}.formkart{padding:14px}}
 
-/* kupon kartları: bilet gibi, başlıkta tür rengi */
-.kup{background:var(--panel)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
-.tab{height:42px;padding:0 16px;border:1px solid var(--cizgi);border-radius:999px;background:var(--zemin);color:var(--murekkep);font-weight:600;cursor:pointer}
-.tab.on{background:var(--cim);border-color:var(--cim);color:#fff}
-.warnbox{border-left:4px solid var(--ampul);background:color-mix(in srgb,var(--ampul) 12%,transparent);padding:10px 14px;border-radius:6px}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:14px;align-items:start}
-.tekkart{max-width:660px}
-.kart{background:var(--zemin);border:1px solid var(--cizgi);border-radius:10px;overflow:hidden}
-.kart header{padding:12px 16px 14px;background:var(--saha);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;border-bottom:3px dashed rgba(255,255,255,.35)}
-.kart.s header{background:#9f3622}.kart.y header{background:var(--cim)}.kart.iy header{background:#3c2f6b}
-.kart h3{margin:0;font:700 25px/1.1 "Barlow Condensed",sans-serif}
-.kart header p{margin:0;flex-basis:100%;font-size:14px;opacity:.9}
-.sec{padding:11px 16px;border-bottom:1px solid var(--cizgi);border-left:4px solid transparent}
+/* kupon kartları */
+.kup{background:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.tab{height:38px;padding:0 16px;border:1px solid var(--cizgi);border-radius:8px;background:var(--zemin);color:var(--murekkep);font-weight:600;font-size:14.5px;cursor:pointer}
+.tab.on{background:var(--murekkep);border-color:var(--murekkep);color:var(--zemin)}
+.warnbox{border-left:3px solid var(--ampul);background:color-mix(in srgb,var(--ampul) 10%,transparent);padding:10px 14px;border-radius:6px}
+.kgrid>.knote{grid-column:1/-1;padding:0}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:14px;align-items:start}
+.tekkart{max-width:640px}
+.kart{background:var(--zemin);border:1px solid var(--cizgi);border-top:4px solid var(--saha);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(15,27,36,.04)}
+.kart.s,.kart.k-surpriz{border-top-color:var(--turuncu)}.kart.k-orta,.kart.y{border-top-color:var(--mavi)}.kart.iy{border-top-color:#5a4a9c}
+.kart header{padding:14px 16px 12px;color:var(--murekkep);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;border-bottom:1px solid var(--cizgi)}
+.kart h3{margin:0;font:700 18px/1.25 var(--yazi);letter-spacing:-.01em}
+.kart header p{margin:0;flex-basis:100%;font-size:13.5px;color:var(--soluk)}
+.kart header p b{color:var(--murekkep);font-weight:600}
+.sec{padding:12px 16px;border-bottom:1px solid var(--cizgi);border-left:3px solid transparent}
 .sec.ok{border-left-color:var(--tuttu)}.sec.no{border-left-color:var(--yatti)}
 .sec .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline}
 .sec .m{font-weight:600}
-.sec .o{font:700 24px "Barlow Condensed",sans-serif;white-space:nowrap}
-.sec .i{font-size:14px;color:var(--soluk);display:flex;flex-wrap:wrap;gap:2px 12px}
-.sec .pk{display:inline-block;margin:4px 6px 2px 0;padding:2px 9px;border-radius:5px;background:var(--hucre);font:600 16px "Barlow Condensed",sans-serif}
+.sec .o{font:700 20px var(--yazi);white-space:nowrap}
+.sec .i{font-size:13.5px;color:var(--soluk);display:flex;flex-wrap:wrap;gap:2px 12px}
+.sec .pk{display:inline-block;margin:5px 6px 2px 0;padding:2px 9px;border-radius:5px;background:var(--hucre);font-weight:600;font-size:14.5px}
 .sec details{margin-top:6px;font-size:14px}
-.sec summary{cursor:pointer;color:var(--saha);font-weight:600;min-height:28px}
-@media(prefers-color-scheme:dark){.sec summary{color:#7fd3a4}}
+.sec summary{cursor:pointer;color:var(--saha);font-weight:600;min-height:26px}
 .sec details p{margin:6px 0 0}
-.tot{padding:12px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tot b{display:block;font:700 28px "Barlow Condensed",sans-serif}
+.tot{padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--panel)}
+.tot b{display:block;font:700 24px var(--yazi);letter-spacing:-.01em}
 .tot span{font-size:13px;color:var(--soluk)}
-.knote{padding:0 16px 12px;font-size:14px;color:var(--soluk);margin:0}
+.knote{padding:0 16px 12px;font-size:13.5px;color:var(--soluk);margin:0}
+.tot+.knote,.tot+.kalt{padding-top:12px}
 .knote.warn{color:var(--yatti);font-weight:600}
-.kalt{padding:0 16px 16px}
-.kopyala{height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--cizgi);background:var(--panel);color:var(--murekkep);font-weight:600;cursor:pointer}
+.kalt{padding:12px 16px 16px}
+.kopyala{height:38px;padding:0 16px;border-radius:8px;border:1px solid var(--cizgi);background:var(--zemin);color:var(--murekkep);font-weight:600;font-size:14px;cursor:pointer}
 .kopyala:hover{border-color:var(--saha)}
 .st{width:100%;font-size:14px}.st td,.st th{padding:5px 6px;text-align:left}.st .n{text-align:right}
-.dz{display:inline-block;padding:1px 9px;border-radius:999px;font:600 13px Barlow,sans-serif;white-space:nowrap;vertical-align:middle}
+.dz{display:inline-block;padding:1px 9px;border-radius:999px;font:600 12.5px var(--yazi);white-space:nowrap;vertical-align:middle}
 .d-ok{background:var(--tuttu);color:#fff}.d-no{background:var(--yatti);color:#fff}.d-mid{background:var(--ampul);color:#111}.d-wait{background:var(--hucre);color:var(--soluk)}
-.kart header .dz{background:#fff}.kart header .d-ok{color:var(--tuttu)}.kart header .d-no{color:var(--yatti)}.kart header .d-wait{color:#5e6e64}
 .ozet{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
 .ozet div{background:var(--zemin);border:1px solid var(--cizgi);border-radius:10px;padding:8px 14px}
-.ozet b{display:block;font:700 26px "Barlow Condensed",sans-serif}.ozet span{font-size:13px;color:var(--soluk)}
-footer{color:var(--soluk);font-size:14px;border-top:1px solid var(--cizgi)}
+.ozet b{display:block;font:700 22px var(--yazi)}.ozet span{font-size:13px;color:var(--soluk)}
+footer{color:var(--soluk);font-size:13.5px;border-top:1px solid var(--cizgi);margin-top:40px;background:var(--panel)}
 footer b{color:var(--murekkep)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+
 </head>
 <body>
-<div class="yasal" role="note"><b>Bu bir tahmin sitesidir.</b> Gösterilen sonuçlar geçmiş maçlardan hesaplanan olasılıklardır, kesinlik vermez. <b>Yasa dışı bahis suçtur.</b> 18 yaşından küçükler bahis oynayamaz.</div>
+<div class="yasal" role="note"><b>Bu bir tahmin sitesidir.</b> Sonuçlar geçmiş maçlardan hesaplanan olasılıklardır, kesinlik vermez. <b>Yasa dışı bahis suçtur.</b> 18 yaşından küçükler bahis oynayamaz.</div>
 <div class="menu"><div class="wrap">
- <a class="marka" href="#ara"><i>OM</i><span>Oran Motoru</span></a>
+ <a class="marka" href="#kuponlar"><i>OM</i><span>Oran Motoru</span></a>
  <nav aria-label="Bölümler">
-  <a href="#ara">Oran ara</a><a href="#yaklasan">Yaklaşan maçlar</a><a href="#enbasarili">En olası bahisler</a><a href="#olustur">Kupon oluştur</a><a href="#kuponlar">Sitenin kuponları</a>
+  <a href="#kuponlar" data-s="kuponlar">Kuponlar</a><a href="#maclar" data-s="maclar">Maçlar</a><a href="#analiz" data-s="analiz">Analiz</a><a href="#araclar" data-s="araclar">Araçlar</a>
  </nav>
 </div></div>
 
-<header class="band pitch" id="ara">
- <div class="wrap">
-  <h1>Bu oranla oynanmış maçlar nasıl bitti?</h1>
-  <p class="sub">Bir maçın 1-X-2 kapanış oranlarını yaz; 2012'den beri aynı oranla oynanmış maçların ilk yarı ve maç sonu sonuçlarını gör. Ya da aşağıdaki listeden bir maç seç.</p>
-  <form id="f" class="inputs" autocomplete="off">
-   <div class="odd"><label for="o1">1, ev sahibi</label><input id="o1" inputmode="decimal" placeholder="2,10"></div>
-   <div class="odd"><label for="ox">X, beraberlik</label><input id="ox" inputmode="decimal" placeholder="3,40"></div>
-   <div class="odd"><label for="o2">2, deplasman</label><input id="o2" inputmode="decimal" placeholder="3,50"></div>
-   <div class="tol"><label for="tol">Yakınlık: her oran ± <output id="tolv">0.05</output></label><input id="tol" type="range" min="0" max="0.30" step="0.01" value="0.05"></div>
-  </form>
-  <div class="filters">
-   <div class="flt"><label for="lig">Lig</label><select id="lig"></select></div>
-   <div class="flt"><label for="yil">Dönem</label><select id="yil"><option value="0">Tüm sezonlar (2012'den beri)</option><option value="2016">2016 ve sonrası</option><option value="2019">2019 ve sonrası</option><option value="2022">2022 ve sonrası</option><option value="2024">2024 ve sonrası</option></select></div>
-   <label class="chk"><input type="checkbox" id="htonly"> Sadece İY skoru olan maçlar</label>
-  </div>
- </div>
-</header>
+<div class="sayfa" id="p-kuponlar">
+ <section class="band sbas"><div class="wrap">
+  <h1>Günün kuponları</h1>
+  <p class="lead">Her gün üç kupon, her birinde üç farklı maç: banko (toplam oran en az 1,70), orta (en az 3,00) ve sürpriz (en az 15,00).</p>
+  <details class="nasil"><summary>Kuponlar nasıl hazırlanıyor?</summary>
+   <p>Site, o toplam oranı sağlayan bütün üçlü kombinasyonlara bakar ve üç maçın birlikte tutma ihtimali en yüksek olanını seçer. İhtimaller, oranı bu maça en yakın geçmiş maçlarda o bahsin ne sıklıkla tuttuğuna göre hesaplanır.</p>
+   <p>Her kupon ilk maçına yaklaşık 1 saat kala, o anki oranlarla bir kez yayınlanır ve sonra değişmez. Maç bittikten yaklaşık yarım saat sonra her seçime “Tuttu” ya da “Yattı” yazılır. Bir maçın adına dokunursan o oranlarla oynanmış son 5 maçı görürsün.</p>
+  </details>
+ </div></section>
+ <section class="band kup" id="kuponlar" style="padding-top:8px"><div class="wrap">
+  <div class="tabs" id="ktabs" role="tablist" aria-label="Kupon günleri"></div>
+  <p class="note" id="kmeta">Kuponlar yükleniyor…</p>
+  <p class="warnbox" id="kuyari" hidden></p>
+  <div class="kgrid" id="kgrid"></div>
+  <div id="kgecmis" hidden></div>
+  <p class="note" style="margin-top:22px;max-width:72ch">Oranlar yasal bahis bülteninden alınır ve maç saatine kadar değişebilir; oynamadan önce güncel oranı kontrol et. Geçmiş verinin tamamında hiçbir yönteme sürekli oynamak kâr getirmedi; kuponlar kesinlik değil, olasılık gösterir.</p>
+ </div></section>
+</div>
 
-<section class="band" id="ipucu"><div class="wrap"><div class="empty">Yukarıdaki kutulara bir maçın 1, X ve 2 oranlarını yaz ya da aşağıdaki "Yaklaşan maçlar" listesinden bir maç seç. Aynı oranlarla oynanmış maçlar ve sonuçları burada görünecek.</div></div></section>
+<div class="sayfa" id="p-maclar" hidden>
+ <section class="band sbas"><div class="wrap">
+  <h1>Yaklaşan maçlar</h1>
+  <p class="lead">Bültendeki güncel oranlar. Bir maça dokun; aynı oranlarla oynanmış geçmiş maçların sonuçları açılsın.</p>
+ </div></section>
+ <section class="band" id="yaklasan" style="padding-top:8px"><div class="wrap">
+  <div class="mfilt"><input id="mara" type="search" placeholder="Takım veya lig ara" aria-label="Takım veya lig ara"><select id="mgun" aria-label="Gün"><option value="">Tüm günler</option></select><label class="chk" style="align-self:center;cursor:pointer"><input type="checkbox" id="mesle" style="flex:none;padding:0;margin:0"> Sadece geçmişte aynı oranla oynanmış maçlar</label></div>
+  <div id="mlist"><div class="empty">Maçlar yükleniyor…</div></div>
+ </div></section>
+</div>
 
-<main id="sonuc" hidden>
- <section class="band"><div class="wrap">
-  <div class="secili" id="secili" hidden></div>
-  <div class="head"><span class="big" id="cnt">…</span><span class="note" id="cntt">Veri yükleniyor…</span></div>
-  <div class="grid2">
-   <div>
-    <h2 class="kucuk">İlk yarı / maç sonu</h2>
-    <div class="board" id="board"></div>
-    <p class="note" id="bnote"></p>
-   </div>
-   <div>
-    <div class="side"><h2 class="kucuk">En sık skorlar</h2><div id="skorlar"></div></div>
-    <div class="side"><h2 class="kucuk">Toplam gol</h2><div id="goller"></div></div>
-    <div class="side"><h2 class="kucuk">Maç sonucu</h2><div class="bars" id="bars"></div></div>
-    <div class="side"><h2 class="kucuk">Oranların söylediği</h2><div class="fair" id="fair"></div><p class="note" style="margin:10px 0 0">Girdiğin oranlardan büro payı çıkarılınca kalan olasılıklar. İlk yarı / maç sonu tablosundaki gerçek sonuçlarla karşılaştır.</p></div>
+<div class="sayfa" id="p-analiz" hidden>
+ <section class="band sbas" id="ara"><div class="wrap">
+  <h1>Oran analizi</h1>
+  <p class="sub">Bir maçın 1-X-2 oranlarını yaz; 2012'den beri bu oranlarla oynanmış maçların nasıl bittiğini gör.</p>
+  <div class="formkart">
+   <form id="f" class="inputs" autocomplete="off">
+    <div class="odd"><label for="o1">1 · Ev sahibi</label><input id="o1" inputmode="decimal" placeholder="2,10"></div>
+    <div class="odd"><label for="ox">X · Beraberlik</label><input id="ox" inputmode="decimal" placeholder="3,40"></div>
+    <div class="odd"><label for="o2">2 · Deplasman</label><input id="o2" inputmode="decimal" placeholder="3,50"></div>
+    <div class="tol"><label for="tol">Yakınlık: her oran ± <output id="tolv">0.05</output></label><input id="tol" type="range" min="0" max="0.30" step="0.01" value="0.05"></div>
+   </form>
+   <div class="filters">
+    <div class="flt"><label for="lig">Lig</label><select id="lig"></select></div>
+    <div class="flt"><label for="yil">Dönem</label><select id="yil"><option value="0">Tüm sezonlar (2012'den beri)</option><option value="2016">2016 ve sonrası</option><option value="2019">2019 ve sonrası</option><option value="2022">2022 ve sonrası</option><option value="2024">2024 ve sonrası</option></select></div>
+    <label class="chk"><input type="checkbox" id="htonly"> Sadece İY skoru olan maçlar</label>
    </div>
   </div>
  </div></section>
- <section class="band" style="padding-top:0"><div class="wrap">
-  <h2 class="kucuk" id="lt">Benzer maçlar</h2>
-  <p class="note" style="margin-top:-4px">Oranları girdiğine en yakın olanlar en üstte.</p>
-  <div id="list"></div>
+
+ <section class="band" id="ipucu" style="padding-top:8px"><div class="wrap"><div class="empty">Oran kutularını doldur ya da “Maçlar” sekmesinden bir maç seç. Sonuçlar burada görünecek.</div></div></section>
+
+ <main id="sonuc" hidden>
+  <section class="band" style="padding-top:8px"><div class="wrap">
+   <div class="secili" id="secili" hidden></div>
+   <div class="head"><span class="big" id="cnt">…</span><span class="note" id="cntt">Veri yükleniyor…</span></div>
+   <div class="grid2">
+    <div>
+     <h2 class="kucuk">İlk yarı / maç sonu</h2>
+     <div class="board" id="board"></div>
+     <p class="note" id="bnote"></p>
+    </div>
+    <div>
+     <div class="side"><h2 class="kucuk">En sık skorlar</h2><div id="skorlar"></div></div>
+     <div class="side"><h2 class="kucuk">Toplam gol</h2><div id="goller"></div></div>
+     <div class="side"><h2 class="kucuk">Maç sonucu</h2><div class="bars" id="bars"></div></div>
+     <div class="side"><h2 class="kucuk">Oranların söylediği</h2><div class="fair" id="fair"></div><p class="note" style="margin:10px 0 0">Girdiğin oranlardan büro payı çıkarılınca kalan olasılıklar. Soldaki gerçek sonuçlarla karşılaştır.</p></div>
+    </div>
+   </div>
+  </div></section>
+  <section class="band" style="padding-top:0"><div class="wrap">
+   <h2 class="kucuk" id="lt">Benzer maçlar</h2>
+   <p class="note" style="margin-top:-6px">Oranları girdiğine en yakın olanlar en üstte.</p>
+   <div id="list"></div>
+  </div></section>
+ </main>
+</div>
+
+<div class="sayfa" id="p-araclar" hidden>
+ <section class="band sbas"><div class="wrap">
+  <h1>Bahis araçları</h1>
+  <p class="lead">Bugün ve yarının maçlarında en olası bahisler ve kendi kuponunu hazırlama araçları. Liste saatte bir güncel oranlarla yenilenir.</p>
  </div></section>
-</main>
-
-<section class="band blok" id="yaklasan"><div class="wrap">
- <h2>Yaklaşan maçlar</h2>
- <p class="lead">Bültendeki güncel oranlar; sayfa her açıldığında yeniden alınır. "İncele"ye bas, o maçın oranlarıyla oynanmış geçmiş maçlar yukarıda açılsın.</p>
- <div class="mfilt"><input id="mara" type="search" placeholder="Takım veya lig ara" aria-label="Takım veya lig ara"><select id="mgun" aria-label="Gün"><option value="">Tüm günler</option></select><label class="chk" style="align-self:center;display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="mesle" style="flex:none;width:20px;height:20px;padding:0;margin:0"> Sadece geçmişte aynı oranla oynanmış maçlar</label></div>
- <div id="mlist"><div class="empty">Maçlar yükleniyor…</div></div>
-</div></section>
-
-<section class="band blok" id="enbasarili"><div class="wrap">
- <h2>En olası bahisler</h2>
- <p class="lead">Her maç için gerçekçi ihtimali en yüksek bahis. Gerçekçi ihtimal, 1-X-2 oranı bu maça yakın yüzlerce geçmiş maçta o bahsin ne sıklıkla tuttuğudur: 2,5 yıllık testte gerçek sonuçlar bu yüzdeye uydu. Yanında bülten oranının verdiği ihtimal var; ikisi çoğu zaman birbirine yakındır, çünkü büro da aynı şeyi bilir. Bu liste ve aşağıdaki “Kupon oluştur” saatte bir güncel oranlarla yenilenir; sitenin kayıtlı kuponları ise değişmez.</p>
- <div class="kform"><div class="fl"><label class="lb" for="eigun">Gün</label><select id="eigun"><option value="hepsi">Bugün ve yarın</option></select></div><div class="fl"><label class="lb" for="eimin">Bahsin en az oranı</label><input id="eimin" inputmode="decimal" value="1,30"></div></div>
- <div id="eilist"><div class="empty">Yükleniyor…</div></div>
-</div></section>
-
-<section class="band blok" id="olustur"><div class="wrap">
- <h2>Kupon oluştur</h2>
- <p class="lead">Kupon türünü, maç sayısını ve her maçın en az oranını seç. Güvenli kupon gerçekçi ihtimali en yüksek seçimleri, sürpriz kupon ise gerçekçi ihtimaline göre oranı en cömert görünen yüksek oranlı seçimleri alır. Her maç eklendikçe kuponun tutma ihtimali düşer.</p>
- <div class="kform">
-  <div class="fl"><span class="lb" id="kturu-lb">Kupon türü</span><div class="seg" id="kturu" role="group" aria-labelledby="kturu-lb"><button type="button" class="segb on" data-tur="guvenli" aria-pressed="true">Güvenli</button><button type="button" class="segb" data-tur="surpriz" aria-pressed="false">Sürpriz</button></div></div>
-  <div class="fl"><label class="lb" for="kadet">Maç sayısı</label><select id="kadet"></select></div>
-  <div class="fl"><label class="lb" for="kmin">Her maçın en az oranı</label><input id="kmin" inputmode="decimal" value="1,20"></div>
-  <div class="fl"><label class="lb" for="kgun">Gün</label><select id="kgun"><option value="hepsi">Bugün ve yarın</option></select></div>
-  <button type="button" class="kbtn" id="kyap">Kupon oluştur</button>
- </div>
- <p class="note" id="knot" style="margin:0 0 12px">Kupon verisi yükleniyor…</p>
- <div id="ksonuc"></div>
-</div></section>
-
-<section class="band kup blok" id="kuponlar"><div class="wrap">
- <h2>Sitenin kuponları</h2>
- <p class="lead">Site her gün 3 kupon yayınlar, her birinde 3 farklı maç: banko kupon (toplam oran en az 1,70), orta kupon (en az 3,00) ve sürpriz kupon (en az 15,00). Her kupon, o oranı sağlayan bütün 3'lü kombinasyonlar arasından birlikte tutma ihtimali en yüksek olanıdır. Her kupon, ilk maçına yaklaşık 1 saat kala, o anki (kapanışa en yakın) oranlarla bir kez yayınlanır ve bir daha değişmez. İhtimaller, oranı bu maça en yakın geçmiş maçlarda o bahsin ne sıklıkla tuttuğuna göre hesaplanır; bir maçın adına dokunursan o oranlarla oynanmış son 5 maçı görürsün. Maç bittikten yaklaşık yarım saat sonra her seçime “Tuttu” ya da “Yattı” yazılır. “Geçmiş kuponlar” sekmesindeki karnede sitenin dediklerinin ne kadar tuttuğunu görebilirsin.</p>
- <div class="tabs" id="ktabs" role="tablist" aria-label="Kupon günleri"></div>
- <p class="note" id="kmeta">Kuponlar yükleniyor…</p>
- <p class="warnbox" id="kuyari" hidden></p>
- <div class="kgrid" id="kgrid"></div>
- <div id="kgecmis" hidden></div>
- <p class="note" style="margin-top:18px">Kupon oranları yasal bahis bülteninden alınır; oranlar maç saatine kadar değişebilir, oynamadan önce güncel oranı kontrol et. Geçmiş verinin tamamında hiçbir yönteme sürekli oynamak kâr getirmedi; kuponlar kesinlik değil, olasılık gösterir.</p>
-</div></section>
+ <section class="band bolum" id="enbasarili" style="padding-top:8px"><div class="wrap">
+  <h2>En olası bahisler</h2>
+  <p class="lead">Her maç için geçmişte en sık tutan bahis.</p>
+  <details class="nasil"><summary>Gerçekçi ihtimal ne demek?</summary><p>1-X-2 oranı bu maça yakın yüzlerce geçmiş maçta o bahsin ne sıklıkla tuttuğudur. 2,5 yıllık testte gerçek sonuçlar bu yüzdeye uydu. Yanında bülten oranının verdiği ihtimal var; ikisi çoğu zaman birbirine yakındır, çünkü büro da aynı şeyi bilir.</p></details>
+  <div class="kform"><div class="fl"><label class="lb" for="eigun">Gün</label><select id="eigun"><option value="hepsi">Bugün ve yarın</option></select></div><div class="fl"><label class="lb" for="eimin">Bahsin en az oranı</label><input id="eimin" inputmode="decimal" value="1,30"></div></div>
+  <div id="eilist"><div class="empty">Yükleniyor…</div></div>
+ </div></section>
+ <section class="band blok bolum" id="olustur"><div class="wrap">
+  <h2>Kupon oluştur</h2>
+  <p class="lead">Kupon türünü, maç sayısını ve her maçın en az oranını seç. Her maç eklendikçe kuponun tutma ihtimali düşer.</p>
+  <div class="kform">
+   <div class="fl"><span class="lb" id="kturu-lb">Kupon türü</span><div class="seg" id="kturu" role="group" aria-labelledby="kturu-lb"><button type="button" class="segb on" data-tur="guvenli" aria-pressed="true">Güvenli</button><button type="button" class="segb" data-tur="surpriz" aria-pressed="false">Sürpriz</button></div></div>
+   <div class="fl"><label class="lb" for="kadet">Maç sayısı</label><select id="kadet"></select></div>
+   <div class="fl"><label class="lb" for="kmin">Her maçın en az oranı</label><input id="kmin" inputmode="decimal" value="1,20"></div>
+   <div class="fl"><label class="lb" for="kgun">Gün</label><select id="kgun"><option value="hepsi">Bugün ve yarın</option></select></div>
+   <button type="button" class="kbtn" id="kyap">Kupon oluştur</button>
+  </div>
+  <p class="note" id="knot" style="margin:0 0 12px">Kupon verisi yükleniyor…</p>
+  <div id="ksonuc"></div>
+ </div></section>
+</div>
 
 <footer class="band"><div class="wrap">Veri: 2012/13 sezonundan bugüne geçmiş maç sonuçları ve uluslararası kapanış oranları. 2019 öncesi maçların çoğunda oranlar başka bir büronun kapanış oranından çevrilmiştir (yaklaşık değerdir). Ekstra liglerde (Arjantin, Brezilya, ABD vb.) ilk yarı skoru yok; bu maçlar İY/MS tablosuna girmez. Geçmiş sonuçlar gelecek maçları garanti etmez.<br><b>Bu bir tahmin sitesidir; hiçbir tahmin kesinlik vermez. Yasa dışı bahis suçtur. Bahis yalnızca yasal ve lisanslı kanallardan, 18 yaşından büyükler tarafından oynanabilir.</b></div></footer>
+
+<script>
+// sekmeler: her bölüm ayrı sayfa gibi açılır; eski bağlantılar (#ara, #yaklasan, #enbasarili, #olustur) da çalışır
+const SAYFA={kuponlar:"kuponlar",maclar:"maclar",yaklasan:"maclar",analiz:"analiz",ara:"analiz",araclar:"araclar",enbasarili:"araclar",olustur:"araclar"};
+function sayfaAc(ad,yaz){ad=SAYFA[ad]||"kuponlar";
+ for(const s of document.querySelectorAll(".sayfa"))s.hidden=s.id!=="p-"+ad;
+ for(const a of document.querySelectorAll(".menu nav a"))a.toggleAttribute("aria-current",a.dataset.s===ad),a.dataset.s===ad&&a.setAttribute("aria-current","page");
+ if(yaz&&location.hash!=="#"+ad)history.replaceState(null,"","#"+ad);
+}
+addEventListener("hashchange",()=>{sayfaAc(location.hash.slice(1));scrollTo(0,0)});
+sayfaAc(location.hash.slice(1));
+</script>
 
 <script>{
 const LIG={E0:"İngiltere Premier Lig",E1:"İngiltere Championship",E2:"İngiltere League One",E3:"İngiltere League Two",EC:"İngiltere National League",SC0:"İskoçya Premiership",SC1:"İskoçya Championship",SC2:"İskoçya League One",SC3:"İskoçya League Two",D1:"Almanya Bundesliga",D2:"Almanya 2. Bundesliga",I1:"İtalya Serie A",I2:"İtalya Serie B",SP1:"İspanya La Liga",SP2:"İspanya Segunda",F1:"Fransa Ligue 1",F2:"Fransa Ligue 2",N1:"Hollanda Eredivisie",B1:"Belçika Pro League",P1:"Portekiz Liga",T1:"Türkiye Süper Lig",G1:"Yunanistan Super League",ARG:"Arjantin",AUT:"Avusturya",BRA:"Brezilya Serie A",CHN:"Çin Süper Lig",DNK:"Danimarka Superliga",FIN:"Finlandiya",IRL:"İrlanda",JPN:"Japonya J1",MEX:"Meksika Liga MX",NOR:"Norveç Eliteserien",POL:"Polonya Ekstraklasa",ROU:"Romanya",SWE:"İsveç Allsvenskan",SWZ:"İsviçre Super League",USA:"ABD MLS"};
@@ -427,7 +465,7 @@ $("mlist").addEventListener("click",e=>{
  [["o1",0],["ox",1],["o2",2]].forEach(([id,i])=>$(id).value=o2(d.o[i]).replace(".",","));
  $("secili").innerHTML=`<b>${esc(m.ev)} – ${esc(m.dep)}</b><span class="note">${esc(m.lig)}, ${esc(m.gun)} ${saat(m.t)}</span><p>Bülten oranı ${m.o.map(v=>o2(v).replace(".",",")).join(" – ")}. Aranan oran ${d.o.map(v=>o2(v).replace(".",",")).join(" – ")}: ${esc(d.kaynak).toLowerCase()}. Yakınlık ayarıyla aramayı genişletip daraltabilirsin.</p>`;
  $("secili").hidden=false;run();
- document.getElementById("sonuc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ (sayfaAc("analiz",true),document.getElementById("sonuc")).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 });
 for(const k of ["mara","mgun","mesle"])$(k).addEventListener("input",()=>{mshown=40;mliste()});
 Promise.all([
@@ -459,6 +497,6 @@ renderFair(num("o1"),num("ox"),num("o2"));
 fetch("maclar.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;run();if(MAC.length)mliste()}).catch(e=>{$("sonuc").hidden=false;$("cnt").textContent="Hata";$("cntt").textContent="Maç verisi yüklenemedi. Sayfayı yenilemeyi dene."});
 }
 </script>
-<script src="kupon.js?v=20261129c"></script>
+<script src="kupon.js?v=20261129d"></script>
 </body>
 </html>
