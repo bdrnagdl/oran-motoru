@@ -930,10 +930,329 @@
    "yayinlandi": "29.11.2026 13:37",
    "tutan": 0,
    "durum": "bekliyor"
+  },
+  {
+   "kod": "iyms",
+   "ad": "İY/MS · Sistem 2-3",
+   "tur": "sistem",
+   "not_": "İlk yarı / maç sonu. 3 maçın 2'li ve 3'lü kombinasyonları (4 kolon); 2 maç tutsa bir kolon kazanır. Maç başına oran en az 2,00.",
+   "secimler": [
+    {
+     "mac": "Everton – Liverpool",
+     "idd_ad": "Everton – Liverpool",
+     "mbs": 1,
+     "lig": "İngiltere Premier Lig",
+     "saat": "29.11 15:00",
+     "secim": "İlk yarı / maç sonu 2/2",
+     "oran": 2.31,
+     "gecmis": 0.4,
+     "ortalama": 0.347,
+     "yakin_n": 196,
+     "olasilik": 0.347,
+     "n": 25,
+     "hits": 10,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 4.50 – 3.80 – 1.75. Geçmişte birebir aynı oranlarla oynanmış 25 maç var. Bunların 10 tanesinde (%40) \"İlk yarı / maç sonu 2/2\" oldu. Oranı buna yakın (her biri ±%5) 196 maçta bu sonuç %35 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 2.31; bu oran bu sonuca yaklaşık %43 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 0-1 (4 kez), 1-2 (4 kez), 1-3 (3 kez). Not: örnek sayısı (25) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "2_90",
+     "sov": null,
+     "sec": "2/2",
+     "fd_ev": "Everton",
+     "fd_dep": "Liverpool",
+     "gun": "29/11/2026",
+     "t": 1795953600,
+     "idd_id": 3337282,
+     "son5": [
+      {
+       "tarih": "2025-08-22",
+       "mac": "West Ham – Chelsea",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "1-3",
+       "ms": "1-5",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-04-27",
+       "mac": "Cardiff – Middlesbrough",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "0-1",
+       "ms": "1-4",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-04-14",
+       "mac": "Sassuolo – Milan",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "2-1",
+       "ms": "3-3",
+       "tuttu": false
+      },
+      {
+       "tarih": "2024-03-09",
+       "mac": "Morecambe – Wrexham",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "1-1",
+       "ms": "1-3",
+       "tuttu": false
+      },
+      {
+       "tarih": "2024-02-28",
+       "mac": "Sassuolo – Napoli",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "1-3",
+       "ms": "1-6",
+       "tuttu": true
+      }
+     ],
+     "oran_1x2": [
+      4.5,
+      3.8,
+      1.75
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "Sunderland – Tottenham",
+     "idd_ad": "Sunderland – Tottenham",
+     "mbs": 1,
+     "lig": "İngiltere Premier Lig",
+     "saat": "29.11 17:05",
+     "secim": "İlk yarı / maç sonu 2/2",
+     "oran": 2.73,
+     "gecmis": 0.259,
+     "ortalama": 0.319,
+     "yakin_n": 279,
+     "olasilik": 0.319,
+     "n": 27,
+     "hits": 7,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 3.75 – 3.50 – 2.00. Geçmişte birebir aynı oranlarla oynanmış 27 maç var. Bunların 7 tanesinde (%26) \"İlk yarı / maç sonu 2/2\" oldu. Oranı buna yakın (her biri ±%3) 279 maçta bu sonuç %32 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 2.73; bu oran bu sonuca yaklaşık %37 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-1 (4 kez), 0-1 (4 kez), 0-2 (3 kez). Not: örnek sayısı (27) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "2_90",
+     "sov": null,
+     "sec": "2/2",
+     "fd_ev": "Sunderland",
+     "fd_dep": "Tottenham",
+     "gun": "29/11/2026",
+     "t": 1795961100,
+     "idd_id": 3336157,
+     "son5": [
+      {
+       "tarih": "2025-08-17",
+       "mac": "Metz – Strasbourg",
+       "oran": [
+        3.75,
+        3.5,
+        2.0
+       ],
+       "iy": "0-0",
+       "ms": "0-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2025-04-20",
+       "mac": "Reims – Toulouse",
+       "oran": [
+        3.75,
+        3.5,
+        2.0
+       ],
+       "iy": "1-0",
+       "ms": "1-0",
+       "tuttu": false
+      },
+      {
+       "tarih": "2025-03-02",
+       "mac": "Montpellier – Rennes",
+       "oran": [
+        3.75,
+        3.5,
+        2.0
+       ],
+       "iy": "0-1",
+       "ms": "0-4",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-03-23",
+       "mac": "Harrogate – Bradford",
+       "oran": [
+        3.75,
+        3.5,
+        2.0
+       ],
+       "iy": "1-0",
+       "ms": "3-0",
+       "tuttu": false
+      },
+      {
+       "tarih": "2023-12-08",
+       "mac": "Montpellier – Lens",
+       "oran": [
+        3.75,
+        3.5,
+        2.0
+       ],
+       "iy": "0-0",
+       "ms": "0-0",
+       "tuttu": false
+      }
+     ],
+     "oran_1x2": [
+      3.75,
+      3.5,
+      2.0
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "Udinese – Fiorentina",
+     "idd_ad": "Udinese – Fiorentina",
+     "mbs": 1,
+     "lig": "İtalya Serie A",
+     "saat": "29.11 14:30",
+     "secim": "İlk yarı / maç sonu 2/2",
+     "oran": 3.03,
+     "gecmis": 0.229,
+     "ortalama": 0.305,
+     "yakin_n": 187,
+     "olasilik": 0.305,
+     "n": 48,
+     "hits": 11,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 3.10 – 3.50 – 2.25. Geçmişte birebir aynı oranlarla oynanmış 49 maç var. Bunların ilk yarı skoru bilinen 48 tanesinin 11 tanesinde (%23) \"İlk yarı / maç sonu 2/2\" oldu. Oranı buna yakın (her biri ±%3) 187 maçta bu sonuç %30 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 3.03; bu oran bu sonuca yaklaşık %33 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 0-1 (7 kez), 1-2 (5 kez), 2-3 (4 kez).",
+     "key": "2_90",
+     "sov": null,
+     "sec": "2/2",
+     "fd_ev": "Udinese",
+     "fd_dep": "Fiorentina",
+     "gun": "29/11/2026",
+     "t": 1795951800,
+     "idd_id": 3336600,
+     "son5": [
+      {
+       "tarih": "2026-09-01",
+       "mac": "Stoke – Norwich",
+       "oran": [
+        3.3,
+        3.4,
+        2.1
+       ],
+       "iy": "1-0",
+       "ms": "1-0",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-04-06",
+       "mac": "Kocaelispor – Buyuksehyr",
+       "oran": [
+        3.3,
+        3.4,
+        2.1
+       ],
+       "iy": "0-0",
+       "ms": "0-0",
+       "tuttu": false
+      },
+      {
+       "tarih": "2025-11-29",
+       "mac": "Sheffield Weds – Preston",
+       "oran": [
+        3.3,
+        3.4,
+        2.1
+       ],
+       "iy": "2-1",
+       "ms": "2-3",
+       "tuttu": false
+      },
+      {
+       "tarih": "2025-11-23",
+       "mac": "Karlsruhe – Elversberg",
+       "oran": [
+        3.3,
+        3.4,
+        2.1
+       ],
+       "iy": "0-1",
+       "ms": "2-3",
+       "tuttu": true
+      },
+      {
+       "tarih": "2025-11-09",
+       "mac": "Panathinaikos – PAOK",
+       "oran": [
+        3.3,
+        3.4,
+        2.1
+       ],
+       "iy": "2-0",
+       "ms": "2-1",
+       "tuttu": false
+      }
+     ],
+     "oran_1x2": [
+      3.3,
+      3.4,
+      2.1
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    }
+   ],
+   "ilk_mac": 1795951800,
+   "kolon": 4,
+   "tablo": [
+    {
+     "tutan": 0,
+     "olasilik": 0.3092,
+     "en_az": 0,
+     "en_cok": 0
+    },
+    {
+     "tutan": 1,
+     "olasilik": 0.4446,
+     "en_az": 0,
+     "en_cok": 0
+    },
+    {
+     "tutan": 2,
+     "olasilik": 0.2125,
+     "en_az": 6.31,
+     "en_cok": 8.27
+    },
+    {
+     "tutan": 3,
+     "olasilik": 0.0337,
+     "en_az": 40.69,
+     "en_cok": 40.69
+    }
+   ],
+   "sistem_min": 2,
+   "yayinlandi": "29.11.2026 13:57",
+   "tutan": 0,
+   "durum": "bekliyor"
   }
  ],
  "mac_sayisi": 86,
  "uygun_mac": 19,
  "min_n": 20,
- "hazirlandi": "29.11.2026 13:37"
+ "hazirlandi": "29.11.2026 13:57"
 }
