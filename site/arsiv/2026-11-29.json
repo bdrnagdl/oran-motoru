@@ -1249,10 +1249,622 @@
    "yayinlandi": "29.11.2026 13:57",
    "tutan": 0,
    "durum": "bekliyor"
+  },
+  {
+   "kod": "ms",
+   "ad": "Maç sonucu",
+   "tur": "normal",
+   "not_": "Maç sonucu 1, X ya da 2. 3 maçın hepsinin tutması gerekir. Maç başına oran en az 3,00.",
+   "secimler": [
+    {
+     "mac": "Sociedad – Sevilla",
+     "idd_ad": "Real Sociedad – Sevilla",
+     "mbs": 1,
+     "lig": "İspanya La Liga",
+     "saat": "29.11 23:00",
+     "secim": "Maç sonucu X",
+     "oran": 3.26,
+     "gecmis": 0.417,
+     "ortalama": 0.301,
+     "yakin_n": 678,
+     "olasilik": 0.301,
+     "n": 24,
+     "hits": 10,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 2.10 – 3.50 – 3.25. Geçmişte birebir aynı oranlarla oynanmış 24 maç var. Bunların 10 tanesinde (%42) \"Maç sonucu X\" oldu. Oranı buna yakın (her biri ±%3) 678 maçta bu sonuç %30 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 3.26; bu oran bu sonuca yaklaşık %31 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-1 (5 kez), 1-2 (4 kez), 2-1 (3 kez). Not: örnek sayısı (24) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "1_1",
+     "sov": null,
+     "sec": "0",
+     "fd_ev": "Sociedad",
+     "fd_dep": "Sevilla",
+     "gun": "29/11/2026",
+     "t": 1795982400,
+     "idd_id": 3337372,
+     "son5": [
+      {
+       "tarih": "2026-08-15",
+       "mac": "Cadiz – Celta B",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": "0-0",
+       "ms": "0-0",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-05-30",
+       "mac": "Qingdao West Coast – Shanghai Shenhua",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": null,
+       "ms": "2-2",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-03-14",
+       "mac": "Toronto FC – New York Red Bulls",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": null,
+       "ms": "1-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-03-08",
+       "mac": "Gaziantep – Karagumruk",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": "0-0",
+       "ms": "1-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-02-28",
+       "mac": "Atl. San Luis – Puebla",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": null,
+       "ms": "0-1",
+       "tuttu": false
+      }
+     ],
+     "oran_1x2": [
+      2.1,
+      3.5,
+      3.25
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "Greuther Furth – Bielefeld",
+     "idd_ad": "Greuther Furth – Arminia Bielefeld",
+     "mbs": 1,
+     "lig": "Almanya 2. Bundesliga",
+     "saat": "29.11 15:30",
+     "secim": "Maç sonucu X",
+     "oran": 3.19,
+     "gecmis": 0.25,
+     "ortalama": 0.299,
+     "yakin_n": 194,
+     "olasilik": 0.299,
+     "n": 28,
+     "hits": 7,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 3.10 – 3.60 – 2.15. Geçmişte birebir aynı oranlarla oynanmış 28 maç var. Bunların 7 tanesinde (%25) \"Maç sonucu X\" oldu. Oranı buna yakın (her biri ±%3) 194 maçta bu sonuç %30 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 3.19; bu oran bu sonuca yaklaşık %31 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 0-2 (4 kez), 3-2 (3 kez), 1-1 (3 kez). Not: örnek sayısı (28) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "1_1",
+     "sov": null,
+     "sec": "0",
+     "fd_ev": "Greuther Furth",
+     "fd_dep": "Bielefeld",
+     "gun": "29/11/2026",
+     "t": 1795955400,
+     "idd_id": 3336975,
+     "son5": [
+      {
+       "tarih": "2026-05-16",
+       "mac": "Samsunspor – Goztep",
+       "oran": [
+        3.1,
+        3.6,
+        2.15
+       ],
+       "iy": "1-0",
+       "ms": "3-0",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-05-10",
+       "mac": "Fortuna Dusseldorf – Elversberg",
+       "oran": [
+        3.1,
+        3.6,
+        2.15
+       ],
+       "iy": "2-0",
+       "ms": "3-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-03-22",
+       "mac": "Preußen Münster – Magdeburg",
+       "oran": [
+        3.1,
+        3.6,
+        2.15
+       ],
+       "iy": "0-1",
+       "ms": "1-3",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-03-21",
+       "mac": "Yunnan Yukun – Shandong Taishan",
+       "oran": [
+        3.1,
+        3.6,
+        2.15
+       ],
+       "iy": null,
+       "ms": "4-0",
+       "tuttu": false
+      },
+      {
+       "tarih": "2025-12-06",
+       "mac": "St Truiden – Club Brugge",
+       "oran": [
+        3.1,
+        3.6,
+        2.15
+       ],
+       "iy": "2-1",
+       "ms": "3-2",
+       "tuttu": false
+      }
+     ],
+     "oran_1x2": [
+      3.1,
+      3.6,
+      2.15
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "Swansea – Cardiff",
+     "idd_ad": "Swansea City – Cardiff City",
+     "mbs": 1,
+     "lig": "İngiltere Championship",
+     "saat": "29.11 15:00",
+     "secim": "Maç sonucu X",
+     "oran": 3.44,
+     "gecmis": 0.167,
+     "ortalama": 0.299,
+     "yakin_n": 572,
+     "olasilik": 0.299,
+     "n": 24,
+     "hits": 4,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 2.00 – 3.60 – 3.40. Geçmişte birebir aynı oranlarla oynanmış 24 maç var. Bunların 4 tanesinde (%17) \"Maç sonucu X\" oldu. Oranı buna yakın (her biri ±%5) 572 maçta bu sonuç %30 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 3.44; bu oran bu sonuca yaklaşık %29 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-0 (6 kez), 2-1 (4 kez), 0-0 (3 kez). Not: örnek sayısı (24) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "1_1",
+     "sov": null,
+     "sec": "0",
+     "fd_ev": "Swansea",
+     "fd_dep": "Cardiff",
+     "gun": "29/11/2026",
+     "t": 1795953600,
+     "idd_id": 3336928,
+     "son5": [
+      {
+       "tarih": "2026-10-10",
+       "mac": "Darmstadt – Cottbus",
+       "oran": [
+        2.05,
+        3.7,
+        3.1
+       ],
+       "iy": "1-1",
+       "ms": "3-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-09-05",
+       "mac": "Vaduz – Lausanne",
+       "oran": [
+        2.05,
+        3.75,
+        3.1
+       ],
+       "iy": null,
+       "ms": "3-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-04-19",
+       "mac": "Club Leon – Juarez",
+       "oran": [
+        2.05,
+        3.7,
+        3.1
+       ],
+       "iy": null,
+       "ms": "3-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-03-07",
+       "mac": "Barnsley – Exeter",
+       "oran": [
+        2.05,
+        3.7,
+        3.1
+       ],
+       "iy": "2-0",
+       "ms": "2-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-03-01",
+       "mac": "Rangers – Celtic",
+       "oran": [
+        2.05,
+        3.7,
+        3.1
+       ],
+       "iy": "2-0",
+       "ms": "2-2",
+       "tuttu": true
+      }
+     ],
+     "oran_1x2": [
+      2.05,
+      3.7,
+      3.1
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    }
+   ],
+   "ilk_mac": 1795953600,
+   "toplam_oran": 35.77,
+   "tutma_olasiligi": 0.02689,
+   "yayinlandi": "29.11.2026 14:11",
+   "durum": "bekliyor"
+  },
+  {
+   "kod": "ust55",
+   "ad": "5.5 üst · Sistem 3-4-5",
+   "tur": "sistem",
+   "not_": "Maçta 6 ve üzeri gol: sürpriz kupon. 5 maçın 3'lü, 4'lü ve 5'li kombinasyonları (16 kolon); 3 maç tutsa bir kolon kazanır.",
+   "secimler": [
+    {
+     "mac": "Everton – Liverpool",
+     "idd_ad": "Everton – Liverpool",
+     "mbs": 1,
+     "lig": "İngiltere Premier Lig",
+     "saat": "29.11 15:00",
+     "secim": "Toplam 5.5 gol üst",
+     "oran": 7.37,
+     "gecmis": 0.12,
+     "ortalama": 0.077,
+     "yakin_n": 222,
+     "olasilik": 0.077,
+     "n": 25,
+     "hits": 3,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 4.50 – 3.80 – 1.75. Geçmişte birebir aynı oranlarla oynanmış 25 maç var. Bunların 3 tanesinde (%12) \"Toplam 5.5 gol üst\" oldu. Oranı buna yakın (her biri ±%5) 222 maçta bu sonuç %8 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 7.37; bu oran bu sonuca yaklaşık %14 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 0-1 (4 kez), 1-2 (4 kez), 1-3 (3 kez). Not: örnek sayısı (25) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "2_101",
+     "sov": "5.5",
+     "sec": "Üst",
+     "fd_ev": "Everton",
+     "fd_dep": "Liverpool",
+     "gun": "29/11/2026",
+     "t": 1795953600,
+     "idd_id": 3337282,
+     "son5": [
+      {
+       "tarih": "2025-08-22",
+       "mac": "West Ham – Chelsea",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "1-3",
+       "ms": "1-5",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-04-27",
+       "mac": "Cardiff – Middlesbrough",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "0-1",
+       "ms": "1-4",
+       "tuttu": false
+      },
+      {
+       "tarih": "2024-04-14",
+       "mac": "Sassuolo – Milan",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "2-1",
+       "ms": "3-3",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-03-09",
+       "mac": "Morecambe – Wrexham",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "1-1",
+       "ms": "1-3",
+       "tuttu": false
+      },
+      {
+       "tarih": "2024-02-28",
+       "mac": "Sassuolo – Napoli",
+       "oran": [
+        4.5,
+        3.8,
+        1.75
+       ],
+       "iy": "1-3",
+       "ms": "1-6",
+       "tuttu": true
+      }
+     ],
+     "oran_1x2": [
+      4.5,
+      3.8,
+      1.75
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "Swansea – Cardiff",
+     "idd_ad": "Swansea City – Cardiff City",
+     "mbs": 1,
+     "lig": "İngiltere Championship",
+     "saat": "29.11 15:00",
+     "secim": "Toplam 5.5 gol üst",
+     "oran": 6.55,
+     "gecmis": 0.0,
+     "ortalama": 0.072,
+     "yakin_n": 572,
+     "olasilik": 0.072,
+     "n": 24,
+     "hits": 0,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 2.00 – 3.60 – 3.40. Geçmişte birebir aynı oranlarla oynanmış 24 maç var. Bunların 0 tanesinde (%0) \"Toplam 5.5 gol üst\" oldu. Oranı buna yakın (her biri ±%5) 572 maçta bu sonuç %7 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 6.55; bu oran bu sonuca yaklaşık %15 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-0 (6 kez), 2-1 (4 kez), 0-0 (3 kez). Not: örnek sayısı (24) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "2_101",
+     "sov": "5.5",
+     "sec": "Üst",
+     "fd_ev": "Swansea",
+     "fd_dep": "Cardiff",
+     "gun": "29/11/2026",
+     "t": 1795953600,
+     "idd_id": 3336928,
+     "son5": [
+      {
+       "tarih": "2026-10-10",
+       "mac": "Darmstadt – Cottbus",
+       "oran": [
+        2.05,
+        3.7,
+        3.1
+       ],
+       "iy": "1-1",
+       "ms": "3-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-09-05",
+       "mac": "Vaduz – Lausanne",
+       "oran": [
+        2.05,
+        3.75,
+        3.1
+       ],
+       "iy": null,
+       "ms": "3-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-04-19",
+       "mac": "Club Leon – Juarez",
+       "oran": [
+        2.05,
+        3.7,
+        3.1
+       ],
+       "iy": null,
+       "ms": "3-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-03-07",
+       "mac": "Barnsley – Exeter",
+       "oran": [
+        2.05,
+        3.7,
+        3.1
+       ],
+       "iy": "2-0",
+       "ms": "2-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-03-01",
+       "mac": "Rangers – Celtic",
+       "oran": [
+        2.05,
+        3.7,
+        3.1
+       ],
+       "iy": "2-0",
+       "ms": "2-2",
+       "tuttu": false
+      }
+     ],
+     "oran_1x2": [
+      2.05,
+      3.7,
+      3.1
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "For Sittard – Heerenveen",
+     "idd_ad": "Fortuna Sittard – Heerenveen",
+     "mbs": 1,
+     "lig": "Hollanda Eredivisie",
+     "saat": "29.11 16:30",
+     "secim": "Toplam 5.5 gol üst",
+     "oran": 6.96,
+     "gecmis": 0.0,
+     "ortalama": 0.041,
+     "yakin_n": 196,
+     "olasilik": 0.041,
+     "n": 24,
+     "hits": 0,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 4.00 – 3.60 – 1.91. Geçmişte birebir aynı oranlarla oynanmış 24 maç var. Bunların 0 tanesinde (%0) \"Toplam 5.5 gol üst\" oldu. Oranı buna yakın (her biri ±%3) 196 maçta bu sonuç %4 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 6.96; bu oran bu sonuca yaklaşık %14 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-1 (5 kez), 0-2 (4 kez), 1-2 (3 kez). Not: örnek sayısı (24) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "2_101",
+     "sov": "5.5",
+     "sec": "Üst",
+     "fd_ev": "For Sittard",
+     "fd_dep": "Heerenveen",
+     "gun": "29/11/2026",
+     "t": 1795959000,
+     "idd_id": 3336863,
+     "son5": [
+      {
+       "tarih": "2026-09-05",
+       "mac": "Hull – Aston Villa",
+       "oran": [
+        4.0,
+        3.6,
+        1.91
+       ],
+       "iy": "0-0",
+       "ms": "0-0",
+       "tuttu": false
+      },
+      {
+       "tarih": "2024-04-07",
+       "mac": "Aris – Panathinaikos",
+       "oran": [
+        4.0,
+        3.6,
+        1.91
+       ],
+       "iy": "0-0",
+       "ms": "0-2",
+       "tuttu": false
+      },
+      {
+       "tarih": "2024-04-01",
+       "mac": "Burton – Barnsley",
+       "oran": [
+        4.0,
+        3.6,
+        1.91
+       ],
+       "iy": "1-0",
+       "ms": "1-3",
+       "tuttu": false
+      },
+      {
+       "tarih": "2024-02-27",
+       "mac": "Forest Green – Wrexham",
+       "oran": [
+        4.0,
+        3.6,
+        1.91
+       ],
+       "iy": "1-0",
+       "ms": "1-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2024-02-23",
+       "mac": "Charleroi – Genk",
+       "oran": [
+        4.0,
+        3.6,
+        1.91
+       ],
+       "iy": "0-0",
+       "ms": "0-1",
+       "tuttu": false
+      }
+     ],
+     "oran_1x2": [
+      4.0,
+      3.6,
+      1.91
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    }
+   ],
+   "ilk_mac": 1795953600,
+   "kolon": 1,
+   "tablo": [
+    {
+     "tutan": 0,
+     "olasilik": 0.8222,
+     "en_az": 0,
+     "en_cok": 0
+    },
+    {
+     "tutan": 1,
+     "olasilik": 0.1667,
+     "en_az": 0,
+     "en_cok": 0
+    },
+    {
+     "tutan": 2,
+     "olasilik": 0.0109,
+     "en_az": 0,
+     "en_cok": 0
+    },
+    {
+     "tutan": 3,
+     "olasilik": 0.0002,
+     "en_az": 335.98,
+     "en_cok": 335.98
+    }
+   ],
+   "sistem_min": 3,
+   "eksik": "Bugün bu bahiste 3 uygun maç vardı.",
+   "yayinlandi": "29.11.2026 14:11",
+   "tutan": 0,
+   "durum": "bekliyor"
   }
  ],
  "mac_sayisi": 86,
  "uygun_mac": 19,
  "min_n": 20,
- "hazirlandi": "29.11.2026 13:57"
+ "hazirlandi": "29.11.2026 14:11"
 }
