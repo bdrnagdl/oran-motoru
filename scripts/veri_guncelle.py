@@ -112,6 +112,9 @@ def main():
         df[c] = df[c].astype(str).str.replace(r'[",]', " ", regex=True).str.strip()
     df = df.dropna(subset=["date", "fthg", "ftag", "b365ch", "b365cd", "b365ca"])
     df = df[(df.b365ch > 1) & (df.b365cd > 1) & (df.b365ca > 1)]
+    once = len(df)
+    df = df[(df.ou_u > 1) & (df.ou_a > 1)]   # 2.5 alt/üst oranı olmayan maç hiç kullanılmaz
+    print(f"2.5 alt/üst oranı olmadığı için çıkarılan maç: {once - len(df)}", flush=True)
     df = df.drop_duplicates(subset=["league", "date", "home", "away"]).sort_values(["date", "league"])
     df = df.drop(columns=["psch", "pscd", "psca"])
     if len(df) < 40000:
@@ -132,7 +135,7 @@ def main():
 
     # yaklaşan maçlar
     fx = []
-    for yol in ["/fixtures.csv", "/new_league_fixtures.csv"]:
+    for yol in ["/fixtures.csv"]:   # ek liglerde 2.5 alt/üst oranı yok; onların fikstürü alınmaz
         t = indir(yol)
         if not t:
             sys.exit(f"HATA: {yol} indirilemedi")
