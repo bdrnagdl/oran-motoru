@@ -45,7 +45,7 @@ function canli(kok){
   });
  }
 }
-(()=>{const st=document.createElement("style");st.textContent=".simdi{display:block;font:600 11px Barlow,sans-serif;text-align:right;margin-top:2px}.simdi.ayni{color:var(--soluk)}.simdi.dus{color:#b4231a}.simdi.cik{color:var(--saha)}@media(prefers-color-scheme:dark){.simdi.dus{color:#ff8a80}.simdi.cik{color:#7fd3a4}}.gi{font-weight:700}.karne td,.karne th{padding:6px 10px}.karne{border-collapse:collapse;width:100%;font-size:14px}.karne th{text-align:left;font-weight:600;color:var(--soluk)}.karne td.n,.karne th.n{text-align:right}.karne tr+tr td{border-top:1px solid var(--cizgi)}";document.head.appendChild(st)})();
+(()=>{const st=document.createElement("style");st.textContent=".simdi{display:block;font:600 11px var(--yazi);text-align:right;margin-top:2px}.simdi.ayni{color:var(--soluk)}.simdi.dus{color:#b4231a}.simdi.cik{color:var(--saha)}@media(prefers-color-scheme:dark){.simdi.dus{color:#ff8a80}.simdi.cik{color:#7fd3a4}}.gi{font-weight:700}.karne td,.karne th{padding:6px 10px}.karne{border-collapse:collapse;width:100%;font-size:14px}.karne th{text-align:left;font-weight:600;color:var(--soluk)}.karne td.n,.karne th.n{text-align:right}.karne tr+tr td{border-top:1px solid var(--cizgi)}";document.head.appendChild(st)})();
 
 // ---- tek seçim satırı (kartların içinde)
 const secim=(s,ek,ca)=>`<div class="sec${s.durum==="tuttu"?" ok":s.durum==="yatti"?" no":""}">
@@ -61,12 +61,6 @@ document.addEventListener("click",e=>{const m=e.target.closest(".sec .m");if(!m)
 (()=>{const st=document.createElement("style");st.textContent=".sec:has(details.son5) .m{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.son5 summary{cursor:pointer;font-weight:600;color:var(--saha);margin-top:6px}.son5 table{font-size:13px}.son5 td,.son5 th{white-space:nowrap;padding:4px 6px}.kart.bekle{opacity:.75}.kart.bekle header p{margin-top:6px}";document.head.appendChild(st)})();
 const KUPONLAR=[["banko","Banko kupon · 3 maç"],["orta","Orta kupon · 3 maç"],["surpriz","Sürpriz kupon · 3 maç"]];
 const bekleKart=ad=>`<article class="kart bekle"><header><h3>${esc(ad)}</h3><p>Henüz yayınlanmadı. İlk maçına yaklaşık 1 saat kala, o anki oranlarla yayınlanacak ve sonra değişmeyecek.</p></header></article>`;
-
-// ---- "Golazo taktiği": küçük bir düğmenin arkasında duran deneme kuponları
-let GOLAZO_ACIK=false;
-const golazoBlok=(G,iso)=>`<div class="golazo" style="grid-column:1/-1"><button type="button" class="gbtn" aria-expanded="${GOLAZO_ACIK}">Golazo taktiği${G.length?` (${G.length})`:""} ${GOLAZO_ACIK?"▴":"▾"}</button><div class="gicerik"${GOLAZO_ACIK?"":" hidden"}><p class="knote" style="max-width:72ch">Deneme: bir X hesabının yöntemi. Bültenin kendi oranına göre en çok gol beklediği maçlar, saatine göre 3'lü gruplar; her grup için "iki yarıda 1.5 üst" ve "İY KG + 2Y KG" sistem 2-3 kuponu. Günde en çok 5 kupon, her biri ilk maçına yaklaşık 1 saat kala yayınlanır. Sitenin kendi yöntemiyle karşılaştırmak için karnede ayrı tutulur.</p>${G.length?`<div class="kgrid">${G.map(k=>kart(k,true)).join("")}</div>`:`<p class="knote">${iso>=BUGUN?"Bugün için henüz yayınlanmadı.":"Bu gün golazo kuponu yok."}</p>`}</div></div>`;
-document.addEventListener("click",e=>{const b=e.target.closest(".golazo .gbtn");if(!b)return;GOLAZO_ACIK=!GOLAZO_ACIK;const ic=b.nextElementSibling;ic.hidden=!GOLAZO_ACIK;b.setAttribute("aria-expanded",GOLAZO_ACIK);b.innerHTML=b.innerHTML.replace(/[▴▾]/,GOLAZO_ACIK?"▴":"▾");canli(ic)});
-(()=>{const st=document.createElement("style");st.textContent=".golazo{margin-top:8px}.gbtn{font:600 13px Barlow,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--cizgi);background:transparent;color:var(--soluk);cursor:pointer}.gbtn:hover{color:var(--murekkep)}.golazo .gicerik{margin-top:10px}";document.head.appendChild(st)})();
 
 // ---- sitenin kupon kartı (günün kuponları ve geçmiş)
 function kart(k,tam){
@@ -85,21 +79,21 @@ function kart(k,tam){
   alt=`<div class="tot"><div><b>${k.toplam_oran?say(k.toplam_oran):"–"}</b><span>toplam oran</span></div>${tam?`<div><b>${yuz(ih)}</b><span>gerçekçi tutma ihtimali</span></div>`:""}</div>${tam&&k.durum!=="tuttu"&&k.durum!=="yatti"?ihUyari(ih):""}`;
  }
  const kopya=S.length?`<div class="kalt">${kopyaDugme(k.ad,S.map(s=>`${s.mac}: ${s.secim} (${o2(s.oran)})`))}</div>`:"";
- return `<article class="kart${RENK[k.tur]??" s"}"><header><h3>${esc(k.ad)}</h3>${rozet(k.durum)}${tam?`<p>${esc(k.not_)}</p>`:""}${k.yayinlandi?`<p><b>Yayınlandı: ${esc(k.yayinlandi)}</b></p>`:""}${tam&&k.eksik?`<p>${esc(k.eksik)}</p>`:""}</header>${sec||'<p class="knote" style="padding-top:12px">Bu gün için bu kupona uygun maç bulunamadı.</p>'}${alt}${kopya}</article>`;
+ return `<article class="kart k-${esc(k.kod||"x")}"><header><h3>${esc(k.ad)}</h3>${rozet(k.durum)}${tam?`<p>${esc(k.not_)}</p>`:""}${k.yayinlandi?`<p><b>Yayınlandı: ${esc(k.yayinlandi)}</b></p>`:""}${tam&&k.eksik?`<p>${esc(k.eksik)}</p>`:""}</header>${sec||'<p class="knote" style="padding-top:12px">Bu gün için bu kupona uygun maç bulunamadı.</p>'}${alt}${kopya}</article>`;
 }
 
 // ---- günün kuponları ve geçmiş
 let IDX=[],FILTRE="tutan";
 function gunGoster(iso){
  $("kgecmis").hidden=true;$("kgrid").hidden=false;$("kmeta").textContent="Yükleniyor…";$("kuyari").hidden=true;$("kgrid").innerHTML="";
- const ust=`${uzun(iso)}. Site her gün 3 kupon yayınlar: banko (toplam oran en az 1,70), orta (en az 3,00) ve sürpriz (en az 15,00); her birinde 3 farklı maç var. Her kupon, ilk maçına yaklaşık 1 saat kala o anki (kapanışa en yakın) oranlarla yayınlanır ve sonra değişmez. Bir maçın adına dokunursan o oranlarla oynanmış son 5 maç açılır. Saatler Türkiye saatiyle.`;
+ const ust=`${uzun(iso)}. Saatler Türkiye saatiyle.`;
  fetch(`arsiv/${iso}.json`,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   $("kmeta").textContent=ust;
   const B={};for(const k of j.kuponlar)if(k.kod)B[k.kod]=k;
-  const KK=new Set(KUPONLAR.map(x=>x[0])),eski=j.kuponlar.filter(k=>!KK.has(k.kod)&&!String(k.kod||"").startsWith("golazo")),G=j.kuponlar.filter(k=>String(k.kod||"").startsWith("golazo"));
-  $("kgrid").innerHTML=KUPONLAR.map(([kod,ad])=>B[kod]?kart(B[kod],true):(iso>=BUGUN?bekleKart(ad):"")).join("")+eski.map(k=>kart(k,true)).join("")+golazoBlok(G,iso)+`<p class="knote">Oranlar kuponun yayınlandığı anda bültenden alındı. Başlamamış maçlarda oranın altında "şimdi" yazıyorsa bültendeki oran o arada değişmiştir; "güncel" yazıyorsa aynıdır.</p>`;
+  const KK=new Set(KUPONLAR.map(x=>x[0])),eski=j.kuponlar.filter(k=>!KK.has(k.kod));
+  $("kgrid").innerHTML=KUPONLAR.map(([kod,ad])=>B[kod]?kart(B[kod],true):(iso>=BUGUN?bekleKart(ad):"")).join("")+eski.map(k=>kart(k,true)).join("")+`<p class="knote">Oranlar kuponun yayınlandığı anda bültenden alındı. Başlamamış maçlarda oranın altında "şimdi" yazıyorsa bültendeki oran o arada değişmiştir; "güncel" yazıyorsa aynıdır.</p>`;
   canli($("kgrid"));
- }).catch(()=>{$("kmeta").textContent=ust;$("kgrid").innerHTML=iso>=BUGUN?KUPONLAR.map(([kod,ad])=>bekleKart(ad)).join("")+golazoBlok([],iso):'<div class="empty">Bu günün kuponu yok.</div>'});
+ }).catch(()=>{$("kmeta").textContent=ust;$("kgrid").innerHTML=iso>=BUGUN?KUPONLAR.map(([kod,ad])=>bekleKart(ad)).join(""):'<div class="empty">Bu günün kuponu yok.</div>'});
 }
 function gecmisGoster(){
  $("kgrid").hidden=true;$("kuyari").hidden=true;$("kgecmis").hidden=false;
@@ -129,20 +123,18 @@ function karne(){
    const ort=f=>x.reduce((t,s)=>t+f(s),0)/x.length;
    return `<tr><td>${l}</td><td class="n">${x.length}</td><td class="n">${yuz(ort(s=>s.g))}</td><td class="n"><b>${yuz(ort(s=>s.t))}</b></td><td class="n">${yuz(ort(s=>s.a))}</td></tr>`}).join("");
   const top=S.filter(s=>s.t).length;
-  el.innerHTML=`<h3 class="gunbaslik">Karne: dediklerimiz ne kadar tuttu?</h3><p class="note" style="margin:0 0 10px;max-width:72ch">Son ${KARNE.gun} günde sitenin kuponlarındaki ${S.length} sonuçlanmış seçimin ${top} tanesi tuttu. Aşağıda seçimler sitenin verdiği gerçekçi ihtimale göre gruplandı. İki sütun birbirine yakınsa site doğru ölçüyor demektir. Gün sayısı az olduğunda rakamlar şanstan çok etkilenir; birkaç hafta sonra anlamlı hale gelir.</p><div class="scroll"><table class="karne"><thead><tr><th>Sitenin dediği</th><th class="n">Seçim</th><th class="n">Ortalama tahmin</th><th class="n">Gerçekte tutan</th><th class="n">Aynı oranlı % (eski ölçü)</th></tr></thead><tbody>${rows}</tbody></table></div>`+(KARNE.gz&&KARNE.gz.kupon?`<p class="note" style="margin:10px 0 0;max-width:72ch"><b>Golazo taktiği (deneme):</b> ${KARNE.gz.kupon} sonuçlanmış kuponun ${KARNE.gz.tutan} tanesi kârla tuttu, ${KARNE.gz.kismen} tanesi kısmen tuttu. Seçimlerin %${Math.round(100*KARNE.gz.secT/KARNE.gz.sec)}'i tuttu (${KARNE.gz.secT}/${KARNE.gz.sec}).</p>`:"");
+  el.innerHTML=`<h3 class="gunbaslik">Karne: dediklerimiz ne kadar tuttu?</h3><p class="note" style="margin:0 0 10px;max-width:72ch">Son ${KARNE.gun} günde sitenin kuponlarındaki ${S.length} sonuçlanmış seçimin ${top} tanesi tuttu. Aşağıda seçimler sitenin verdiği gerçekçi ihtimale göre gruplandı. İki sütun birbirine yakınsa site doğru ölçüyor demektir. Gün sayısı az olduğunda rakamlar şanstan çok etkilenir; birkaç hafta sonra anlamlı hale gelir.</p><div class="scroll"><table class="karne"><thead><tr><th>Sitenin dediği</th><th class="n">Seçim</th><th class="n">Ortalama tahmin</th><th class="n">Gerçekte tutan</th><th class="n">Aynı oranlı % (eski ölçü)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
  };
  if(KARNE){yaz();return}
  const G=IDX.filter(g=>g.tarih<=BUGUN).map(g=>g.tarih).sort().reverse().slice(0,30);
  Promise.all(G.map(t=>fetch(`arsiv/${t}.json`,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null))).then(L=>{
-  const S=[],gor=new Set(),GZ={kupon:0,tutan:0,kismen:0,sec:0,secT:0};
+  const S=[],gor=new Set();
   for(const j of L){if(!j)continue;for(const k of j.kuponlar){
-   if(String(k.kod||"").startsWith("golazo")){if(["tuttu","yatti","kismen"].includes(k.durum)){GZ.kupon++;if(k.durum==="tuttu")GZ.tutan++;if(k.durum==="kismen")GZ.kismen++}
-    for(const s of k.secimler)if(s.durum==="tuttu"||s.durum==="yatti"){GZ.sec++;if(s.durum==="tuttu")GZ.secT++}continue}
    for(const s of k.secimler){
    if((s.durum!=="tuttu"&&s.durum!=="yatti")||!s.ortalama)continue;
    const id=(s.idd_ad||s.mac)+"|"+s.secim;if(gor.has(id))continue;gor.add(id);
    S.push({g:s.ortalama,t:s.durum==="tuttu"?1:0,a:s.gecmis||0})}}}
-  KARNE=S;KARNE.gun=G.length;KARNE.gz=GZ;yaz();
+  KARNE=S;KARNE.gun=G.length;yaz();
  });
 }
 $("kgecmis").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;FILTRE=b.dataset.f;gecmisGoster()});
@@ -212,7 +204,7 @@ function eiAc(tr){
  const s=$("secili");
  s.innerHTML=`<b>${esc(c.m.ad)}</b><span class="note">${esc(c.m.lig)}, ${esc(c.m.saat)}</span><p>Bu maçın uluslararası oranı ${o.join(" – ")}. Aşağıda bu oranlarla oynanmış geçmiş maçların sonuçları var. Listede gördüğün bahis "${esc(c.ad)}": oranı buna yakın geçmiş maçlarda ${yuz(c.base)} tuttu (birebir aynı oranlı ${c.n} maçta ${c.hits} kez).</p>`;
  s.hidden=false;
- setTimeout(()=>document.getElementById("sonuc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}),250);
+ setTimeout(()=>(sayfaAc("analiz",true),document.getElementById("sonuc")).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}),250);
 }
 $("eilist").addEventListener("click",e=>{if(e.target.closest("button,a,details"))return;const tr=e.target.closest(".eirow");if(tr)eiAc(tr)});
 $("eilist").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const tr=e.target.closest(".eirow");if(tr){e.preventDefault();eiAc(tr)}});
