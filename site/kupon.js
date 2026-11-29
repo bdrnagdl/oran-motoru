@@ -59,7 +59,7 @@ const tarihTR=t=>t?t.slice(8,10)+"."+t.slice(5,7)+"."+t.slice(0,4):"";
 const son5=s=>s.son5&&s.son5.length?`<details class="son5"><summary>Bu oranlarla oynanmış son ${s.son5.length} maç</summary><p class="knote" style="margin:6px 0">Bu maçın kupon anındaki uluslararası oranı ${(s.oran_1x2||[]).map(o2).join(" – ")}. Oranı buna en yakın geçmiş maçlar, en yenisinden:</p><div class="scroll"><table class="st"><thead><tr><th>Tarih</th><th class="n">Bahis</th><th class="n">MS</th><th class="n">İY</th><th>Maç</th><th class="n">1 – X – 2</th></tr></thead><tbody>${[...s.son5].sort((a,b)=>b.tarih.localeCompare(a.tarih)).map(x=>`<tr><td>${tarihTR(x.tarih)}</td><td class="n">${x.tuttu==null?"–":x.tuttu?'<span class="dz d-ok">Tuttu</span>':'<span class="dz d-no">Yattı</span>'}</td><td class="n"><b>${esc(x.ms)}</b></td><td class="n">${x.iy??"–"}</td><td>${esc(x.mac)}</td><td class="n">${x.oran.map(o2).join(" – ")}</td></tr>`).join("")}</tbody></table></div></details>`:"";
 document.addEventListener("click",e=>{const m=e.target.closest(".sec .m");if(!m)return;const d=m.closest(".sec").querySelector("details.son5");if(d)d.open=!d.open});
 (()=>{const st=document.createElement("style");st.textContent=".sec:has(details.son5) .m{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.son5 summary{cursor:pointer;font-weight:600;color:var(--saha);margin-top:6px}.son5 table{font-size:13px}.son5 td,.son5 th{white-space:nowrap;padding:4px 6px}.kart.bekle{opacity:.75}.kart.bekle header p{margin-top:6px}";document.head.appendChild(st)})();
-const KUPONLAR=[["iki_yari_15","İki yarıda da 1.5 üst · Sistem 2-3"],["ust25","2.5 üst"],["kg_kg","İY KG var + 2Y KG var · Sistem 2-3"],["iyms","İY/MS · Sistem 2-3"],["ms","Maç sonucu"],["ust55","5.5 üst · Sistem 3-4-5"]];
+const KUPONLAR=[["iki_yari_15","İki yarıda da 1.5 üst · Sistem 2-3"],["ust25","2.5 üst"],["kg_kg","İY KG var + 2Y KG var · Sistem 2-3"],["iyms","İY/MS · Sistem 2-3"],["ms","Maç sonucu"],["ust55","5.5 üst · Sistem 3-4-5"],["deger2","Günün değerli ikilisi"]];
 const bekleKart=ad=>`<article class="kart bekle"><header><h3>${esc(ad)}</h3><p>Henüz yayınlanmadı. İlk maçına yaklaşık 1 saat kala, o anki oranlarla yayınlanacak ve sonra değişmeyecek.</p></header></article>`;
 
 // ---- sitenin kupon kartı (günün kuponları ve geçmiş)
@@ -86,7 +86,7 @@ function kart(k,tam){
 let IDX=[],FILTRE="tutan";
 function gunGoster(iso){
  $("kgecmis").hidden=true;$("kgrid").hidden=false;$("kmeta").textContent="Yükleniyor…";$("kuyari").hidden=true;$("kgrid").innerHTML="";
- const ust=`${uzun(iso)}. Site her gün 6 kupon yayınlar. Her kupon, ilk maçına yaklaşık 1 saat kala o anki (kapanışa en yakın) oranlarla yayınlanır ve sonra değişmez. Bir maçın adına dokunursan o oranlarla oynanmış son 5 maç açılır. Saatler Türkiye saatiyle.`;
+ const ust=`${uzun(iso)}. Site her gün 7 kupon yayınlar. Her kupon, ilk maçına yaklaşık 1 saat kala o anki (kapanışa en yakın) oranlarla yayınlanır ve sonra değişmez. Bir maçın adına dokunursan o oranlarla oynanmış son 5 maç açılır. Saatler Türkiye saatiyle.`;
  fetch(`arsiv/${iso}.json`,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   $("kmeta").textContent=ust;
   const B={};for(const k of j.kuponlar)if(k.kod)B[k.kod]=k;
@@ -263,6 +263,27 @@ function yakin4(){
  $("k4sonuc").innerHTML=`<div class="kgrid">${B.length?havuzKart(`Banko, en yakın ${B.length} maç`,"Her maçın, oranı buna yakın geçmiş maçlarda en sık tutan bahsi. Oran en az 1,20.",B,"",""):""}${S.length?havuzKart(`Sürpriz, en yakın ${S.length} maç`,"Her maçın, gerçekçi ihtimaline göre oranı en cömert görünen yüksek oranlı bahsi. Oran en az 3,00. Tutma ihtimali çok düşük.",S," s",""):""}</div>`;canli($("k4sonuc"));
 }
 $("k4yap").addEventListener("click",yakin4);
+
+// ---- şu anki listeden en değerli 2'li: gerçekçi ihtimali en az %60, oranı ihtimaline göre adil ya da cömert
+// (ihtimal x oran >= 0,97) iki farklı maç; toplam oran en az 1,80; birlikte tutma ihtimali en yüksek çift
+function degerIkili(A){
+ const C=A.filter(c=>c.base>=0.60&&c.oran>=1.15&&c.oran<=2.2&&c.mbc<=2);
+ for(const esik of [0.97,0.93,0]){
+  const mac={};for(const c of C.filter(c=>c.base*c.oran>=esik).sort((a,b)=>b.base-a.base)){const L=mac[c.mid]=mac[c.mid]||[];if(L.length<4)L.push(c)}
+  const L=Object.values(mac).flat();let en=null,puan=-1;
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.mid===b.mid||a.oran*b.oran<1.8)continue;
+   const p=a.base*b.base+1e-3*(a.base*a.oran+b.base*b.oran);if(p>puan){puan=p;en=[a,b]}}
+  if(en)return{K:en.sort((a,b)=>a.m.t-b.m.t),tam:esik>0.9};
+ }
+ return null;
+}
+(()=>{const d=document.createElement("div");d.innerHTML=`<h3 class="gunbaslik">Şu an en değerli 2'li</h3><p class="note" style="margin:0 0 12px;max-width:72ch">Listedeki bütün başlamamış maçların bütün bahislerine bakar. Gerçekçi ihtimali en az %60 olan ve bülten oranı bu ihtimale göre adil ya da cömert olan seçimlerden, toplam oranı en az 1,80 olup birlikte tutma ihtimali en yüksek 2 maçı seçer.</p><button type="button" class="kbtn" id="d2yap">En değerli 2'li kuponu hazırla</button><div id="d2sonuc"></div>`;$("ksonuc").after(d)})();
+$("d2yap").addEventListener("click",()=>{
+ if(!HV){$("d2sonuc").innerHTML='<div class="empty" style="margin-top:14px">Kupon verisi henüz hazır değil.</div>';return}
+ const r=degerIkili(havuz($("kgun").value||"hepsi",1.01));
+ if(!r){$("d2sonuc").innerHTML='<div class="empty" style="margin-top:14px">Şu an şartlara uyan iki maç yok. Gün seçimini "Bugün ve yarın" yapıp tekrar dene.</div>';return}
+ $("d2sonuc").innerHTML=`<div class="tekkart">${havuzKart("En değerli 2'li",`Gerçekçi ihtimali en yüksek ve oranı ${r.tam?"adil ya da cömert":"bu ihtimale en yakın"} iki seçim. İki maçın da tutması gerekir.`,r.K,"",r.tam?"":'<p class="knote warn">Şu an oranı adil olan yeterli seçim yok; en yakın çift verildi.</p>')}</div>`;canli($("d2sonuc"));
+});
 
 fetch("havuz.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
  HV=j;if(!j){$("knot").textContent="Kupon verisi henüz hazır değil.";$("eilist").innerHTML='<div class="empty">Veri henüz hazır değil.</div>';return}
