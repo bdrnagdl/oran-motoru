@@ -54,6 +54,17 @@ def ust25(d):
     return out.round(3)
 
 
+def ou_ham(d):
+    """Ham 2.5 üst ve 2.5 alt oranları (önce Bet365 kapanış, yoksa Pinnacle kapanış, yoksa ortalama...)."""
+    uu, aa = pd.Series(np.nan, index=d.index), pd.Series(np.nan, index=d.index)
+    for u, a in OU_CIFT:
+        if u not in d or a not in d: continue
+        ou, oa = pd.to_numeric(d[u], errors="coerce"), pd.to_numeric(d[a], errors="coerce")
+        ok = uu.isna() & (ou > 1) & (oa > 1)
+        uu[ok] = ou[ok]; aa[ok] = oa[ok]
+    return uu.round(2), aa.round(2)
+
+
 def sezonlar():
     bugun = dt.date.today()
     son = bugun.year if bugun.month >= 7 else bugun.year - 1
@@ -77,7 +88,8 @@ def main():
             p = pd.DataFrame(dict(src="M", league=lg, season=s, date=tarih(d["Date"]), home=d["HomeTeam"], away=d["AwayTeam"],
                                   fthg=d.get("FTHG"), ftag=d.get("FTAG"), hthg=d.get("HTHG"), htag=d.get("HTAG"),
                                   b365ch=d.get("B365CH"), b365cd=d.get("B365CD"), b365ca=d.get("B365CA"),
-                                  psch=d.get("PSCH"), pscd=d.get("PSCD"), psca=d.get("PSCA"), ust25=ust25(d)))
+                                  psch=d.get("PSCH"), pscd=d.get("PSCD"), psca=d.get("PSCA"), ust25=ust25(d),
+                                  ou_u=ou_ham(d)[0], ou_a=ou_ham(d)[1]))
             parcalar.append(p)
         print("sezon", s, "tamam", flush=True)
     for lg in EKSTRA:
@@ -89,10 +101,11 @@ def main():
         p = pd.DataFrame(dict(src="X", league=lg + "|" + d["League"].astype(str), season=d["Season"], date=tarih(d["Date"]),
                               home=d["Home"], away=d["Away"], fthg=d.get("HG"), ftag=d.get("AG"), hthg=None, htag=None,
                               b365ch=d.get("B365CH"), b365cd=d.get("B365CD"), b365ca=d.get("B365CA"),
-                              psch=d.get("PSCH"), pscd=d.get("PSCD"), psca=d.get("PSCA"), ust25=ust25(d)))
+                              psch=d.get("PSCH"), pscd=d.get("PSCD"), psca=d.get("PSCA"), ust25=ust25(d),
+                                  ou_u=ou_ham(d)[0], ou_a=ou_ham(d)[1]))
         parcalar.append(p)
     df = pd.concat(parcalar, ignore_index=True)
-    for c in ["fthg", "ftag", "hthg", "htag", "b365ch", "b365cd", "b365ca", "psch", "pscd", "psca", "ust25"]:
+    for c in ["fthg", "ftag", "hthg", "htag", "b365ch", "b365cd", "b365ca", "psch", "pscd", "psca", "ust25", "ou_u", "ou_a"]:
         df[c] = pd.to_numeric(df[c], errors="coerce")
     df = pinnacle_cevir(df)
     for c in ["home", "away"]:
@@ -111,7 +124,8 @@ def main():
     d2 = df.sort_values("date", ascending=False)
     satir = [json.dumps([r.date, r.league if r.src == "M" else r.league.split("|")[0], r.home, r.away, n(r.fthg), n(r.ftag),
                          n(r.hthg), n(r.htag), round(r.b365ch, 2), round(r.b365cd, 2), round(r.b365ca, 2),
-                         1 if r.kaynak == "P" else 0, None if pd.isna(r.ust25) else round(float(r.ust25), 3)],
+                         1 if r.kaynak == "P" else 0, None if pd.isna(r.ust25) else round(float(r.ust25), 3),
+                         None if pd.isna(r.ou_u) else round(float(r.ou_u), 2), None if pd.isna(r.ou_a) else round(float(r.ou_a), 2)],
                         ensure_ascii=False, separators=(",", ":")) for r in d2.itertuples()]
     with open("site/maclar.json", "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(satir) + "\n]\n")
