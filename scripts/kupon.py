@@ -192,6 +192,17 @@ def guncel_oran(idd, o):
     pf = [1 / v for v in o]; sf = sum(pf)
     if max(abs(a / si - b / sf) for a, b in zip(pi, pf)) < 0.02: return o, False
     return tuple(yuvarla(1 / (a / si * MARJ)) for a in pi), True
+# UEFA kupaları (Şampiyonlar, Avrupa, Konferans Ligi) fikstürde yok; bültenden gelir. Oranları uluslararası karşılığına çevrilir.
+for x in (IDD or []):
+    if not x.get("uefa") or not x.get("t"): continue
+    bas_tr = dt.datetime.fromtimestamp(x["t"], ZoneInfo("Europe/Istanbul"))
+    if bas_tr.strftime("%d/%m/%Y") != GUN: continue
+    _m1 = {s[2]: float(s[3]) for s in x.get("secenekler", []) if s[0] == "1_1"}
+    if not all(k in _m1 for k in ("1", "0", "2")): continue
+    _pi = [1 / _m1["1"], 1 / _m1["0"], 1 / _m1["2"]]; _si = sum(_pi)
+    o3 = [yuvarla(1 / (q / _si * MARJ)) for q in _pi]
+    fx.append(dict(lig=x["uefa"], saat=bas_tr.astimezone(ZoneInfo("Europe/London")).strftime("%H:%M"), ev=x["fd_ev"], dep=x["fd_dep"],
+                   row={"B365H": o3[0], "B365D": o3[1], "B365A": o3[2]}, ht=True))
 for f in fx:
     r = f["row"]; o = tuple(fnum(r.get(c)) for c in ("B365H", "B365D", "B365A"))
     if None in o: continue
