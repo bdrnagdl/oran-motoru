@@ -59,7 +59,7 @@ const tarihTR=t=>t?t.slice(8,10)+"."+t.slice(5,7)+"."+t.slice(0,4):"";
 const son5=s=>s.son5&&s.son5.length?`<details class="son5"><summary>Bu oranlarla oynanmış son ${s.son5.length} maç</summary><p class="knote" style="margin:6px 0">Bu maçın kupon anındaki uluslararası oranı ${(s.oran_1x2||[]).map(o2).join(" – ")}. Oranı buna en yakın geçmiş maçlar, en yenisinden:</p><div class="scroll"><table class="st"><thead><tr><th>Tarih</th><th class="n">Bahis</th><th class="n">MS</th><th class="n">İY</th><th>Maç</th><th class="n">1 – X – 2</th></tr></thead><tbody>${[...s.son5].sort((a,b)=>b.tarih.localeCompare(a.tarih)).map(x=>`<tr><td>${tarihTR(x.tarih)}</td><td class="n">${x.tuttu==null?"–":x.tuttu?'<span class="dz d-ok">Tuttu</span>':'<span class="dz d-no">Yattı</span>'}</td><td class="n"><b>${esc(x.ms)}</b></td><td class="n">${x.iy??"–"}</td><td>${esc(x.mac)}</td><td class="n">${x.oran.map(o2).join(" – ")}</td></tr>`).join("")}</tbody></table></div></details>`:"";
 document.addEventListener("click",e=>{const m=e.target.closest(".sec .m");if(!m)return;const d=m.closest(".sec").querySelector("details.son5");if(d)d.open=!d.open});
 (()=>{const st=document.createElement("style");st.textContent=".sec:has(details.son5) .m{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.son5 summary{cursor:pointer;font-weight:600;color:var(--saha);margin-top:6px}.son5 table{font-size:13px}.son5 td,.son5 th{white-space:nowrap;padding:4px 6px}.kart.bekle{opacity:.75}.kart.bekle header p{margin-top:6px}";document.head.appendChild(st)})();
-const KUPONLAR=[["iki_yari_15","İki yarıda da 1.5 üst · Sistem 2-3"],["ust25","2.5 üst"],["kg_kg","İY KG var + 2Y KG var · Sistem 2-3"],["iyms","İY/MS · Sistem 2-3"],["ms","Maç sonucu"],["ust55","5.5 üst · Sistem 3-4-5"],["deger2","Günün değerli ikilisi"]];
+const KUPONLAR=[["banko","Banko kupon · 3 maç"],["orta","Orta kupon · 3 maç"],["surpriz","Sürpriz kupon · 3 maç"]];
 const bekleKart=ad=>`<article class="kart bekle"><header><h3>${esc(ad)}</h3><p>Henüz yayınlanmadı. İlk maçına yaklaşık 1 saat kala, o anki oranlarla yayınlanacak ve sonra değişmeyecek.</p></header></article>`;
 
 // ---- "Golazo taktiği": küçük bir düğmenin arkasında duran deneme kuponları
@@ -92,11 +92,11 @@ function kart(k,tam){
 let IDX=[],FILTRE="tutan";
 function gunGoster(iso){
  $("kgecmis").hidden=true;$("kgrid").hidden=false;$("kmeta").textContent="Yükleniyor…";$("kuyari").hidden=true;$("kgrid").innerHTML="";
- const ust=`${uzun(iso)}. Site her gün 7 kupon yayınlar. Her kupon, ilk maçına yaklaşık 1 saat kala o anki (kapanışa en yakın) oranlarla yayınlanır ve sonra değişmez. Bir maçın adına dokunursan o oranlarla oynanmış son 5 maç açılır. Saatler Türkiye saatiyle.`;
+ const ust=`${uzun(iso)}. Site her gün 3 kupon yayınlar: banko (toplam oran en az 1,70), orta (en az 3,00) ve sürpriz (en az 15,00); her birinde 3 farklı maç var. Her kupon, ilk maçına yaklaşık 1 saat kala o anki (kapanışa en yakın) oranlarla yayınlanır ve sonra değişmez. Bir maçın adına dokunursan o oranlarla oynanmış son 5 maç açılır. Saatler Türkiye saatiyle.`;
  fetch(`arsiv/${iso}.json`,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   $("kmeta").textContent=ust;
   const B={};for(const k of j.kuponlar)if(k.kod)B[k.kod]=k;
-  const eski=j.kuponlar.filter(k=>!k.kod),G=j.kuponlar.filter(k=>String(k.kod||"").startsWith("golazo"));
+  const KK=new Set(KUPONLAR.map(x=>x[0])),eski=j.kuponlar.filter(k=>!KK.has(k.kod)&&!String(k.kod||"").startsWith("golazo")),G=j.kuponlar.filter(k=>String(k.kod||"").startsWith("golazo"));
   $("kgrid").innerHTML=KUPONLAR.map(([kod,ad])=>B[kod]?kart(B[kod],true):(iso>=BUGUN?bekleKart(ad):"")).join("")+eski.map(k=>kart(k,true)).join("")+golazoBlok(G,iso)+`<p class="knote">Oranlar kuponun yayınlandığı anda bültenden alındı. Başlamamış maçlarda oranın altında "şimdi" yazıyorsa bültendeki oran o arada değişmiştir; "güncel" yazıyorsa aynıdır.</p>`;
   canli($("kgrid"));
  }).catch(()=>{$("kmeta").textContent=ust;$("kgrid").innerHTML=iso>=BUGUN?KUPONLAR.map(([kod,ad])=>bekleKart(ad)).join("")+golazoBlok([],iso):'<div class="empty">Bu günün kuponu yok.</div>'});
