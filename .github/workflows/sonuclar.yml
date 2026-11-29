@@ -1,8 +1,7 @@
 name: Hızlı sonuç güncelleme
 
+# Sonuçlar artık "Kupon bekçisi" tarafından 10 dakikada bir işleniyor; bu iş yalnızca elle çalıştırılır.
 on:
-  schedule:
-    - cron: "17,47 * * * *"   # her 30 dakikada bir: biten maçların sonuçlarını kuponlara işler
   workflow_dispatch: {}
 
 permissions:
