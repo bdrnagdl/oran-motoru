@@ -97,8 +97,8 @@
       3.7,
       3.2
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 1-0 · MS 3-0"
     },
     {
      "mac": "St. Gilloise – Gent",
@@ -509,8 +509,8 @@
       3.7,
       3.2
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "tuttu",
+     "skor": "İY 1-0 · MS 3-0"
     },
     {
      "mac": "Vitoria – Santos",
@@ -1532,15 +1532,15 @@
       3.7,
       3.1
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 1-0 · MS 3-0"
     }
    ],
    "ilk_mac": 1795953600,
    "toplam_oran": 35.77,
    "tutma_olasiligi": 0.02689,
    "yayinlandi": "29.11.2026 14:11",
-   "durum": "bekliyor"
+   "durum": "yatti"
   },
   {
    "kod": "ust55",
@@ -1731,8 +1731,8 @@
       3.7,
       3.1
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 1-0 · MS 3-0"
     },
     {
      "mac": "For Sittard – Heerenveen",
