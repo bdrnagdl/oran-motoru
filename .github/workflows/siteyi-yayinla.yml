@@ -1,0 +1,39 @@
+name: Siteyi yayınla
+
+# Kupon bekçisi yeni kupon ya da sonuç kaydedince siteyi hemen yeniden yayınlar.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sitenin diğer veri dosyalarını al
+        run: |
+          for f in maclar.json havuz.json yaklasan.json; do
+            curl -fsSL "https://bdrnagdl.github.io/oran-motoru/$f" -o "site/$f"
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  yayinla:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
