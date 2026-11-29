@@ -295,7 +295,7 @@ footer b{color:var(--murekkep)}
 
 <section class="band kup blok" id="kuponlar"><div class="wrap">
  <h2>Sitenin kuponları</h2>
- <p class="lead">Site her gün 7 kupon yayınlar: iki yarıda da 1.5 üst, 2.5 üst, iki yarıda da KG var, İY/MS, maç sonucu, 5.5 üst ve günün değerli ikilisi. Her kupon, ilk maçına yaklaşık 1 saat kala, o anki (kapanışa en yakın) oranlarla bir kez yayınlanır ve bir daha değişmez. Maçlar, oranı bu maça en yakın geçmiş maçlarda o bahsin en sık tuttuğu maçlardan seçilir; bir maçın adına dokunursan o oranlarla oynanmış son 5 maçı görürsün. Maç bittikten yaklaşık yarım saat sonra her seçime “Tuttu” ya da “Yattı” yazılır. “Geçmiş kuponlar” sekmesindeki karnede sitenin dediklerinin ne kadar tuttuğunu görebilirsin.</p>
+ <p class="lead">Site her gün 3 kupon yayınlar, her birinde 3 farklı maç: banko kupon (toplam oran en az 1,70), orta kupon (en az 3,00) ve sürpriz kupon (en az 15,00). Her kupon, o oranı sağlayan bütün 3'lü kombinasyonlar arasından birlikte tutma ihtimali en yüksek olanıdır. Her kupon, ilk maçına yaklaşık 1 saat kala, o anki (kapanışa en yakın) oranlarla bir kez yayınlanır ve bir daha değişmez. İhtimaller, oranı bu maça en yakın geçmiş maçlarda o bahsin ne sıklıkla tuttuğuna göre hesaplanır; bir maçın adına dokunursan o oranlarla oynanmış son 5 maçı görürsün. Maç bittikten yaklaşık yarım saat sonra her seçime “Tuttu” ya da “Yattı” yazılır. “Geçmiş kuponlar” sekmesindeki karnede sitenin dediklerinin ne kadar tuttuğunu görebilirsin.</p>
  <div class="tabs" id="ktabs" role="tablist" aria-label="Kupon günleri"></div>
  <p class="note" id="kmeta">Kuponlar yükleniyor…</p>
  <p class="warnbox" id="kuyari" hidden></p>
@@ -450,6 +450,6 @@ renderFair(num("o1"),num("ox"),num("o2"));
 fetch("maclar.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;run();if(MAC.length)mliste()}).catch(e=>{$("sonuc").hidden=false;$("cnt").textContent="Hata";$("cntt").textContent="Maç verisi yüklenemedi. Sayfayı yenilemeyi dene."});
 }
 </script>
-<script src="kupon.js?v=20261129b"></script>
+<script src="kupon.js?v=20261129c"></script>
 </body>
 </html>
