@@ -255,6 +255,7 @@ footer b{color:var(--murekkep)}
    </div>
    <div>
     <div class="side"><h2 class="kucuk">En sık skorlar</h2><div id="skorlar"></div></div>
+    <div class="side"><h2 class="kucuk">Toplam gol</h2><div id="goller"></div></div>
     <div class="side"><h2 class="kucuk">Maç sonucu</h2><div class="bars" id="bars"></div></div>
     <div class="side"><h2 class="kucuk">Oranların söylediği</h2><div class="fair" id="fair"></div><p class="note" style="margin:10px 0 0">Girdiğin oranlardan büro payı çıkarılınca kalan olasılıklar. İlk yarı / maç sonu tablosundaki gerçek sonuçlarla karşılaştır.</p></div>
    </div>
@@ -364,6 +365,9 @@ function draw(){
  for(const i of R){h+=`<div class="lab">İY ${i}</div>`;for(const m of R){const c=hf[i+"/"+m]||0,p=pct(c,hn);h+=`<div class="cellx${hn&&c===hMax?" top":""}"><div class="fill" style="height:${hMax?100*c/hMax:0}%"></div><i>${i}/${m}</i><b>${fmt(p)}</b><span>${c.toLocaleString("tr-TR")} maç</span></div>`}}
  $("board").innerHTML=h;
  const sk={};for(const r of hits)if(r[6]!==null){const k=r[6]+"-"+r[7]+"|"+r[4]+"-"+r[5];sk[k]=(sk[k]||0)+1}
+ const gb=[0,0,0,0];for(const r of hits){const t=r[4]+r[5];gb[t<=1?0:t===2?1:t===3?2:3]++}
+ const GA=[["0–1 gol","1.5 alt"],["2 gol","1.5 üst, 2.5 alt"],["3 gol","2.5 üst, 3.5 alt"],["4 ve üzeri gol","3.5 üst"]];
+ $("goller").innerHTML=n?`<table class="skt"><thead><tr><th>Maç sonu</th><th>Bahis karşılığı</th><th class="n">Maç</th><th class="n">%</th></tr></thead><tbody>${GA.map(([a,b],i)=>`<tr><td>${a}</td><td>${b}</td><td class="n">${gb[i].toLocaleString("tr-TR")}</td><td class="n">${fmt(pct(gb[i],n))}</td></tr>`).join("")}</tbody></table><p class="note" style="margin:6px 0 0">${n.toLocaleString("tr-TR")} maçın toplu hali: 1.5 üst ${fmt(pct(gb[1]+gb[2]+gb[3],n))}, 2.5 üst ${fmt(pct(gb[2]+gb[3],n))}, 3.5 üst ${fmt(pct(gb[3],n))} bitti.</p>`:"";
  const skL=Object.entries(sk).sort((p,q)=>q[1]-p[1]).slice(0,8);
  $("skorlar").innerHTML=skL.length?`<table class="skt"><thead><tr><th>İlk yarı</th><th>Maç sonu</th><th class="n">Maç</th><th class="n">%</th></tr></thead><tbody>${skL.map(([k,c])=>{const [i,m]=k.split("|");return `<tr><td>${i}</td><td><b>${m}</b></td><td class="n">${c.toLocaleString("tr-TR")}</td><td class="n">${fmt(pct(c,hn))}</td></tr>`}).join("")}</tbody></table><p class="note" style="margin:6px 0 0">Bu oranlara yakın, ilk yarı skoru bilinen ${hn.toLocaleString("tr-TR")} maçta en çok görülen ilk yarı ve maç sonu skorları.</p>`:'<p class="note">İlk yarı skoru olan maç yok.</p>';
  $("bnote").textContent=hn?`İY/MS, ilk yarı skoru bilinen ${hn.toLocaleString("tr-TR")} maçtan hesaplandı. Satır ilk yarı, sütun maç sonu sonucu.`:"İY/MS için ilk yarı skoru olan maç yok.";
