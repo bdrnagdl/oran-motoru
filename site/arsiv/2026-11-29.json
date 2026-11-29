@@ -1120,8 +1120,8 @@
       3.5,
       2.0
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "tuttu",
+     "skor": "İY 0-1 · MS 0-2"
     },
     {
      "mac": "Udinese – Fiorentina",
@@ -1247,8 +1247,9 @@
    ],
    "sistem_min": 2,
    "yayinlandi": "29.11.2026 13:57",
-   "tutan": 0,
-   "durum": "bekliyor"
+   "tutan": 1,
+   "durum": "yatti",
+   "donus": 0
   },
   {
    "kod": "ms",
@@ -2889,8 +2890,8 @@
       3.3,
       2.5
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 1-1 · MS 1-2"
     },
     {
      "mac": "Sunderland – Tottenham",
@@ -2982,8 +2983,8 @@
       3.5,
       2.0
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 0-1 · MS 0-2"
     }
    ],
    "ilk_mac": 1795959000,
@@ -3017,7 +3018,8 @@
    "sistem_min": 2,
    "yayinlandi": "29.11.2026 15:52",
    "tutan": 0,
-   "durum": "bekliyor"
+   "durum": "yatti",
+   "donus": 0
   },
   {
    "kod": "golazo_kg_3336863",
@@ -3208,8 +3210,8 @@
       3.3,
       2.5
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 1-1 · MS 1-2"
     },
     {
      "mac": "Sunderland – Tottenham",
@@ -3301,8 +3303,8 @@
       3.5,
       2.0
      ],
-     "durum": "bekliyor",
-     "skor": null
+     "durum": "yatti",
+     "skor": "İY 0-1 · MS 0-2"
     }
    ],
    "ilk_mac": 1795959000,
@@ -3336,7 +3338,8 @@
    "sistem_min": 2,
    "yayinlandi": "29.11.2026 15:52",
    "tutan": 0,
-   "durum": "bekliyor"
+   "durum": "yatti",
+   "donus": 0
   }
  ],
  "mac_sayisi": 49,
