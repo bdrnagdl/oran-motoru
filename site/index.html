@@ -181,6 +181,14 @@ td.d{white-space:nowrap}
 .tab.on{background:var(--murekkep);border-color:var(--murekkep);color:var(--zemin)}
 .warnbox{border-left:3px solid var(--ampul);background:color-mix(in srgb,var(--ampul) 10%,transparent);padding:10px 14px;border-radius:6px}
 .kgrid>.knote{grid-column:1/-1;padding:0}
+.oneriler{display:grid;gap:10px}
+.oneri{border:1px solid var(--cizgi);border-left:4px solid var(--saha);border-radius:10px;padding:12px 14px;background:var(--zemin)}
+.oneri.o-orta{border-left-color:var(--mavi)}.oneri.o-risk{border-left-color:var(--turuncu)}
+.oneri .ust{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.oneri .etk{font-size:12.5px;font-weight:600;color:var(--soluk)}
+.oneri .orn{font:700 20px var(--yazi)}
+.oneri b{display:block;font-size:16px;margin:2px 0 4px}
+.oneri p{margin:0;font-size:14px;color:var(--soluk)}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:14px;align-items:start}
 .tekkart{max-width:640px}
 .kart{background:var(--zemin);border:1px solid var(--cizgi);border-top:4px solid var(--saha);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(15,27,36,.04)}
@@ -289,6 +297,7 @@ footer b{color:var(--murekkep)}
      <h2 class="kucuk">İlk yarı / maç sonu</h2>
      <div class="board" id="board"></div>
      <p class="note" id="bnote"></p>
+     <div id="oneri" hidden></div>
     </div>
     <div>
      <div class="side"><h2 class="kucuk">En sık skorlar</h2><div id="skorlar"></div></div>
@@ -409,7 +418,65 @@ function draw(){
  const skL=Object.entries(sk).sort((p,q)=>q[1]-p[1]).slice(0,8);
  $("skorlar").innerHTML=skL.length?`<table class="skt"><thead><tr><th>İlk yarı</th><th>Maç sonu</th><th class="n">Maç</th><th class="n">%</th></tr></thead><tbody>${skL.map(([k,c])=>{const [i,m]=k.split("|");return `<tr><td>${i}</td><td><b>${m}</b></td><td class="n">${c.toLocaleString("tr-TR")}</td><td class="n">${fmt(pct(c,hn))}</td></tr>`}).join("")}</tbody></table><p class="note" style="margin:6px 0 0">Bu oranlara yakın, ilk yarı skoru bilinen ${hn.toLocaleString("tr-TR")} maçta en çok görülen ilk yarı ve maç sonu skorları.</p>`:'<p class="note">İlk yarı skoru olan maç yok.</p>';
  $("bnote").textContent=hn?`İY/MS, ilk yarı skoru bilinen ${hn.toLocaleString("tr-TR")} maçtan hesaplandı. Satır ilk yarı, sütun maç sonu sonucu.`:"İY/MS için ilk yarı skoru olan maç yok.";
- list();
+ list();oneriler();
+}
+
+// ---- üç öneri: banko, orta riskli, yüksek riskli. Seçilen maçın bültenindeki bahisler, yukarıdaki benzer maçlarda
+// ne sıklıkla tuttuysa ona göre seçilir. ("Maç sonucu ve alt/üst" gibi tek gole kaçan karışık bahisler hiç önerilmez.)
+const EVO={};
+const evOku=id=>EVO[id]||(EVO[id]=fetch(BUL+"event/"+id).then(r=>r.ok?r.json():null).then(j=>j&&j.data).catch(()=>null));
+function bahisTest(key,sov,n){
+ const c=sov===null||sov===undefined||sov===""?null:+sov,X={"1":"1","0":"X","2":"2"},AU={"Alt":-1,"Üst":1};
+ const au=(g,y)=>y===1?g>c:g<c,ms=r=>res(r[4],r[5]),iy=r=>res(r[6],r[7]),t=r=>r[4]+r[5],h=r=>r[6]+r[7],y2=r=>t(r)-h(r);
+ const kg=r=>r[4]>0&&r[5]>0,ikg=r=>r[6]>0&&r[7]>0,y2kg=r=>r[4]-r[6]>0&&r[5]-r[7]>0,EV={"Evet":true,"Hayır":false};
+ const f=(ad,fn,ht)=>({ad,fn,ht});
+ if(key==="1_1"&&X[n])return f(`Maç sonucu ${X[n]}`,r=>ms(r)===X[n]);
+ if(key==="2_92"){const d={"1 ve 0":["1-X","2"],"1 ve 2":["1-2","X"],"0 ve 2":["X-2","1"]}[n];if(d)return f(`Çifte şans ${d[0]}`,r=>ms(r)!==d[1])}
+ if(key==="2_101"&&c!==null&&AU[n])return f(`Toplam ${sov} gol ${n.toLowerCase()}`,r=>au(t(r),AU[n]));
+ if(key==="2_89"&&(n==="Var"||n==="Yok"))return f(`Karşılıklı gol ${n.toLowerCase()}`,r=>kg(r)===(n==="Var"));
+ if(key==="2_60"&&c!==null&&AU[n])return f(`İlk yarı ${sov} gol ${n.toLowerCase()}`,r=>au(h(r),AU[n]),1);
+ if(key==="2_90"&&n&&n.includes("/")){const [a,b]=n.split("/");if(X[a]&&X[b])return f(`İlk yarı / maç sonu ${X[a]}/${X[b]}`,r=>iy(r)===X[a]&&ms(r)===X[b],1)}
+ if(key==="2_88"&&X[n])return f(`İlk yarı sonucu ${X[n]}`,r=>iy(r)===X[n],1);
+ if(key==="2_36"&&X[n])return f(`2. yarı sonucu ${X[n]}`,r=>res(r[4]-r[6],r[5]-r[7])===X[n],1);
+ if(key==="2_720"&&(n==="Var"||n==="Yok"))return f(`İlk yarı karşılıklı gol ${n.toLowerCase()}`,r=>ikg(r)===(n==="Var"),1);
+ if(key==="2_821"&&(n==="Var"||n==="Yok"))return f(`2. yarı karşılıklı gol ${n.toLowerCase()}`,r=>y2kg(r)===(n==="Var"),1);
+ if(key==="2_866"&&n&&n.includes(" / ")){const [a,b]=n.split(" / ");if(a in EV&&b in EV)return f(`1. yarı KG ${EV[a]?"var":"yok"} / 2. yarı KG ${EV[b]?"var":"yok"}`,r=>ikg(r)===EV[a]&&y2kg(r)===EV[b],1)}
+ if(key==="2_730"&&n in EV)return f(`Her iki yarıda 1.5 üst: ${n.toLowerCase()}`,r=>(h(r)>=2&&y2(r)>=2)===EV[n],1);
+ if(key==="2_729"&&n in EV)return f(`Her iki yarıda 1.5 alt: ${n.toLowerCase()}`,r=>(h(r)<=1&&y2(r)<=1)===EV[n],1);
+ if(key==="2_698"&&n&&n.includes(" ve ")){const [a,b]=n.split(" ve ");if(X[a]&&(b==="Var"||b==="Yok"))return f(`Maç sonucu ${X[a]} ve KG ${b.toLowerCase()}`,r=>ms(r)===X[a]&&kg(r)===(b==="Var"))}
+ if(key==="2_700"&&c!==null&&n&&n.includes(" ve ")){const [a,b]=n.split(" ve ");if(AU[a]&&(b==="Var"||b==="Yok"))return f(`Toplam ${sov} ${a.toLowerCase()} ve KG ${b.toLowerCase()}`,r=>au(t(r),AU[a])&&kg(r)===(b==="Var"))}
+ if((key==="2_603"||key==="2_604")&&c!==null&&AU[n]){const ev=key==="2_603";return f(`${ev?"Ev sahibi":"Deplasman"} ${sov} gol ${n.toLowerCase()}`,r=>au(ev?r[4]:r[5],AU[n]))}
+ if(key==="2_4"){const d={"0-1 gol":[0,1],"2-3 gol":[2,3],"4-5 gol":[4,5],"6+ gol":[6,99]}[n];if(d)return f(`Toplam gol ${n}`,r=>t(r)>=d[0]&&t(r)<=d[1])}
+ return null;
+}
+const wil=(k,n,z=1.64)=>{if(!n)return 0;const p=k/n,d=1+z*z/n;return (p+z*z/(2*n)-z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n)))/d};
+function oneriler(){
+ const el=$("oneri"),m=SECILEN,sb=$("secili");
+ const sbb=sb.querySelector("b");
+ if(!m||sb.hidden||!hits.length||!sbb||sbb.textContent!==`${m.ev} – ${m.dep}`){el.hidden=true;el.innerHTML="";return}
+ el.hidden=false;el.innerHTML='<h2 class="kucuk" style="margin-top:24px">Bu maç için üç öneri</h2><p class="note">Bülten yükleniyor…</p>';
+ const H=hits.slice(),Hht=H.filter(r=>r[6]!==null),istek=m;
+ evOku(m.id).then(d=>{
+  if(SECILEN!==istek)return;
+  const A=[];
+  for(const mk of (d&&d.m)||[]){const key=mk.t+"_"+mk.st;if(key==="2_7"||key==="2_724")continue;
+   for(const o of mk.o||[]){if(!(o.odd>1))continue;const b=bahisTest(key,mk.sov,o.n);if(!b)continue;
+    const L=b.ht?Hht:H;if(L.length<30)continue;const k=L.filter(b.fn).length;
+    A.push({ad:b.ad,oran:o.odd,k,n:L.length,p:k/L.length,w:wil(k,L.length)})}}
+  if(!A.length){el.innerHTML='<h2 class="kucuk" style="margin-top:24px">Bu maç için üç öneri</h2><div class="empty">Bu maçın bahisleri bültende bulunamadı ya da benzer maç sayısı az. Yakınlık ayarını büyütmeyi dene.</div>';return}
+  const kul=new Set(),sec=(f,s)=>{const x=A.filter(c=>f(c)&&!kul.has(c.ad)).sort(s)[0];if(x)kul.add(x.ad);return x};
+  const banko=sec(c=>c.oran>=1.2&&c.oran<1.7,(a,b)=>b.w-a.w)||sec(c=>c.oran>=1.15,(a,b)=>b.w-a.w);
+  const orta=sec(c=>c.oran>=1.7&&c.oran<3,(a,b)=>b.w-a.w);
+  const risk=sec(c=>c.oran>=3&&c.oran<=20&&c.k>=5,(a,b)=>b.w*b.oran-a.w*a.oran);
+  const y=v=>"%"+Math.round(100*v),o=v=>o2(v).replace(".",",");
+  const adil=c=>{const b=1/c.oran,f=c.w-b;return f>0.02?`Bültenin oranı bu ihtimali ${y(b)} sayıyor; yani oran geçmişe göre biraz cömert.`:c.p-b<-0.03?`Bültenin oranı bu ihtimali ${y(b)} sayıyor; geçmiş biraz daha düşük gösteriyor, bunu bil.`:`Bültenin oranı da bu ihtimali ${y(b)} sayıyor; oran adil görünüyor.`};
+  const kart=(baslik,sinif,c,neden)=>c?`<div class="oneri ${sinif}"><div class="ust"><span class="etk">${baslik}</span><span class="orn">${o(c.oran)}</span></div><b>${esc(c.ad)}</b><p>${neden(c)}</p></div>`:`<div class="oneri ${sinif}"><div class="ust"><span class="etk">${baslik}</span></div><p>Bu maçta bu risk seviyesinde uygun bir bahis yok.</p></div>`;
+  el.innerHTML='<h2 class="kucuk" style="margin-top:24px">Bu maç için üç öneri</h2><div class="oneriler">'+
+   kart("Banko tercih","o-banko",banko,c=>`Ben bunu seçerdim, çünkü bu oranlara benzer ${c.n.toLocaleString("tr-TR")} maçın ${c.k.toLocaleString("tr-TR")} tanesinde (${y(c.p)}) tuttu. Bu maçtaki bahisler arasında en sık tutanlardan biri. ${adil(c)}`)+
+   kart("Orta riskli tercih","o-orta",orta,c=>`Ben bunu seçerdim, çünkü oranı ${o(c.oran)} olan bir bahis için benzer maçların ${y(c.p)} kadarında tuttu (${c.k}/${c.n}). Ne çok riskli ne de oranı çok düşük. ${adil(c)}`)+
+   kart("Yüksek riskli tercih","o-risk",risk,c=>`Ben bunu seçerdim, çünkü benzer maçların sadece ${y(c.p)} kadarında tuttu (${c.k}/${c.n}) ama oranı ${o(c.oran)}. 100 kere oynansa yaklaşık ${Math.round(100*c.p)} kere tutar ve her tutuşta ${o(c.oran)} öder. Sık tutmaz, tutunca çok öder. ${adil(c)}`)+
+   '</div>'+(H.length<100?`<p class="warnbox" style="margin:8px 0 0">Benzer maç sayısı az (${H.length}). Yakınlık ayarını biraz büyütürsen öneriler daha sağlam olur.</p>`:"")+'<p class="note" style="margin:8px 0 0">Öneriler, yukarıdaki benzer maçların sonuçlarına ve bültenin şu anki oranlarına göre otomatik hazırlanır. Kesinlik vermez.</p>';
+ });
 }
 
 function list(){
@@ -431,7 +498,7 @@ function benzer(a,b){a=nrm(a);a=ALIAS[a]||a;b=nrm(b);if(a===b)return 1;if(a&&b&&
 const gunAd=t=>new Date(t*1000).toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul",weekday:"long",day:"numeric",month:"long"});
 const saat=t=>new Date(t*1000).toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"});
 const o2=v=>Number(v).toFixed(2);
-let MAC=[],mshown=40,YAK=[],ESL=null;
+let MAC=[],mshown=40,YAK=[],ESL=null,SECILEN=null;
 // geçmişte birebir aynı 1-X-2 oranıyla oynanmış maç sayısı (aranan oranla)
 const okey=(a,x,b)=>Math.round(a*100)+"|"+Math.round(x*100)+"|"+Math.round(b*100);
 function eslesme(m){
@@ -464,7 +531,7 @@ $("mlist").addEventListener("click",e=>{
  const d=denk(m,YAK);
  [["o1",0],["ox",1],["o2",2]].forEach(([id,i])=>$(id).value=o2(d.o[i]).replace(".",","));
  $("secili").innerHTML=`<b>${esc(m.ev)} – ${esc(m.dep)}</b><span class="note">${esc(m.lig)}, ${esc(m.gun)} ${saat(m.t)}</span><p>Bülten oranı ${m.o.map(v=>o2(v).replace(".",",")).join(" – ")}. Aranan oran ${d.o.map(v=>o2(v).replace(".",",")).join(" – ")}: ${esc(d.kaynak).toLowerCase()}. Yakınlık ayarıyla aramayı genişletip daraltabilirsin.</p>`;
- $("secili").hidden=false;run();
+ $("secili").hidden=false;SECILEN=m;run();
  (sayfaAc("analiz",true),document.getElementById("sonuc")).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 });
 for(const k of ["mara","mgun","mesle"])$(k).addEventListener("input",()=>{mshown=40;mliste()});
@@ -479,7 +546,7 @@ Promise.all([
   if(e.sid!==1||e.d<=simdi||e.d>simdi+3*86400)continue;
   const m=(e.m||[]).find(x=>x.t===1&&x.st===1);if(!m)continue;
   const o=["1","0","2"].map(n=>(m.o.find(x=>x.n===n)||{}).odd);if(o.some(v=>!(v>1)))continue;
-  MAC.push({k:k++,t:e.d,ev:e.hn,dep:e.an,o,lig:(C[e.ci]&&C[e.ci].n)||"",pr:(C[e.ci]&&C[e.ci].p)||999,gun:gunAd(e.d)});
+  MAC.push({k:k++,id:e.i,t:e.d,ev:e.hn,dep:e.an,o,lig:(C[e.ci]&&C[e.ci].n)||"",pr:(C[e.ci]&&C[e.ci].p)||999,gun:gunAd(e.d)});
  }
  MAC.sort((a,b)=>a.t-b.t||a.pr-b.pr);
  const gunler=[...new Set(MAC.map(m=>m.gun))];
