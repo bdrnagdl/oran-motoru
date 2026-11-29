@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Her 20 dakikada bir: veriyi güncelle, kuponları seç, zamanı gelenleri yayınla, sonuçları ve listeleri güncelle.
+# Düzenli olarak: veriyi güncelle, yaklaşan maç listelerini ve "kupon oluştur" havuzunu yenile, siteyi yayınla.
 set -euo pipefail
 export TZ=Europe/Istanbul
 SIMDI=$(date +"%Y-%m-%d %H:%M")
@@ -17,10 +17,7 @@ for ISO in "$BUGUN_ISO" "$YARIN_ISO"; do
     "veri/bulten_$ISO.json" "veri/havuz_$ISO.json"
 done
 
-# Günün 6 kuponu: her biri ilk maçına 1 saatten az kaldığında BİR KEZ yayınlanır (o anki, kapanışa en yakın oranlarla)
-# ve bir daha hiç değişmez. Sonra arşivdeki bütün kuponların sonuçları güncellenir.
-python3 scripts/yayinla.py "veri/kupon_$BUGUN_ISO.json" site/arsiv
-python3 scripts/arsiv.py veri/kapanis_maclar.csv site/arsiv
+# Kuponların yayını ve sonuçları "Kupon bekçisi" (scripts/bekci.sh) tarafından 10 dakikada bir yapılır.
 
 # Kupon oluşturma havuzu (bugün + yarın)
 python3 - "$SIMDI" "veri/havuz_$BUGUN_ISO.json" "veri/havuz_$YARIN_ISO.json" <<'EOF'
