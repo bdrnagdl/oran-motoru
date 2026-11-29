@@ -2,6 +2,298 @@
  "tarih": "29/11/2026",
  "kuponlar": [
   {
+   "kod": "banko",
+   "ad": "Banko kupon · 3 maç",
+   "tur": "normal",
+   "not_": "Günün en bankosu: toplam oranı en az 1,70 olan 3'lü kuponlar arasında, geçmişteki benzer oranlara göre üçünün birden tutma ihtimali en yüksek olanı. 3 maçın hepsinin tutması gerekir.",
+   "secimler": [
+    {
+     "mac": "Vitoria – Santos",
+     "idd_ad": "Vitoria BA – Santos SP",
+     "mbs": 1,
+     "lig": "Brezilya",
+     "saat": "29.11 22:00",
+     "secim": "Toplam 3.5 gol alt",
+     "oran": 1.34,
+     "gecmis": 0.641,
+     "ortalama": 0.711,
+     "yakin_n": 298,
+     "olasilik": 0.711,
+     "n": 39,
+     "hits": 25,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 3.20 – 3.40 – 2.20. Geçmişte birebir aynı oranlarla oynanmış 39 maç var. Bunların 25 tanesinde (%64) \"Toplam 3.5 gol alt\" oldu. Oranı buna yakın (her biri ±%3) 298 maçta bu sonuç %71 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 1.34; bu oran bu sonuca yaklaşık %75 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-1 (7 kez), 1-0 (6 kez), 0-1 (3 kez). Not: örnek sayısı (39) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "2_101",
+     "sov": "3.5",
+     "sec": "Alt",
+     "fd_ev": "Vitoria",
+     "fd_dep": "Santos",
+     "gun": "29/11/2026",
+     "t": 1795978800,
+     "idd_id": 3336920,
+     "son5": [
+      {
+       "tarih": "2026-10-17",
+       "mac": "Tranmere – Barnet",
+       "oran": [
+        2.85,
+        3.5,
+        2.25
+       ],
+       "iy": "1-0",
+       "ms": "1-2",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-10-10",
+       "mac": "Watford – Burnley",
+       "oran": [
+        2.85,
+        3.5,
+        2.25
+       ],
+       "iy": "0-3",
+       "ms": "0-4",
+       "tuttu": false
+      },
+      {
+       "tarih": "2026-08-30",
+       "mac": "Hartberg – Ried",
+       "oran": [
+        2.85,
+        3.5,
+        2.25
+       ],
+       "iy": null,
+       "ms": "3-2",
+       "tuttu": false
+      },
+      {
+       "tarih": "2025-10-22",
+       "mac": "Konyaspor – Besiktas",
+       "oran": [
+        2.85,
+        3.5,
+        2.25
+       ],
+       "iy": "0-1",
+       "ms": "0-2",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-11-26",
+       "mac": "Altrincham – York",
+       "oran": [
+        2.88,
+        3.5,
+        2.25
+       ],
+       "iy": "3-0",
+       "ms": "3-0",
+       "tuttu": true
+      }
+     ],
+     "oran_1x2": [
+      2.87,
+      3.5,
+      2.25
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "Como – Juventus",
+     "idd_ad": "Como 1907 – Juventus",
+     "mbs": 1,
+     "lig": "İtalya Serie A",
+     "saat": "29.11 22:45",
+     "secim": "Ev sahibi 2.5 gol alt",
+     "oran": 1.15,
+     "gecmis": 0.913,
+     "ortalama": 0.833,
+     "yakin_n": 468,
+     "olasilik": 0.833,
+     "n": 46,
+     "hits": 42,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 1.91 – 3.60 – 4.00. Geçmişte birebir aynı oranlarla oynanmış 46 maç var. Bunların 42 tanesinde (%91) \"Ev sahibi 2.5 gol alt\" oldu. Oranı buna yakın (her biri ±%3) 468 maçta bu sonuç %83 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 1.15; bu oran bu sonuca yaklaşık %87 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-0 (9 kez), 2-0 (8 kez), 1-1 (7 kez).",
+     "key": "2_603",
+     "sov": "2.5",
+     "sec": "Alt",
+     "fd_ev": "Como",
+     "fd_dep": "Juventus",
+     "gun": "29/11/2026",
+     "t": 1795981500,
+     "idd_id": 3336035,
+     "son5": [
+      {
+       "tarih": "2026-05-01",
+       "mac": "Girona – Mallorca",
+       "oran": [
+        1.91,
+        3.6,
+        4.0
+       ],
+       "iy": "0-1",
+       "ms": "0-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2025-10-04",
+       "mac": "Brest – Nantes",
+       "oran": [
+        1.91,
+        3.6,
+        4.0
+       ],
+       "iy": "0-0",
+       "ms": "0-0",
+       "tuttu": true
+      },
+      {
+       "tarih": "2025-05-10",
+       "mac": "Kilmarnock – Dundee",
+       "oran": [
+        1.91,
+        3.6,
+        4.0
+       ],
+       "iy": "1-0",
+       "ms": "3-2",
+       "tuttu": false
+      },
+      {
+       "tarih": "2025-04-21",
+       "mac": "Burnley – Sheffield United",
+       "oran": [
+        1.91,
+        3.6,
+        4.0
+       ],
+       "iy": "2-1",
+       "ms": "2-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-04-19",
+       "mac": "Besiktas – Ankaragucu",
+       "oran": [
+        1.91,
+        3.6,
+        4.0
+       ],
+       "iy": "1-0",
+       "ms": "2-0",
+       "tuttu": true
+      }
+     ],
+     "oran_1x2": [
+      1.91,
+      3.6,
+      4.0
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "Sociedad – Sevilla",
+     "idd_ad": "Real Sociedad – Sevilla",
+     "mbs": 1,
+     "lig": "İspanya La Liga",
+     "saat": "29.11 23:00",
+     "secim": "Ev sahibi 2.5 gol alt",
+     "oran": 1.15,
+     "gecmis": 0.833,
+     "ortalama": 0.835,
+     "yakin_n": 678,
+     "olasilik": 0.835,
+     "n": 24,
+     "hits": 20,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 2.10 – 3.50 – 3.25. Geçmişte birebir aynı oranlarla oynanmış 24 maç var. Bunların 20 tanesinde (%83) \"Ev sahibi 2.5 gol alt\" oldu. Oranı buna yakın (her biri ±%3) 678 maçta bu sonuç %83 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 1.15; bu oran bu sonuca yaklaşık %87 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-1 (5 kez), 1-2 (4 kez), 2-1 (3 kez). Not: örnek sayısı (24) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "2_603",
+     "sov": "2.5",
+     "sec": "Alt",
+     "fd_ev": "Sociedad",
+     "fd_dep": "Sevilla",
+     "gun": "29/11/2026",
+     "t": 1795982400,
+     "idd_id": 3337372,
+     "son5": [
+      {
+       "tarih": "2026-08-15",
+       "mac": "Cadiz – Celta B",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": "0-0",
+       "ms": "0-0",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-05-30",
+       "mac": "Qingdao West Coast – Shanghai Shenhua",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": null,
+       "ms": "2-2",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-03-14",
+       "mac": "Toronto FC – New York Red Bulls",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": null,
+       "ms": "1-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-03-08",
+       "mac": "Gaziantep – Karagumruk",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": "0-0",
+       "ms": "1-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-02-28",
+       "mac": "Atl. San Luis – Puebla",
+       "oran": [
+        2.1,
+        3.5,
+        3.25
+       ],
+       "iy": null,
+       "ms": "0-1",
+       "tuttu": true
+      }
+     ],
+     "oran_1x2": [
+      2.1,
+      3.5,
+      3.25
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    }
+   ],
+   "ilk_mac": 1795978800,
+   "toplam_oran": 1.77,
+   "tutma_olasiligi": 0.49491,
+   "yayinlandi": "29.11.2026 21:17",
+   "durum": "bekliyor"
+  },
+  {
    "kod": "iki_yari_15",
    "ad": "İki yarıda da 1.5 üst · Sistem 2-3",
    "tur": "sistem",
@@ -3661,8 +3953,8 @@
    "donus": 0
   }
  ],
- "mac_sayisi": 25,
- "uygun_mac": 9,
+ "mac_sayisi": 18,
+ "uygun_mac": 6,
  "min_n": 20,
  "hazirlandi": "29.11.2026 15:52"
 }
