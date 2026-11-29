@@ -267,7 +267,7 @@ footer b{color:var(--murekkep)}
 <section class="band blok" id="yaklasan"><div class="wrap">
  <h2>Yaklaşan maçlar</h2>
  <p class="lead">Bültendeki güncel oranlar; sayfa her açıldığında yeniden alınır. "İncele"ye bas, o maçın oranlarıyla oynanmış geçmiş maçlar yukarıda açılsın.</p>
- <div class="mfilt"><input id="mara" type="search" placeholder="Takım veya lig ara" aria-label="Takım veya lig ara"><select id="mgun" aria-label="Gün"><option value="">Tüm günler</option></select></div>
+ <div class="mfilt"><input id="mara" type="search" placeholder="Takım veya lig ara" aria-label="Takım veya lig ara"><select id="mgun" aria-label="Gün"><option value="">Tüm günler</option></select><label class="chk" style="align-self:center;display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="mesle" style="flex:none;width:20px;height:20px;padding:0;margin:0"> Sadece geçmişte aynı oranla oynanmış maçlar</label></div>
  <div id="mlist"><div class="empty">Maçlar yükleniyor…</div></div>
 </div></section>
 
@@ -382,7 +382,15 @@ function benzer(a,b){a=nrm(a);a=ALIAS[a]||a;b=nrm(b);if(a===b)return 1;if(a&&b&&
 const gunAd=t=>new Date(t*1000).toLocaleDateString("tr-TR",{timeZone:"Europe/Istanbul",weekday:"long",day:"numeric",month:"long"});
 const saat=t=>new Date(t*1000).toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"});
 const o2=v=>Number(v).toFixed(2);
-let MAC=[],mshown=40,YAK=[];
+let MAC=[],mshown=40,YAK=[],ESL=null;
+// geçmişte birebir aynı 1-X-2 oranıyla oynanmış maç sayısı (aranan oranla)
+const okey=(a,x,b)=>Math.round(a*100)+"|"+Math.round(x*100)+"|"+Math.round(b*100);
+function eslesme(m){
+ if(!D.length)return null;
+ if(!ESL){ESL=new Map();for(const r of D){const k=okey(r[8],r[9],r[10]);ESL.set(k,(ESL.get(k)||0)+1)}}
+ if(m.esl===undefined){const o=denk(m,YAK).o;m.esl=ESL.get(okey(o[0],o[1],o[2]))||0}
+ return m.esl;
+}
 function denk(m,yak){
  let best=null,bs=0;
  for(const f of yak){if(Math.abs(f[0]-m.t)>5400)continue;const s=benzer(f[1],m.ev)+benzer(f[2],m.dep);if(s>bs){bs=s;best=f}}
@@ -391,12 +399,13 @@ function denk(m,yak){
  return{o:p.map(v=>Math.round(100/(v/s*MARJ))/100),kaynak:"Bülten oranından büro payı çıkarılıp uluslararası karşılığına çevrildi"};
 }
 function mliste(){
- const q=nrm($("mara").value),g=$("mgun").value;
- const L=MAC.filter(m=>(!g||m.gun===g)&&(!q||nrm(m.ev+" "+m.dep+" "+m.lig).includes(q)));
- if(!L.length){$("mlist").innerHTML='<div class="empty">Aramana uyan maç yok.</div>';return}
+ const q=nrm($("mara").value),g=$("mgun").value,es=$("mesle").checked;
+ if(es&&!D.length){$("mlist").innerHTML='<div class="empty">Geçmiş maç verisi yükleniyor…</div>';return}
+ const L=MAC.filter(m=>(!g||m.gun===g)&&(!q||nrm(m.ev+" "+m.dep+" "+m.lig).includes(q))&&(!es||eslesme(m)>0));
+ if(!L.length){$("mlist").innerHTML=`<div class="empty">${es?"Bu ayarlarla geçmişte aynı oranla oynanmış maç yok. Tiki kaldırırsan bütün maçlar görünür.":"Aramana uyan maç yok."}</div>`;return}
  let h="",son="";
  L.slice(0,mshown).forEach(m=>{if(m.gun!==son){son=m.gun;h+=`<tr class="gunsatir"><th colspan="6" scope="colgroup">${esc(m.gun)}</th></tr>`}
-  h+=`<tr class="mrow" data-k="${m.k}"><td class="saat">${saat(m.t)}</td><td><b>${esc(m.ev)} – ${esc(m.dep)}</b><small>${esc(m.lig)}</small></td>${m.o.map((v,i)=>`<td class="n" data-l="${["1","X","2"][i]}"><span class="od" data-l="${["1","X","2"][i]}">${o2(v).replace(".",",")}</span></td>`).join("")}<td class="n"><button type="button" class="incele" data-k="${m.k}" aria-label="${esc(m.ev+" – "+m.dep)} maçını incele">İncele</button></td></tr>`});
+  h+=`<tr class="mrow" data-k="${m.k}"><td class="saat">${saat(m.t)}</td><td><b>${esc(m.ev)} – ${esc(m.dep)}</b><small>${esc(m.lig)}${eslesme(m)?` · geçmişte aynı oranla ${eslesme(m)} maç`:""}</small></td>${m.o.map((v,i)=>`<td class="n" data-l="${["1","X","2"][i]}"><span class="od" data-l="${["1","X","2"][i]}">${o2(v).replace(".",",")}</span></td>`).join("")}<td class="n"><button type="button" class="incele" data-k="${m.k}" aria-label="${esc(m.ev+" – "+m.dep)} maçını incele">İncele</button></td></tr>`});
  $("mlist").innerHTML=`<div class="scroll"><table class="tablo mtab"><thead><tr><th>Saat</th><th>Maç</th><th class="o">1</th><th class="o">X</th><th class="o">2</th><th><span class="gorunmez">İşlem</span></th></tr></thead><tbody>${h}</tbody></table></div>`+(L.length>mshown?`<button class="ikincil" id="mmore" type="button">${Math.min(40,L.length-mshown)} maç daha göster (kalan ${L.length-mshown})</button>`:"");
  const mb=$("mmore");if(mb)mb.addEventListener("click",()=>{mshown+=40;mliste()});
 }
@@ -409,7 +418,7 @@ $("mlist").addEventListener("click",e=>{
  $("secili").hidden=false;run();
  document.getElementById("sonuc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 });
-for(const k of ["mara","mgun"])$(k).addEventListener("input",()=>{mshown=40;mliste()});
+for(const k of ["mara","mgun","mesle"])$(k).addEventListener("input",()=>{mshown=40;mliste()});
 Promise.all([
  fetch(BUL+"events?st=1&type=0&version=0").then(r=>r.json()),
  fetch(BUL+"competitions").then(r=>r.json()).catch(()=>({data:[]})),
@@ -435,7 +444,7 @@ for(const k of ids){$(k).addEventListener("input",later);$(k).addEventListener("
 for(const k of ["o1","ox","o2"])$(k).addEventListener("input",()=>{$("secili").hidden=true});
 $("f").addEventListener("submit",e=>{e.preventDefault();run()});
 renderFair(num("o1"),num("ox"),num("o2"));
-fetch("maclar.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;run()}).catch(e=>{$("sonuc").hidden=false;$("cnt").textContent="Hata";$("cntt").textContent="Maç verisi yüklenemedi. Sayfayı yenilemeyi dene."});
+fetch("maclar.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;run();if(MAC.length)mliste()}).catch(e=>{$("sonuc").hidden=false;$("cnt").textContent="Hata";$("cntt").textContent="Maç verisi yüklenemedi. Sayfayı yenilemeyi dene."});
 }
 </script>
 <script src="kupon.js"></script>
