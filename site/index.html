@@ -572,7 +572,7 @@ for(const k of ["o1","ox","o2"])$(k).addEventListener("input",()=>{$("secili").h
 $("f").addEventListener("submit",e=>{e.preventDefault();run()});
 new MutationObserver(()=>{if(hits&&hits.length)list()}).observe($("secili"),{childList:true,attributes:true,attributeFilter:["hidden"]});
 renderFair(num("o1"),num("ox"),num("o2"));
-fetch("maclar.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;run();if(MAC.length)mliste()}).catch(e=>{$("sonuc").hidden=false;$("cnt").textContent="Hata";$("cntt").textContent="Maç verisi yüklenemedi. Sayfayı yenilemeyi dene."});
+fetch("maclar.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;run();if(MAC.length)mliste()}).catch(e=>{$("sonuc").hidden=false;$("cnt").textContent="Hata";$("cntt").textContent="Maç verisi yüklenemedi. Sayfayı yenilemeyi dene."});
 }
 </script>
 <script src="kupon.js?v=20261129d"></script>
