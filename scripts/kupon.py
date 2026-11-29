@@ -11,6 +11,7 @@ import numpy as np, pandas as pd
 DB, FIX, GUN, OUT = sys.argv[1:5]
 SIMDI = dt.datetime.strptime(sys.argv[5], "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Europe/Istanbul")) if len(sys.argv) > 5 else None
 IDD = json.load(open(sys.argv[6], encoding="utf-8")) if len(sys.argv) > 6 else None
+YASAK = {"2_7", "2_724"}   # maç sonucu ve alt/üst, ilk yarı sonucu ve İY alt/üst: tek gole kaçan, istenmeyen bahisler
 HAVUZ = sys.argv[7] if len(sys.argv) > 7 else None   # kupon oluşturma için seçenek havuzu
 BANKO_MIN, BANKO_MAX = 2.0, 3.5
 SURPRIZ_MIN, SURPRIZ_MAX = 200.0, 3000.0
@@ -209,6 +210,7 @@ for f in fx:
                fd_ev=f["ev"], fd_dep=f["dep"],
                skorlar=", ".join(f"{s} ({c} kez)" for s, c in skorlar.items()))
     for key, sov, ad_n, oran, mbc in idd.get("secenekler", []):
+        if key in YASAK: continue   # "MS 1 ve 1.5 alt" gibi sonuç + alt/üst karışımları hiç seçilmez
         k = katalog_onbellek(key, sov, ad_n)
         if not k: continue
         ad, dizi, ht_gerek = k
