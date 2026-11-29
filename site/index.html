@@ -347,7 +347,7 @@ footer b{color:var(--murekkep)}
  </div></section>
 </div>
 
-<footer class="band"><div class="wrap">Veri: 2012/13 sezonundan bugüne geçmiş maç sonuçları ve uluslararası kapanış oranları. 2019 öncesi maçların çoğunda oranlar başka bir büronun kapanış oranından çevrilmiştir (yaklaşık değerdir). Ekstra liglerde (Arjantin, Brezilya, ABD vb.) ilk yarı skoru yok; bu maçlar İY/MS tablosuna girmez. Geçmiş sonuçlar gelecek maçları garanti etmez.<br><b>Bu bir tahmin sitesidir; hiçbir tahmin kesinlik vermez. Yasa dışı bahis suçtur. Bahis yalnızca yasal ve lisanslı kanallardan, 18 yaşından büyükler tarafından oynanabilir.</b></div></footer>
+<footer class="band"><div class="wrap">Veri: 2012/13 sezonundan bugüne geçmiş maç sonuçları ve uluslararası kapanış oranları. 2019 öncesi maçların çoğunda oranlar başka bir büronun kapanış oranından çevrilmiştir (yaklaşık değerdir). Sadece 2.5 alt/üst oranı kayıtlı olan ligler kullanılır (İngiltere, İspanya, İtalya, Almanya, Fransa, Hollanda, Belçika, Portekiz, Türkiye, Yunanistan, İskoçya). Geçmiş sonuçlar gelecek maçları garanti etmez.<br><b>Bu bir tahmin sitesidir; hiçbir tahmin kesinlik vermez. Yasa dışı bahis suçtur. Bahis yalnızca yasal ve lisanslı kanallardan, 18 yaşından büyükler tarafından oynanabilir.</b></div></footer>
 
 <script>
 // sekmeler: her bölüm ayrı sayfa gibi açılır; eski bağlantılar (#ara, #yaklasan, #enbasarili, #olustur) da çalışır
@@ -372,7 +372,7 @@ const fmt=v=>v.toFixed(v>=10?0:1).replace(".",",")+"%";
 let D=[],shown=50,hits=[],OU=null,H0=0,H0yok=0;
 
 const ls=$("lig");
-ls.innerHTML='<option value="">Tüm ligler</option><option value="@main">Sadece İY/MS olan 22 lig</option><optgroup label="İY/MS olan ligler">'+MAIN.map(k=>`<option value="${k}">${esc(LIG[k])}</option>`).join("")+'</optgroup><optgroup label="Sadece maç sonucu olan ligler">'+Object.keys(LIG).filter(k=>!MAIN.includes(k)).map(k=>`<option value="${k}">${esc(LIG[k])}</option>`).join("")+'</optgroup>';
+ls.innerHTML='<option value="">Tüm ligler</option><optgroup label="Ligler">'+MAIN.map(k=>`<option value="${k}">${esc(LIG[k])}</option>`).join("")+'</optgroup>';
 
 const ids=["o1","ox","o2","ouu","oua","tol","tolou","lig","yil","htonly"],kayit=["tol","tolou","lig","yil","htonly"];
 try{const s=JSON.parse(localStorage.getItem("oranMotoru")||"{}");for(const k of kayit){if(s[k]===undefined)continue;const el=$(k);if(el.type==="checkbox")el.checked=s[k];else el.value=s[k]}}catch(e){}
@@ -563,6 +563,8 @@ Promise.all([
   const o=["1","0","2"].map(n=>(m.o.find(x=>x.n===n)||{}).odd);if(o.some(v=>!(v>1)))continue;
   MAC.push({k:k++,id:e.i,t:e.d,ev:e.hn,dep:e.an,o,lig:(C[e.ci]&&C[e.ci].n)||"",pr:(C[e.ci]&&C[e.ci].p)||999,gun:gunAd(e.d)});
  }
+ // sadece verimizde (2.5 alt/üst oranıyla) bulunan liglerin maçları listelenir
+ MAC=MAC.filter(m=>YAK.some(f=>Math.abs(f[0]-m.t)<=5400&&benzer(f[1],m.ev)+benzer(f[2],m.dep)>=1.1));
  MAC.sort((a,b)=>a.t-b.t||a.pr-b.pr);
  const gunler=[...new Set(MAC.map(m=>m.gun))];
  $("mgun").innerHTML='<option value="">Tüm günler</option>'+gunler.map(g=>`<option>${esc(g)}</option>`).join("");
