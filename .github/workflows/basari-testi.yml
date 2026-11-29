@@ -1,0 +1,35 @@
+name: Başarı testi
+
+# Sitenin geçmişe dönük başarı testi: sonuç test/sonuc.md dosyasına yazılır.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerekli paketler
+        run: pip install pandas numpy
+      - name: Veriyi indir
+        run: python3 scripts/veri_guncelle.py
+      - name: Testi çalıştır
+        run: |
+          mkdir -p test
+          python3 scripts/basari_testi.py veri/kapanis_maclar.csv test/sonuc.md 400
+          cat test/sonuc.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Sonucu kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add test/sonuc.md
+          git commit -m "Başarı testi sonucu" || exit 0
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
