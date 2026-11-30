@@ -1,0 +1,301 @@
+{
+ "tarih": "30/11/2026",
+ "kuponlar": [
+  {
+   "kod": "banko",
+   "ad": "Banko kupon · 3 maç",
+   "tur": "normal",
+   "not_": "Günün en bankosu: toplam oranı en az 1,70 olan 3'lü kuponlar arasında, geçmişteki benzer oranlara göre üçünün birden tutma ihtimali en yüksek olanı. 3 maçın hepsinin tutması gerekir.",
+   "secimler": [
+    {
+     "mac": "Lecce – Atalanta",
+     "idd_ad": "Lecce – Atalanta",
+     "mbs": 1,
+     "lig": "İtalya Serie A",
+     "saat": "30.11 20:30",
+     "secim": "Deplasman 2.5 gol alt",
+     "oran": 1.29,
+     "gecmis": 0.771,
+     "ortalama": 0.753,
+     "yakin_n": 283,
+     "olasilik": 0.753,
+     "n": 35,
+     "hits": 27,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 4.20 – 3.60 – 1.85. Geçmişte birebir aynı oranlarla oynanmış 35 maç var. Bunların 27 tanesinde (%77) \"Deplasman 2.5 gol alt\" oldu. Oranı buna yakın (her biri ±%8) 283 maçta bu sonuç %75 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 1.29; bu oran bu sonuca yaklaşık %78 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 2-2 (6 kez), 2-1 (5 kez), 0-2 (5 kez). Not: örnek sayısı (35) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "2_604",
+     "sov": "2.5",
+     "sec": "Alt",
+     "fd_ev": "Lecce",
+     "fd_dep": "Atalanta",
+     "gun": "30/11/2026",
+     "t": 1796059800,
+     "idd_id": 3339162,
+     "son5": [
+      {
+       "tarih": "2026-03-01",
+       "mac": "Pescara – Palermo",
+       "oran": [
+        4.0,
+        3.9,
+        1.76
+       ],
+       "iy": "0-0",
+       "ms": "2-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2026-01-24",
+       "mac": "Le Havre – Monaco",
+       "oran": [
+        4.0,
+        3.9,
+        1.8
+       ],
+       "iy": "0-0",
+       "ms": "0-0",
+       "tuttu": true
+      },
+      {
+       "tarih": "2025-04-13",
+       "mac": "Mantova – Spezia",
+       "oran": [
+        4.0,
+        3.9,
+        1.8
+       ],
+       "iy": "0-1",
+       "ms": "2-2",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-09-28",
+       "mac": "Morecambe – Notts County",
+       "oran": [
+        4.0,
+        3.9,
+        1.8
+       ],
+       "iy": "1-0",
+       "ms": "1-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2018-12-24",
+       "mac": "Antalyaspor – Fenerbahce",
+       "oran": [
+        4.0,
+        3.9,
+        1.8
+       ],
+       "iy": "0-0",
+       "ms": "0-0",
+       "tuttu": true
+      }
+     ],
+     "oran_1x2": [
+      4.0,
+      3.9,
+      1.76
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "Cagliari – Milan",
+     "idd_ad": "Cagliari – AC Milan",
+     "mbs": 1,
+     "lig": "İtalya Serie A",
+     "saat": "30.11 22:45",
+     "secim": "Toplam 3.5 gol alt",
+     "oran": 1.25,
+     "gecmis": 0.667,
+     "ortalama": 0.747,
+     "yakin_n": 182,
+     "olasilik": 0.747,
+     "n": 21,
+     "hits": 14,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 5.00 – 3.75 – 1.70. Geçmişte birebir aynı oranlarla oynanmış 21 maç var. Bunların 14 tanesinde (%67) \"Toplam 3.5 gol alt\" oldu. Oranı buna yakın (her biri ±%5) 182 maçta bu sonuç %75 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 1.25; bu oran bu sonuca yaklaşık %80 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-2 (4 kez), 1-1 (2 kez), 2-2 (2 kez). Not: örnek sayısı (21) az, sonuç şanstan etkilenmiş olabilir.",
+     "key": "2_101",
+     "sov": "3.5",
+     "sec": "Alt",
+     "fd_ev": "Cagliari",
+     "fd_dep": "Milan",
+     "gun": "30/11/2026",
+     "t": 1796067900,
+     "idd_id": 3339087,
+     "son5": [
+      {
+       "tarih": "2026-01-11",
+       "mac": "Aberdeen – Rangers",
+       "oran": [
+        4.33,
+        3.7,
+        1.76
+       ],
+       "iy": "0-1",
+       "ms": "0-2",
+       "tuttu": true
+      },
+      {
+       "tarih": "2025-03-08",
+       "mac": "Dumbarton – Inverness C",
+       "oran": [
+        4.33,
+        3.7,
+        1.75
+       ],
+       "iy": "0-0",
+       "ms": "0-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-11-16",
+       "mac": "Morecambe – Port Vale",
+       "oran": [
+        4.33,
+        3.7,
+        1.75
+       ],
+       "iy": "0-0",
+       "ms": "0-1",
+       "tuttu": true
+      },
+      {
+       "tarih": "2022-08-30",
+       "mac": "Birmingham – Norwich",
+       "oran": [
+        4.33,
+        3.75,
+        1.75
+       ],
+       "iy": "0-0",
+       "ms": "1-2",
+       "tuttu": true
+      },
+      {
+       "tarih": "2021-04-06",
+       "mac": "Clyde – Cove Rangers",
+       "oran": [
+        4.33,
+        3.75,
+        1.75
+       ],
+       "iy": "0-0",
+       "ms": "1-1",
+       "tuttu": true
+      }
+     ],
+     "oran_1x2": [
+      4.33,
+      3.7,
+      1.75
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    },
+    {
+     "mac": "Espanol – Getafe",
+     "idd_ad": "Espanyol – Getafe",
+     "mbs": 1,
+     "lig": "İspanya La Liga",
+     "saat": "30.11 23:00",
+     "secim": "Çifte şans 1-X",
+     "oran": 1.15,
+     "gecmis": 0.797,
+     "ortalama": 0.805,
+     "yakin_n": 257,
+     "olasilik": 0.805,
+     "n": 123,
+     "hits": 98,
+     "aciklama": "Bu maçın uluslararası 1-X-2 oranları 2.05 – 3.20 – 4.00. Geçmişte birebir aynı oranlarla oynanmış 123 maç var. Bunların 98 tanesinde (%80) \"Çifte şans 1-X\" oldu. Oranı buna yakın (her biri ±%5) 257 maçta bu sonuç %81 çıkmış. Gerçekçi ihtimal olarak yakın oranlı maçlardaki yüzdeyi kullanıyoruz: 2,5 yıllık testte gerçek sonuçlar ona uydu, birebir aynı oranlı az sayıda maçtan çıkan yüzde ise çoğunlukla şanstan dolayı fazla görünüyordu. Bültendeki oranı 1.15; bu oran bu sonuca yaklaşık %87 ihtimal veriyor. Bu oranlı maçlarda en sık skorlar: 1-1 (23 kez), 1-0 (19 kez), 0-0 (14 kez).",
+     "key": "2_92",
+     "sov": null,
+     "sec": "1 ve 0",
+     "fd_ev": "Espanol",
+     "fd_dep": "Getafe",
+     "gun": "30/11/2026",
+     "t": 1796068800,
+     "idd_id": 3337302,
+     "son5": [
+      {
+       "tarih": "2026-01-10",
+       "mac": "Union Berlin – Mainz",
+       "oran": [
+        2.05,
+        3.2,
+        4.0
+       ],
+       "iy": "0-1",
+       "ms": "2-2",
+       "tuttu": true
+      },
+      {
+       "tarih": "2025-11-23",
+       "mac": "Inter – Milan",
+       "oran": [
+        2.05,
+        3.2,
+        4.0
+       ],
+       "iy": "0-0",
+       "ms": "0-1",
+       "tuttu": false
+      },
+      {
+       "tarih": "2024-05-05",
+       "mac": "Palermo – Ascoli",
+       "oran": [
+        2.05,
+        3.2,
+        4.0
+       ],
+       "iy": "2-1",
+       "ms": "2-2",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-03-02",
+       "mac": "Getafe – Las Palmas",
+       "oran": [
+        2.05,
+        3.2,
+        4.0
+       ],
+       "iy": "3-1",
+       "ms": "3-3",
+       "tuttu": true
+      },
+      {
+       "tarih": "2024-02-04",
+       "mac": "Metz – Lorient",
+       "oran": [
+        2.05,
+        3.2,
+        4.0
+       ],
+       "iy": "1-1",
+       "ms": "1-2",
+       "tuttu": false
+      }
+     ],
+     "oran_1x2": [
+      2.05,
+      3.2,
+      4.0
+     ],
+     "durum": "bekliyor",
+     "skor": null
+    }
+   ],
+   "ilk_mac": 1796059800,
+   "toplam_oran": 1.85,
+   "tutma_olasiligi": 0.453,
+   "yayinlandi": "30.11.2026 19:38",
+   "durum": "bekliyor"
+  }
+ ],
+ "mac_sayisi": 8,
+ "uygun_mac": 3,
+ "min_n": 20,
+ "hazirlandi": "30.11.2026 19:38"
+}
