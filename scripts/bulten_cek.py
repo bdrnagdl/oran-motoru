@@ -45,6 +45,46 @@ def benzer(a, b):
     return c / max(len(A), len(Bs))
 
 
+# Bizim 22 ligin bültendeki adları. Adı bilinmeyen ya da değişen ligler, takımlarına bakılarak tanınır
+# (son bir yıldaki takımlarımızın en az %60'ı o ligde oynuyorsa). Kupa, amatör, gençler ve kadın ligleri hiç alınmaz.
+HARIC = re.compile(r"Kupa|Amatör|U\d\d|Kadın|Haftalık|Hazırlık|Rezerv|Play.?off", re.I)
+LIG_RE = [(r"^İngiltere Premier Lig$", "E0"), (r"^İngiltere Championship$", "E1"), (r"^İngiltere 1\. Lig$", "E2"),
+          (r"^İngiltere 2\. Lig$", "E3"), (r"^İngiltere (Ulusal|National) Lig", "EC"), (r"^İskoçya Premiership", "SC0"),
+          (r"^İskoçya Championship", "SC1"), (r"^İskoçya 1\. Lig", "SC2"), (r"^İskoçya 2\. Lig", "SC3"),
+          (r"^Almanya Bundesliga$", "D1"), (r"^Almanya (2\. Bundesliga|Bundesliga 2)$", "D2"), (r"^İtalya Serie A$", "I1"),
+          (r"^İtalya Serie B$", "I2"), (r"^İspanya La Liga$", "SP1"), (r"^İspanya (La Liga 2|LaLiga 2|Segunda)", "SP2"),
+          (r"^Fransa Ligue 1$", "F1"), (r"^Fransa Ligue 2$", "F2"), (r"^Hollanda Eredivisie$", "N1"),
+          (r"^Belçika (Pro Lig|Jupiler)", "B1"), (r"^Türkiye Süper Lig$", "T1"), (r"^Yunanistan Süper Lig", "G1")]
+
+
+def takimlar(yol="veri/kapanis_maclar.csv"):
+    """Son bir yılda her ligde oynayan takımlar (sadeleştirilmiş adlarıyla)."""
+    import csv
+    sinir = (dt.date.today() - dt.timedelta(days=365)).isoformat(); T = {}
+    try:
+        with open(yol, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("src") == "M" and r.get("date", "") >= sinir:
+                    for t in (r["home"], r["away"]):
+                        n = norm(t); T.setdefault(r["league"], set()).add(ALIAS.get(n, n))
+    except OSError:
+        pass
+    return T
+
+
+def lig_bul(ad, evler, T):
+    if HARIC.search(ad): return None
+    for desen, kod in LIG_RE:
+        if re.match(desen, ad): return kod
+    tk = [norm(e["hn"]) for e in evler] + [norm(e["an"]) for e in evler]
+    if len(evler) < 2: return None
+    en, es = None, 0.0
+    for lg, S in T.items():
+        k = sum(1 for t in tk if any(x == t or (len(t) > 3 and len(x) > 3 and (t in x or x in t)) for x in S)) / len(tk)
+        if k > es: en, es = lg, k
+    return en if es >= 0.6 else None
+
+
 def oranlar(d):
     """Maçtaki bütün bahis seçeneklerini ham haliyle döndürür: [anahtar, çizgi, seçenek adı, oran, MBS]."""
     out = []
@@ -79,19 +119,31 @@ def main(giris, cikis):
                         secenekler=o, benzerlik=round(bs, 2)))
         print(f"  {u['ev']} - {u['dep']}  =>  {best['hn']} - {best['an']} ({bs:.2f}), {len(o)} oran", flush=True)
         time.sleep(0.4)
-    # UEFA Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi maçları: fikstür listemizde yok, doğrudan bültenden alınır
+    # Fikstür dosyası bazen geç güncelleniyor (özellikle hafta içi maçlar). Bu yüzden bizim liglerimizin maçları ile
+    # UEFA Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi maçları doğrudan bültenden de alınır.
     cm = (al(B + "competitions") or {}).get("data", [])
-    uefa = {c["i"]: c["n"] for c in cm if re.match(r"^UEFA (Şampiyonlar Ligi|Avrupa Ligi|Avrupa Konferans Ligi)", c.get("n", ""))}
-    var = {x["id"] for x in out}
     simdi = time.time()
-    for e in ev:
-        if e.get("ci") not in uefa or e["i"] in var or not (simdi < e["d"] < simdi + 3 * 86400): continue
+    yakin = [e for e in ev if simdi < e["d"] < simdi + 3 * 86400]
+    T = takimlar(); kod = {}
+    for c in cm:
+        n = c.get("n", "")
+        if re.match(r"^UEFA (Şampiyonlar Ligi|Avrupa Ligi|Avrupa Konferans Ligi)", n): kod[c["i"]] = n; continue
+        k = lig_bul(n, [e for e in yakin if e.get("ci") == c["i"]], T)
+        if k: kod[c["i"]] = k
+    print("bültenden tanınan ligler:", sorted({(c.get("n"), kod[c["i"]]) for c in cm if c["i"] in kod}), flush=True)
+    try:
+        json.dump({str(i): k for i, k in kod.items()}, open("site/ligler.json", "w", encoding="utf-8"), ensure_ascii=False)
+    except OSError:
+        pass
+    var = {x["id"] for x in out}
+    for e in yakin:
+        if e.get("ci") not in kod or e["i"] in var: continue
         d = (al(B + f"event/{e['i']}") or {}).get("data")
         if not d: continue
         o = oranlar(d)
         out.append(dict(id=e["i"], fd_ev=e["hn"], fd_dep=e["an"], idd_ev=e["hn"], idd_dep=e["an"], mbc=e.get("mbc", 1),
-                        secenekler=o, benzerlik=0, uefa=uefa[e["ci"]], t=e["d"]))
-        print(f"  UEFA: {e['hn']} - {e['an']} ({uefa[e['ci']]}), {len(o)} oran", flush=True)
+                        secenekler=o, benzerlik=0, uefa=kod[e["ci"]], t=e["d"]))
+        print(f"  bültenden: {e['hn']} - {e['an']} ({kod[e['ci']]}), {len(o)} oran", flush=True)
         time.sleep(0.4)
     json.dump(out, open(cikis, "w", encoding="utf-8"), ensure_ascii=False)
     print(f"bulunan: {len(out)} | bulunamayan: {yok}")
