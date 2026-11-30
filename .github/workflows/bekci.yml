@@ -2,9 +2,8 @@ name: Kupon bekçisi
 
 # Kuponları tam zamanında (ilk maça 1 saat kala) yayınlamak için ~5,5 saat açık kalan, 10 dakikada bir kontrol eden iş.
 # 4 saatte bir yenisi başlar; yenisi başlayınca eskisi kapanır, böylece arada boşluk kalmaz.
+# Otomatik kuponlar kaldırıldı (Aralık 2026): bu iş artık kendiliğinden çalışmaz, sadece elle başlatılabilir.
 on:
-  schedule:
-    - cron: "3 */4 * * *"
   workflow_dispatch: {}
 
 permissions:
