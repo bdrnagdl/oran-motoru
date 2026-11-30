@@ -2,7 +2,7 @@ name: Günlük kupon ve site güncelleme
 
 on:
   schedule:
-    - cron: "*/20 * * * *"  # 20 dakikada bir: kuponu yayınlanma zamanı gelenleri (ilk maça 1 saat kala) yayınlar, listeleri günceller
+    - cron: "41 3 * * *"   # günde bir kez (Türkiye saatiyle 06:41): biten maçlar geçmiş veriye eklenir
   workflow_dispatch: {}      # elle de çalıştırılabilir
 
 permissions:
