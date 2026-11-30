@@ -213,7 +213,7 @@ for f in fx:
     msk = (O["1"] == round(o[0], 2)) & (O["X"] == round(o[1], 2)) & (O["2"] == round(o[2], 2))
     n = int(msk.sum())
     if n < MIN_N: yetersiz += 1; continue
-    # benzer maçlar: 1-X-2 oranı yakın VE (bültende varsa) 2.5 üst ve 2.5 alt oranı da yakın. Bülten oranı önce
+    # benzer maçlar: 1-X-2 oranı yakın VE (bültende varsa) 2.5 üst oranı da yakın (2.5 alt oranına bakılmaz). Bülten oranı önce
     # uluslararası karşılığına çevrilir (iddaa'nın payı daha yüksek), sonra 1-X-2'deki gibi oran oran karşılaştırılır.
     idd0 = IDX.get((f["ev"], f["dep"])) or {}
     ou = {x[2]: float(x[3]) for x in idd0.get("secenekler", []) if x[0] == "2_101" and str(x[1]) in ("2.5", "2,5")}
@@ -223,7 +223,7 @@ for f in fx:
         hu, ha = 1 / (pu * OU_MARJ), 1 / ((1 - pu) * OU_MARJ)
         for t in (0.05, 0.08, 0.12, 0.20, 0.30):
             y = (np.abs(O["1"] / oy[0] - 1) <= t) & (np.abs(O["X"] / oy[1] - 1) <= t) & (np.abs(O["2"] / oy[2] - 1) <= t) & \
-                (np.abs(OUU - hu) <= t) & (np.abs(OUA - ha) <= t)
+                (np.abs(OUU - hu) <= t)
             if y.sum() >= 150: yak = y; break
     if yak is None:
         for t in (0.03, 0.05, 0.08, 0.12, 0.20):
