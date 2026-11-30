@@ -11,7 +11,7 @@ KOK = "https://www.football-data.co.uk"
 ANA = ["E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3", "D1", "D2", "I1", "I2", "SP1", "SP2",
        "F1", "F2", "N1", "B1", "P1", "T1", "G1"]
 EKSTRA = ["ARG", "AUT", "BRA", "CHN", "DNK", "FIN", "IRL", "JPN", "MEX", "NOR", "POL", "ROU", "RUS", "SWE", "SWZ", "USA"]
-ILK_SEZON = 2012   # Pinnacle kapanış oranları 2012/13'ten beri var; Bet365 kapanışı ancak 2019/20'den beri
+ILK_SEZON = 2019   # SADECE Bet365 kapanış oranları kullanılır; football-data bunları 2019/20 sezonundan beri kaydediyor
 import numpy as np
 UA = {"User-Agent": "Mozilla/5.0 (oran-motoru veri guncelleme)"}
 
@@ -38,8 +38,7 @@ def oku(txt):
     return pd.read_csv(io.StringIO(txt), dtype=str, on_bad_lines="skip")
 
 
-OU_CIFT = [("B365C>2.5", "B365C<2.5"), ("PC>2.5", "PC<2.5"), ("AvgC>2.5", "AvgC<2.5"), ("MaxC>2.5", "MaxC<2.5"),
-           ("P>2.5", "P<2.5"), ("B365>2.5", "B365<2.5"), ("Avg>2.5", "Avg<2.5"), ("BbAv>2.5", "BbAv<2.5")]
+OU_CIFT = [("B365C>2.5", "B365C<2.5")]   # SADECE Bet365 kapanış 2.5 üst/alt oranı; başka büro ya da maç öncesi oran kullanılmaz
 
 
 def ust25(d):
@@ -107,7 +106,7 @@ def main():
     df = pd.concat(parcalar, ignore_index=True)
     for c in ["fthg", "ftag", "hthg", "htag", "b365ch", "b365cd", "b365ca", "psch", "pscd", "psca", "ust25", "ou_u", "ou_a"]:
         df[c] = pd.to_numeric(df[c], errors="coerce")
-    df = pinnacle_cevir(df)
+    df["kaynak"] = "B"   # Pinnacle çevirisi kullanılmaz: Bet365 kapanış 1-X-2 oranı olmayan maç aşağıda çıkarılır
     for c in ["home", "away"]:
         df[c] = df[c].astype(str).str.replace(r'[",]', " ", regex=True).str.strip()
     df = df.dropna(subset=["date", "fthg", "ftag", "b365ch", "b365cd", "b365ca"])
@@ -117,7 +116,7 @@ def main():
     print(f"2.5 alt/üst oranı olmadığı için çıkarılan maç: {once - len(df)}", flush=True)
     df = df.drop_duplicates(subset=["league", "date", "home", "away"]).sort_values(["date", "league"])
     df = df.drop(columns=["psch", "pscd", "psca"])
-    if len(df) < 40000:
+    if len(df) < 30000:
         sys.exit(f"HATA: beklenenden az maç ({len(df)}); veri indirme sorunlu, eski veri korunuyor.")
     df.to_csv("veri/kapanis_maclar.csv", index=False)
 
