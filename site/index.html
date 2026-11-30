@@ -552,19 +552,21 @@ for(const k of ["mara","mgun","mesle"])$(k).addEventListener("input",()=>{mshown
 Promise.all([
  fetch(BUL+"events?st=1&type=0&version=0").then(r=>r.json()),
  fetch(BUL+"competitions").then(r=>r.json()).catch(()=>({data:[]})),
- fetch("yaklasan.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[])
-]).then(([ev,cm,yk])=>{
+ fetch("yaklasan.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]),
+ fetch("ligler.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({}))
+]).then(([ev,cm,yk,lg])=>{
  YAK=yk;const C={};for(const c of cm.data||[])C[c.i]=c;
  const simdi=Date.now()/1000;let k=0;
  for(const e of (ev.data&&ev.data.events)||[]){
   if(e.sid!==1||e.d<=simdi||e.d>simdi+3*86400)continue;
   const m=(e.m||[]).find(x=>x.t===1&&x.st===1);if(!m)continue;
   const o=["1","0","2"].map(n=>(m.o.find(x=>x.n===n)||{}).odd);if(o.some(v=>!(v>1)))continue;
-  MAC.push({k:k++,id:e.i,t:e.d,ev:e.hn,dep:e.an,o,lig:(C[e.ci]&&C[e.ci].n)||"",pr:(C[e.ci]&&C[e.ci].p)||999,gun:gunAd(e.d)});
+  MAC.push({k:k++,id:e.i,ci:e.ci,t:e.d,ev:e.hn,dep:e.an,o,lig:(C[e.ci]&&C[e.ci].n)||"",pr:(C[e.ci]&&C[e.ci].p)||999,gun:gunAd(e.d)});
  }
  // sadece verimizde (2.5 alt/üst oranıyla) bulunan liglerin maçları listelenir
- // ve UEFA Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi maçları
- MAC=MAC.filter(m=>/^UEFA (Şampiyonlar Ligi|Avrupa Ligi|Avrupa Konferans Ligi)/.test(m.lig)||YAK.some(f=>Math.abs(f[0]-m.t)<=5400&&benzer(f[1],m.ev)+benzer(f[2],m.dep)>=1.1));
+ // ve UEFA Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi maçları. Ligi bülten adından tanınan (ligler.json)
+ // maçlar fikstür dosyası gecikse de görünür.
+ MAC=MAC.filter(m=>lg[m.ci]||/^UEFA (Şampiyonlar Ligi|Avrupa Ligi|Avrupa Konferans Ligi)/.test(m.lig)||YAK.some(f=>Math.abs(f[0]-m.t)<=5400&&benzer(f[1],m.ev)+benzer(f[2],m.dep)>=1.1));
  MAC.sort((a,b)=>a.t-b.t||a.pr-b.pr);
  const gunler=[...new Set(MAC.map(m=>m.gun))];
  $("mgun").innerHTML='<option value="">Tüm günler</option>'+gunler.map(g=>`<option>${esc(g)}</option>`).join("");
@@ -581,6 +583,6 @@ renderFair(num("o1"),num("ox"),num("o2"));
 fetch("maclar.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;run();if(MAC.length)mliste()}).catch(e=>{$("sonuc").hidden=false;$("cnt").textContent="Hata";$("cntt").textContent="Maç verisi yüklenemedi. Sayfayı yenilemeyi dene."});
 }
 </script>
-<script src="kupon.js?v=20261129d"></script>
+<script src="kupon.js?v=20261201a"></script>
 </body>
 </html>
