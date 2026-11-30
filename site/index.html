@@ -272,7 +272,7 @@ footer b{color:var(--murekkep)}
 <div class="sayfa" id="p-analiz" hidden>
  <section class="band sbas" id="ara"><div class="wrap">
   <h1>Oran analizi</h1>
-  <p class="sub">Bir maçın 1-X-2 oranlarını yaz; 2012'den beri bu oranlarla oynanmış maçların nasıl bittiğini gör.</p>
+  <p class="sub">Bir maçın 1-X-2 oranlarını yaz; 2019'dan beri bu oranlarla oynanmış maçların nasıl bittiğini gör.</p>
   <div class="formkart">
    <form id="f" class="inputs" autocomplete="off">
     <div class="odd"><label for="o1">1 · Ev sahibi</label><input id="o1" inputmode="decimal" placeholder="2,10"></div>
@@ -282,7 +282,7 @@ footer b{color:var(--murekkep)}
    </form>
    <div class="filters">
     <div class="flt"><label for="lig">Lig</label><select id="lig"></select></div>
-    <div class="flt"><label for="yil">Dönem</label><select id="yil"><option value="0">Tüm sezonlar (2012'den beri)</option><option value="2016">2016 ve sonrası</option><option value="2019">2019 ve sonrası</option><option value="2022">2022 ve sonrası</option><option value="2024">2024 ve sonrası</option></select></div>
+    <div class="flt"><label for="yil">Dönem</label><select id="yil"><option value="0">Tüm sezonlar (2019'dan beri)</option><option value="2022">2022 ve sonrası</option><option value="2024">2024 ve sonrası</option></select></div>
     <div class="flt ou"><label for="ouu">2.5 üst oranı</label><input id="ouu" inputmode="decimal" placeholder="isteğe bağlı"></div>
     <div class="tol tolou"><label for="tolou">2.5 üst yakınlığı: ± <output id="toluv">0.10</output></label><input id="tolou" type="range" min="0" max="0.30" step="0.01" value="0.10"></div>
     <label class="chk"><input type="checkbox" id="htonly"> Sadece İY skoru olan maçlar</label>
@@ -327,7 +327,7 @@ footer b{color:var(--murekkep)}
  <section class="band bolum" id="enbasarili" style="padding-top:8px"><div class="wrap">
   <h2>En olası bahisler</h2>
   <p class="lead">Her maç için geçmişte en sık tutan bahis.</p>
-  <details class="nasil"><summary>Gerçekçi ihtimal ne demek?</summary><p>1-X-2 oranı bu maça yakın yüzlerce geçmiş maçta o bahsin ne sıklıkla tuttuğudur. Geçmiş veri 2012'den bugüne yaklaşık 172 bin maçı kapsıyor; sitenin daha önceki testinde de gerçek sonuçlar bu yüzdeye uydu. Yanında bülten oranının verdiği ihtimal var; ikisi çoğu zaman birbirine yakındır, çünkü büro da aynı şeyi bilir.</p></details>
+  <details class="nasil"><summary>Gerçekçi ihtimal ne demek?</summary><p>1-X-2 oranı bu maça yakın yüzlerce geçmiş maçta o bahsin ne sıklıkla tuttuğudur. Geçmiş veri 2019/20 sezonundan bugüne, kapanış oranları kayıtlı maçları kapsıyor; sitenin geçmişe dönük testinde de gerçek sonuçlar bu yüzdeye uydu. Yanında bülten oranının verdiği ihtimal var; ikisi çoğu zaman birbirine yakındır, çünkü büro da aynı şeyi bilir.</p></details>
   <div class="kform"><div class="fl"><label class="lb" for="eigun">Gün</label><select id="eigun"><option value="hepsi">Bugün ve yarın</option></select></div><div class="fl"><label class="lb" for="eimin">Bahsin en az oranı</label><input id="eimin" inputmode="decimal" value="1,30"></div></div>
   <div id="eilist"><div class="empty">Yükleniyor…</div></div>
  </div></section>
@@ -346,7 +346,7 @@ footer b{color:var(--murekkep)}
  </div></section>
 </div>
 
-<footer class="band"><div class="wrap">Veri: 2012/13 sezonundan bugüne geçmiş maç sonuçları ve uluslararası kapanış oranları. 2019 öncesi maçların çoğunda oranlar başka bir büronun kapanış oranından çevrilmiştir (yaklaşık değerdir). Sadece 2.5 alt/üst oranı kayıtlı olan ligler kullanılır (İngiltere, İspanya, İtalya, Almanya, Fransa, Hollanda, Belçika, Portekiz, Türkiye, Yunanistan, İskoçya). Geçmiş sonuçlar gelecek maçları garanti etmez.<br><b>Bu bir tahmin sitesidir; hiçbir tahmin kesinlik vermez. Yasa dışı bahis suçtur. Bahis yalnızca yasal ve lisanslı kanallardan, 18 yaşından büyükler tarafından oynanabilir.</b></div></footer>
+<footer class="band"><div class="wrap">Veri: 2019/20 sezonundan bugüne geçmiş maç sonuçları ve tek bir uluslararası büronun kapanış oranları (1-X-2 ve 2.5 alt/üst). Hiçbir oran hesaplanmaz ya da başka bir kaynaktan çevrilmez; bu iki kapanış oranı kayıtlı olmayan maçlar veride yoktur. Kullanılan ligler (İngiltere, İspanya, İtalya, Almanya, Fransa, Hollanda, Belçika, Portekiz, Türkiye, Yunanistan, İskoçya). Geçmiş sonuçlar gelecek maçları garanti etmez.<br><b>Bu bir tahmin sitesidir; hiçbir tahmin kesinlik vermez. Yasa dışı bahis suçtur. Bahis yalnızca yasal ve lisanslı kanallardan, 18 yaşından büyükler tarafından oynanabilir.</b></div></footer>
 
 <script>
 // sekmeler: her bölüm ayrı sayfa gibi açılır; eski bağlantılar (#ara, #yaklasan, #enbasarili, #olustur) da çalışır
