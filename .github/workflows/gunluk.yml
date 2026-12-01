@@ -27,16 +27,16 @@ jobs:
         run: pip install pandas numpy
       - name: Veriyi güncelle ve kuponları hazırla
         run: bash scripts/gunluk.sh
-      - name: Kupon arşivini kaydet
+      - name: Son güncelleme notunu kaydet (GitHub 60 gün hareketsiz kalan depoda zamanlanmış işi durdurmasın diye)
         run: |
+          echo "Son veri güncellemesi: $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M') · $(($(wc -l < veri/kapanis_maclar.csv) - 1)) maç" > son_guncelleme.txt
+          cat son_guncelleme.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/arsiv
-          if git diff --cached --quiet; then echo "arşivde değişiklik yok"; else
-            git commit -m "Kupon arşivi güncellendi"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          git add son_guncelleme.txt
+          git commit -m "Günlük veri güncellemesi" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
